@@ -2,6 +2,17 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.0.0**。
 
+## [Unreleased] - 2026-12-18
+
+### 新增
+
+- **人类可读分镜 `02_story/storyboard.md`**：与 `storyboard.json` 同时产出，作为用户/导演/剪辑直接阅读的审阅版；`storyboard.json` 仍是唯一事实来源，改 JSON 后用 `scripts/export_storyboard_md.py` 重新生成 md。
+- md 内容：头部摘要、镜头总表、逐镜可读卡片（叙事目的、文案、state_change、景别构图、主体动作、镜头/焦段/光影、depth_layers、动效、声音、转场、shot_link、记忆符号、资产/安全/rewrite_ref、change_events）、连续性矩阵、读片自检点。
+- **关口3 回执与提问必须同时报 `storyboard.json` 与 `storyboard.md` 的绝对路径+可点击链接，先让用户读 md 再确认采用/修改**；未交 md 不得过关口3/不得生成样片。
+- 新增 `templates/storyboard.example.md`（示例自动生成）、`scripts/export_storyboard_md.py`；`check_repo.py` 校验示例 md 存在；README/SKILL/AGENTS/workflow 同步。
+
+> 仅本地 git 提交，未推送 GitHub、未打 tag。
+
 ## [v1.4.0] - 2026-12-18
 
 **分镜设计强度 + 镜头缝合连续性 + 音效确认 + 两道落盘回执关口 + 重点开源项目接入。**

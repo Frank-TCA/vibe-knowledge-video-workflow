@@ -48,6 +48,20 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 
 ---
 
+## v1.4.1 补丁：人类可读分镜 `storyboard.md`
+
+- 阶段3除 `storyboard.json` 外，必须生成 **`02_story/storyboard.md`**，供用户/导演/剪辑直接阅读。
+- 由 `scripts/export_storyboard_md.py` 从 `storyboard.json` 派生；包含：头部摘要、**镜头总表**、**逐镜可读卡片**（叙事目的、文案、`state_change`、景别/构图、动作、镜头/焦段/光影、空间层、动效动词/编排、声音、转场、**shot_link 衔接下一镜**、记忆符号、资产/安全/rewrite_ref、变化事件）、**连续性矩阵**、读片自检点。
+- **`storyboard.json` 仍是唯一事实来源**；改 JSON 后必须重新导出 md，两者版本一致。
+- **关口3《分镜落盘回执》与提问必须同时给 `storyboard.json` 与 `storyboard.md` 的绝对路径+可点击链接，先让用户读 md 再确认采用/修改**；未交 md 不得进入关口3/不得生成样片。
+- 重新生成命令：
+
+```bash
+python scripts/export_storyboard_md.py project/02_story/storyboard.json -o project/02_story/storyboard.md
+# 示例
+python scripts/export_storyboard_md.py templates/storyboard.example.json -o templates/storyboard.example.md
+```
+
 ## v1.4 新增：音效确认 / 分镜设计强度与连续性 / 两道落盘回执关口 / 重点开源项目接入
 
 1. **视频需求确认恢复 9 项**：在「口播音色」后新增第 8 项 **音效**，第 9 项为交付物。音效包（电影冲击/克制 UI/拟真环境、本机 19 cue+Tone.js、CC0 库、开源生成）由用户选择；阶段3 `sound_design` 只在已选方案内编排具体 SFX 事件与混音。
@@ -242,9 +256,9 @@ vibe-knowledge-video-workflow/
 ├─ templates/
 │  ├─ narrative_arc.example.md  rewrite.example.md  retention_curve.example.md
 │  ├─ brief.example.md  look_kit.example.md  publish.example.md
-│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  storyboard.example.json  continuity_matrix.example.json
+│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  storyboard.example.json  storyboard.example.md  continuity_matrix.example.json
 │  └─ selection/ (needs.example.md candidates/scoring/chosen_assets/scan_coverage .example.json)
-├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_selection.py check_repo.py)
+├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_selection.py check_repo.py export_storyboard_md.py)
 └─ .github/ (ISSUE_TEMPLATE/ + PULL_REQUEST_TEMPLATE.md)
 ```
 
@@ -278,6 +292,7 @@ python scripts/check_beatgrid.py templates/beatgrid.example.json
 python scripts/check_director_plan.py templates/director_plan.example.json --beatgrid templates/beatgrid.example.json
 python scripts/check_toolchain_plan.py templates/toolchain_plan.example.json --storyboard templates/storyboard.example.json
 python scripts/check_storyboard.py templates/storyboard.example.json --beatgrid templates/beatgrid.example.json
+python scripts/export_storyboard_md.py templates/storyboard.example.json -o /tmp/storyboard.md
 python scripts/check_selection.py templates/selection/scoring.example.json
 ```
 

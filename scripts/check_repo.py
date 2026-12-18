@@ -30,12 +30,12 @@ REQUIRED = [
     "templates/retention_curve.example.md", "templates/look_kit.example.md", "templates/publish.example.md",
     "templates/beatgrid.example.json", "templates/director_plan.example.json",
     "templates/toolchain_plan.example.json", "templates/storyboard.example.json",
-    "templates/continuity_matrix.example.json", "templates/experiments.example.json",
+    "templates/storyboard.example.md", "templates/continuity_matrix.example.json", "templates/experiments.example.json",
     "templates/selection/needs.example.md", "templates/selection/candidates.example.json",
     "templates/selection/scoring.example.json", "templates/selection/chosen_assets.example.json",
     "templates/selection/scan_coverage.example.json",
     "scripts/check_beatgrid.py", "scripts/check_director_plan.py", "scripts/check_toolchain_plan.py",
-    "scripts/check_storyboard.py", "scripts/check_selection.py",
+    "scripts/check_storyboard.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py",
 ]
 
 
@@ -72,12 +72,12 @@ def main():
                                     "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                                     "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
                                     "音效", "shot_link", "continuity_matrix.json", "shot_function", "state_change",
-                                    "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json"],
+                                    "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md"],
         "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
                      "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                      "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
                      "音效", "shot_link", "continuity_matrix.json", "shot_function", "state_change",
-                     "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json"],
+                     "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md"],
         "README.md": ["叙事弧线", "七拍", "director_plan", "toolchain_plan", "HyperFrames", "Remotion",
                       "Three.js", "Blender", "downbeat_hit_ratio", "sample_first5", "depth_layers",
                       "memory_symbol", "9 项", "音效", "shot_link", "continuity_matrix", "分镜落盘回执",
@@ -100,6 +100,16 @@ def main():
                 json.loads(p.read_text(encoding="utf-8-sig"))
             except Exception as exc:
                 errors.append("invalid JSON %s: %s" % (p.relative_to(ROOT), exc))
+
+    # 3b. readable storyboard example must be generated from JSON and contain the readable sections
+    md = ROOT / "templates" / "storyboard.example.md"
+    if md.exists():
+        mdt = md.read_text(encoding="utf-8")
+        for needle in ("## 1. 一眼看懂", "## 2. 逐镜可读卡片", "## 3. 镜头缝合", "shot_link"):
+            if needle not in mdt:
+                errors.append("templates/storyboard.example.md missing readable section: " + needle)
+    else:
+        errors.append("missing templates/storyboard.example.md")
 
     # 4. README sanity
     readme = ROOT / "README.md"

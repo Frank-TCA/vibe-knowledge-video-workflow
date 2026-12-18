@@ -378,6 +378,7 @@
 
 ### 6.4 钩子 A/B、Look Kit、必做 animatic、留存
 
+- **可读版分镜 `02_story/storyboard.md`（用户审阅版，必需；v1.4.1）**：由 `storyboard.json` 通过 `scripts/export_storyboard_md.py`（或等价脚本/模板）生成，**`storyboard.json` 仍是唯一事实来源**；md 必须包含：头部摘要（项目/版本/总时长/帧率/镜头数/钩子版本）、**镜头总表**、**逐镜可读卡片**（镜号、shot_function、时间/时长、重拍、视觉强度/峰值、叙事目的/留存任务、文案、state_change X→Y、景别/构图、主体动作/背景运动、camera_move/lens/lighting、depth_layers、motion_verbs/motion_plan/motion_layers、memory_symbol/memory_points、sfx、转场、**shot_link/衔接下一镜**、资产/安全/rewrite_ref、change_events）、**连续性矩阵**、自检摘要；**每次改 `storyboard.json` 后必须重新生成 md，二者版本一致**；**关口3 回执与提问必须同时给 `storyboard.json` 与 `storyboard.md` 的绝对路径+可点击链接（让用户先读 md 再确认）**；未提供可读版 md 不得进入关口3/不得生成样片。
 - **钩子 A/B 变体（`02_story/hook_variants.json`）**：基于 `rewrite.md` 钩子 A/B，为每个变体保存前 5 镜覆盖字段（`copy_lines/duration/shot_size/composition/subject_action/bg_motion/depth_layers/lighting/lens/focus/gaze_target/text_role/narrative_purpose/narrative_link_to_next/retention_task/memory_point_refs/memory_symbol_ref/visual_peak/motion_layers/camera_move/transition_in/exit_transition/sfx_layer/change_events`）；两版均通过重拍/镜头语法/反幻灯片校验；默认 A 写入主 `storyboard.json`，B 用于阶段 6 对照。 `shot_link`（每对相邻镜连续性对象）亦须保存与校验。
 - **系列 Look Kit（`02_story/look_kit.md`）**：首次做片建立，后续复用：2–3 套标题/字体系统、1 个记忆符号/母题变形语法、5–7 个签名动效/转场、1 个签名音效、2–3 个电影感镜头模板（含景别/镜头/光影/空间层次）；每集沿用 70–80% + 20–30% 新变化；阶段 4 选型优先复用 Look Kit 组件。
 - **必做内部动态预演（Animatic，不新增人工关口）**：正式资产精修前，用低保真色块/大字/占位图按真实 `beatgrid/downbeats` 生成四段低清预演：① 开场前 5 镜（A/B 各一段更佳，至少 A）；② 第一次视觉高潮；③ 中段 5–8s；④ 收尾；落盘 `02_story/animatic/` + `animatic_report.md`（检查叙事七拍/弧线因果、镜长/景别/空间层次/运动覆盖/重拍对齐/留白重拍/记忆符号是否出现）；不达标先改分镜；**不替代阶段 6 的 A/B 前 5 镜真实样片**。
@@ -390,18 +391,19 @@
 **阶段 3 全部分镜产物完成（`facts.md`、`visual_style.md`、`director_plan.json`、`rhythm_plan.json`、`storyboard.json`、`continuity_matrix.json`、`hook_variants.json`、`look_kit.md`、`animatic/animatic_report.md`）后，必须按以下顺序与用户确认，未确认不得进入阶段 4 资产选型/工具链或样片生产：**
 
 1. **先发《分镜落盘回执》（不提问）**：在会话中给出以下文件的**绝对落盘路径 + 可点击 Markdown 链接**，并核对存在性、文件大小：
-   - `02_story/storyboard.json`（主分镜）
+   - `02_story/storyboard.json`（主分镜、唯一事实来源）
+   - **`02_story/storyboard.md`（可读版分镜；用户先读这个）**
    - `02_story/continuity_matrix.json`（镜头缝合矩阵）
    - `02_story/director_plan.json`、`02_story/rhythm_plan.json`
    - `02_story/hook_variants.json`（A/B 前 5 镜覆盖）
    - `02_story/animatic/animatic_report.md`（四段预演自查）
    - 必要时附 `visual_style.md`、`look_kit.md`、`facts.md`
-   回执摘要至少含：镜头数/总时长、**连续性 pair_count / pair_pass_ratio=100% / avg_link_strength≥4.0 / primary_link 类型数 ≥4 / 连续相同主链最大≤2**、每镜 `depth_layers`/hero 镜头统计、`shot_function`/`visual_intensity` 曲线摘要、七拍覆盖、`memory_symbol` 出场次数、钩子 A/B 差异、animatic 是否通过。示例链接：`[storyboard.json](<D:\...\project-<slug>\02_story\storyboard.json>)`、`[continuity_matrix.json](<...>)`。
+   回执摘要至少含：镜头数/总时长、**连续性 pair_count / pair_pass_ratio=100% / avg_link_strength≥4.0 / primary_link 类型数 ≥4 / 连续相同主链最大≤2**、每镜 `depth_layers`/hero 镜头统计、`shot_function`/`visual_intensity` 曲线摘要、七拍覆盖、`memory_symbol` 出场次数、钩子 A/B 差异、animatic 是否通过。示例链接：`[storyboard.json](<D:\...\project-<slug>\02_story\storyboard.json>)`、`[storyboard.md](<...>)`、`[continuity_matrix.json](<...>)`；**用户先读 md，再确认采用/修改**。
 2. **回执发出之后，才可提出【关口 3 · 分镜确认】问题**：向用户确认——“是否采用当前分镜（adopt）？还是需要修改？”并列出可改项（镜号/时长/镜头衔接/构图/动作/运镜/动效/转场/镜头语法/记忆符号/钩子 A/B；对 9 项有影响时说明需回阶段2）。
    - 若可分两条消息：**先发《分镜落盘回执》，再发关口 3 问题**；若同一条消息：完整回执块必须出现在问题之前并用分隔线隔开。**不得先提问再补路径；未报绝对路径视为尚未交分镜，不得提问关口 3/4。**
-3. **用户明确“采用/确认”后**：分镜基线锁定（记录 `storyboard_version/hash` 与确认轮次），才可进入 **阶段 4 资产选型+工具链路由 → 阶段 5 音频轨 → 阶段 6 样片 A/B**；未获确认不得生成样片，也不得进入阶段 4/5 的生产执行（可先做只读资料调研，但不得落 `04_assets/`、不得出样片）。
-4. **用户要修改**：按反馈修改 `storyboard.json`/`continuity_matrix.json`/`director_plan.json`/`rhythm_plan.json`/`hook_variants.json`/`animatic`（若涉及 9 项中的时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/音效/交付物，先回阶段 2 重新确认，必要时回阶段 1 改稿）；改完**重新发《分镜落盘回执》→ 重新提问关口 3**，直到用户确认采用。
-5. **后续阶段 7 若变更导致分镜重写**：同样先更新分镜三件套与 `continuity_matrix.json` → 发新的《分镜落盘回执》→ 问关口 3（采用/修改）→ 用户确认采用后才重出样片；不得跳过回执/确认。
+3. **用户明确“采用/确认”后**：分镜基线锁定（记录 `storyboard.json` 与 `storyboard.md` 的版本/哈希与确认轮次），才可进入 **阶段 4 资产选型+工具链路由 → 阶段 5 音频轨 → 阶段 6 样片 A/B**；未获确认不得生成样片，也不得进入阶段 4/5 的生产执行（可先做只读资料调研，但不得落 `04_assets/`、不得出样片）。
+4. **用户要修改**：按反馈修改 `storyboard.json` 后重新生成 `storyboard.md`，并同步 `continuity_matrix.json`/`director_plan.json`/`rhythm_plan.json`/`hook_variants.json`/`animatic`（若涉及 9 项中的时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/音效/交付物，先回阶段 2 重新确认，必要时回阶段 1 改稿）；改完**重新发《分镜落盘回执》→ 重新提问关口 3**，直到用户确认采用。
+5. **后续阶段 7 若变更导致分镜重写**：同样先更新 `storyboard.json` → 重新生成 `storyboard.md`、同步 `continuity_matrix.json` → 发新的《分镜落盘回执》→ 问关口 3（采用/修改）→ 用户确认采用后才重出样片；不得跳过回执/确认。
 
 ---
 
@@ -690,7 +692,7 @@
 | 复现 | 同一帧两次渲染像素差为 0；源文件可重渲；缓存复用镜头的依赖哈希一致且在 `changed_nodes.json` 中可追溯 |
 | 留存 / 记忆点 | `retention_curve.md` 覆盖 0–3s/3–8s/8.6s/**每 10–15s 新钩子/证据/转折或奖励**/结尾回扣或 CTA；`memory_points[]` ≥2 类且含反常识金句或可截图知识装置至少一种；**`memory_symbol` 至少 3 次出现（开头/中段/结尾）且有初始→形变→回报态**；A/B 钩子/标题/封面列入实验记录 |
 | 口播 / 无口播模式 | 有口播：每句≤18–25 汉字、一意一句、术语有通俗解释、每 10–15s 新悬念/证据/转折、关键句前后 0.3–0.8s 停顿、字幕只留关键词/关键数字/结论（≤2 行）、画面不逐字配图、不机械念稿；无口播：一镜一信息、改写句 100% 上屏且≥2.2s/句、主副字幕/关键词/知识装置层级、音乐/音效/画面证据承担叙事、无图片轮播/无文字堆砌/无无动作静镜 |
-| **分镜设计强度** | 每镜 `shot_function`、`state_change`（必须 X→Y 可见状态变化）、`visual_intensity` 1–5、具体 `subject_action`；连续 3 镜 shot_function/visual_intensity 不得全同；连续 3 镜不得全为 setup/evidence；每 3 镜小段有升级/转折/峰值/留白；非文字主视觉+主动作+空间层次三者成立，禁止“标题+静态配图+字幕淡入”常态 | `storyboard.shot_function/state_change/visual_intensity` + 抽帧/审片 |
+| **分镜设计强度 / 可读版** | 每镜 `shot_function`、`state_change`（必须 X→Y 可见状态变化）、`visual_intensity` 1–5、具体 `subject_action`；连续 3 镜 shot_function/visual_intensity 不得全同；连续 3 镜不得全为 setup/evidence；每 3 镜小段有升级/转折/峰值/留白；非文字主视觉+主动作+空间层次三者成立，禁止“标题+静态配图+字幕淡入”常态；**必须同时交 `storyboard.md`（由 storyboard.json 派生、用户可读），JSON 修改后重新生成，md/json 版本一致，关口3 回执同时报两者绝对路径** | `storyboard.shot_function/state_change/visual_intensity` + 抽帧/审片 |
 | **镜头缝合 / 连续性** | 每对相邻镜有 `shot_link` 且 `to_shot` 链完整；每对至少 1 视觉/动作锚点 + 1 声音/叙事锚点；`carried_anchor`/`sound_bridge` 非空；每对 `link_strength≥3`、全片平均≥4.0；连续 3 切点不得同 primary_link；全片≥4 种 primary_link；每个 `visual_peak` 入点用视觉/动作主链且强度≥4；`continuity_matrix.json` pair_pass_ratio=100%；完整规则见 6.2.1 | `continuity_matrix.json` + storyboard `shot_link` + 抽帧/静音审 |
 | **工具链 / 引擎路由** | 阶段4 必须写 `toolchain_plan.json`：master_engine、每镜 shot_routes（engine/integration_mode/purpose/fallback）、local_probe、许可/授权批准、decision_basis；按实际场景选择 HyperFrames/Remotion/Three.js/Blender 或其混合（允许嵌入/预渲），不强制单一引擎、不为用工具而用；关键路线已做 proof 且至少覆盖最复杂 hero/3D/仿真镜头；缺工具/付费/公司授权（尤其 Remotion >3人公司）须先获批，否则走 fallback；混合路线统一帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本进入缓存依赖，路线变更重出受影响样片；实际路线/fallback 记录进 `production_report.md` | `toolchain_plan.json` + `production_report.md` + 抽帧/渲染记录 |
 | 发布 | 主片 + 竖屏 + 封面 + 标题（以“Vibe知识大赏”开头）+ 话题 #vibe知识大赏 @抖音科技 |
@@ -725,7 +727,7 @@ project-<slug>/
 ├─ 00_input/ copy.md  授权与来源.md
 ├─ 00_brief/ brief.md  options_seen.json   # options_seen：rewrite_scheme + 8 确认项
 ├─ 01_rewrite/ schemes.json  narrative_arc.md  retention_curve.md  rewrite.md  facts.md  coverage.json
-├─ 02_story/ visual_style.md  director_plan.json  toolchain_plan.json  rhythm_plan.json  storyboard.json  continuity_matrix.json  hook_variants.json  look_kit.md  animatic/（必做四段低清预演 + animatic_report.md）
+├─ 02_story/ visual_style.md  director_plan.json  toolchain_plan.json  rhythm_plan.json  storyboard.json  storyboard.md  continuity_matrix.json  hook_variants.json  look_kit.md  animatic/（必做四段低清预演 + animatic_report.md）
 ├─ 03_preview/ round-01/ … round-NN/（sample_first5.mp4、sample_first5_B.mp4、check.md、check_B.md、确认项快照、changed_nodes.json 与变更记录）
 ├─ 04_assets/ selection/ needs.md  candidates.json  scoring.json  chosen_assets.json  scan_coverage.json  proof/  icons/ fonts/ textures/ images/ bgm/ sfx/ vo/
 ├─ 05_audio/ doc/beatgrid.json  downbeats.md（重拍时间表）  bgm_source.*（原曲）  bgm.wav（剪裁淡出后）  sfx.wav  vo_sample.wav  mix_sample.wav  vo_sample_B.wav  mix_sample_B.wav  vo.wav  final_mix.wav
@@ -794,7 +796,7 @@ project-<slug>/
    - **剪辑节奏、动效、镜头语法、运镜、转场不在 9 项里**（**音效已列为第 8 项、由你确认音效包**）：这些由阶段 3 的故事导演组基于 `narrative_arc.md`/9 项选择/音乐/音效方案/口播模式自动决策，写入 `director_plan.json`（节奏/镜头/立体电影感/声音设计），不拿技术题消耗你；你通过样片与成片意见调整。
    - 9 项选完后汇总 `brief.md`，你回「确认」后开始分镜。
 4. **故事导演设计 → 全量资产深挖 → 音频 → 前 5 镜 A/B 样片 → 样片确认循环**：
-   - 阶段 3：`facts.md` 字段化；`beatgrid`/`downbeats.md`；把 `narrative_arc.md` 翻成 `02_story/director_plan.json`（七拍落点、张力、记忆符号≥3次、剪辑节奏/动效/镜头语法/运镜/转场、立体/电影感、`sound_design`音效自动设计、口播双模式纪律）；`rhythm_plan.json`（每 10–15s 新悬念/证据/转折或奖励，每 20–30s≥1 留白重拍，前 5 镜尽量≥8.6s）；`storyboard.json`（每镜六问 + `narrative_purpose/gaze_target/subject_action/camera_move/lens/lighting/depth_layers≥3/memory_symbol_ref/change_events` 等）；`hook_variants.json` A/B；`look_kit.md`；**必做 animatic 四段低清预演**（不设新人工关口）。
+   - 阶段 3：`facts.md` 字段化；`beatgrid`/`downbeats.md`；把 `narrative_arc.md` 翻成 `02_story/director_plan.json`（七拍落点、张力、记忆符号≥3次、剪辑节奏/动效/镜头语法/运镜/转场、立体/电影感、`sound_design`音效自动设计、口播双模式纪律）；`rhythm_plan.json`（每 10–15s 新悬念/证据/转折或奖励，每 20–30s≥1 留白重拍，前 5 镜尽量≥8.6s）；`storyboard.json`（每镜六问 + `narrative_purpose/gaze_target/subject_action/camera_move/lens/lighting/depth_layers≥3/memory_symbol_ref/change_events/shot_function/state_change/visual_intensity/shot_link` 等）**+ 由它生成的 `storyboard.md` 可读版**；`hook_variants.json` A/B；`look_kit.md`；**必做 animatic 四段低清预演**（不设新人工关口）。
    - 阶段 4（**工具链路由**）：按 7.1 先探测本机已装工具/版本与许可成本，按每镜实际场景选择主时间线+每镜引擎/混合路线（HyperFrames/Remotion/Three.js/Blender 等），写 `toolchain_plan.json` 并对关键路线做 proof；缺工具/付费/公司授权先取得同意，否则走 fallback。再按文案+故事+9 项需求列 `needs.md`，优先复用 Look Kit，再对 **全量 340 仓 + 本机/registry** 同池检索、拆具体组件、按**电影感与立体感增益 30 / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本 10** 六维评分；许可/付费先过资格门槛；eligible 最高分为 primary + backups + fallback，并做小样 proof；写 `selection/`（含 `scan_coverage.json`）；只把选中资产落 `04_assets/`。优先强化空间纵深、光影质感、镜头运动、记忆符号与叙事证据的资产；静态卡片不做整镜画面。
    - 阶段 5：`bgm.wav`/`sfx.wav` 全量；有口播时先按前 5 镜总时长试配 `vo_sample.wav`/`mix_sample.wav`（B 版差异时 `vo_sample_B.wav`/`mix_sample_B.wav`）；锁定后阶段 8 补全 `vo.wav`/`final_mix.wav`。
    - 阶段 6：出 **A/B 双版前 5 镜样片**（`sample_first5.mp4` / `sample_first5_B.mp4` + `check.md` / `check_B.md`），时长=各版前 5 镜 duration 之和（**不固定 10 秒**）；前 5 镜须走完七拍弧线前三拍且留 open loop；**两版均需 pass 重拍 100%、镜头语法、立体/电影感、记忆符号、反幻灯片**；交样片必须报两版绝对路径+可点击链接；未报视为未交样片。
