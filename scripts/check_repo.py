@@ -12,9 +12,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EXPECTED_CATEGORIES = {
-    "P00": 42, "P01": 9, "P02": 55, "P03": 11, "P04": 9, "P05": 13,
-    "P06": 17, "P07": 7, "P08": 12, "P09": 8, "P10": 22, "P11": 29,
-    "P12": 20, "P13": 13, "P14": 18, "P15": 21,
+    "P00": 46, "P01": 13, "P02": 60, "P03": 14, "P04": 11, "P05": 13,
+    "P06": 18, "P07": 7, "P08": 17, "P09": 8, "P10": 22, "P11": 34,
+    "P12": 20, "P13": 13, "P14": 20, "P15": 24,
 }
 RISK_BUCKETS = {"未标注/未声明", "未声明/需核对", "自定义/非OSI"}
 REQUIRED = [
@@ -54,16 +54,16 @@ def main():
     proj = ROOT / "references" / "archive" / "projects.json"
     if proj.exists():
         data = json.loads(proj.read_text(encoding="utf-8-sig"))
-        if len(data) != 306:
-            errors.append("projects.json: expected 306 entries, got %d" % len(data))
+        if len(data) != 340:
+            errors.append("projects.json: expected 340 entries, got %d" % len(data))
         if len({p.get("id") for p in data}) != len(data):
             errors.append("projects.json: duplicate archive ids")
         c = Counter(p.get("category") for p in data)
         if dict(sorted(c.items())) != EXPECTED_CATEGORIES:
             errors.append("projects.json: category counts mismatch: %s" % dict(sorted(c.items())))
         risk = sum(1 for p in data if p.get("license_bucket") in RISK_BUCKETS)
-        if risk != 88:
-            errors.append("projects.json: expected 88 license-risk repos, got %d" % risk)
+        if risk != 91:
+            errors.append("projects.json: expected 91 license-risk repos, got %d" % risk)
 
     # 2. key topics in docs
     checks = {
@@ -107,7 +107,7 @@ def main():
             print("ERROR: " + e, file=sys.stderr)
         print("FAILED: %d error(s)" % len(errors), file=sys.stderr)
         return 1
-    print("OK: repository structure, 306-repo archive (16 categories, 88 license-risk), key docs & JSON templates validated.")
+    print("OK: repository structure, 340-repo archive (16 categories, 91 license-risk), key docs & JSON templates validated.")
     return 0
 
 

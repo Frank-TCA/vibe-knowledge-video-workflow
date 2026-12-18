@@ -2,6 +2,34 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.0.0**。
 
+## [v1.3.0] - 2026-12-18
+
+**参考清单 v2.0：结构重编 + 34 个深度搜索补充项目（306 → 340）。**
+
+### 新增
+
+- **参考清单结构重编**：由按历史检索批次堆叠的 20 节，重构为按工作流落点组织的 **16 个能力域 P00–P15**；新增「工作流阶段 → 能力域导航」「分类总览」「许可风险与使用边界」「本次新增速览」「维护方式」等。
+- **新增 34 个 GitHub 项目（VK-307–VK-340，`orig_ref=DEEP-2026-12-18`）**：
+  - P00（+4）：dsh-video-storyboard、runesleo/claude-video-kit、OYYH-Apple/video-storyboard-generator、ChangWenC/understanding-ladder
+  - P01（+4）：blender/blender、dmtrKovalenko/fframes、0xS4N4TG/kinetograph、ybouane/VideoFlow
+  - P02（+5）：wshuyi/remotion-video-skill、imMamdouhaboammar/motion-graphics-skills、GovinduSasanka/opus-motion-library、kekkorider/threejs-audio-reactive-visual、tgcnzn/Interactive-Particles-Music-Visualizer
+  - P03（+3）：dacnay816y62-hub/cinema-dna-21x9x3、frankxai/awesome-motion-design-agent-skills、X-RayLuan/awesome-opus-5-5-video-prompts
+  - P04（+2）：Wan-Video/Wan2.2、Lightricks/LTX-2
+  - P06（+1）：pmndrs/postprocessing
+  - P08（+5）：Breakthrough/PySceneDetect、soCzech/TransNetV2、UVA-Computer-Vision-Lab/OmniShotCut、tesseract-ocr/tesseract、PaddlePaddle/PaddleOCR
+  - P11（+5）：OpenBMB/VoxCPM、ysharma3501/LuxTTS、samuel-vitorino/sopro、Zyphra/ZONOS3-Mini、leemysw/yovoice
+  - P14（+2）：gokayfem/gaussian-splat-to-blender-nodes、cgvirus/blender-geometry-nodes-collection
+  - P15（+3）：FireRedTeam/FireRed-OpenStoryline、yogendra-yatnalkar/storyboard-ai、receptron/mulmocast-cli
+- **当前数据**：340 个规范仓库；分类计数 P00 46 / P01 13 / P02 60 / P03 14 / P04 11 / P05 13 / P06 18 / P07 7 / P08 17 / P09 8 / P10 22 / P11 34 / P12 20 / P13 13 / P14 20 / P15 24；许可风险桶 **91/340（26.8%）**。
+- **新增数据生成器**（工作区）：`开源项目归档/export_reference.py`，以 `projects.json` 为唯一数据源，一次生成 workspace 清单、审计版归档、CSV 与仓库副本（`reference-projects.md`、中文名副本、`reference-archive.md`、`archive/projects.json|csv`），避免多处手改不一致。
+- **文档同步**：工作流/SKILL/AGENTS/README/scan_coverage 示例全量计数更新为 340；`check_repo.py` 校验新分类计数与 91 个许可风险，并校验 `reference-projects.md` 与中文名清单逐字节一致。
+- **许可变化**：新增 3 个未声明许可项目（cinema-dna、wshuyi/remotion-video-skill、imMamdouhaboammar/motion-graphics-skills，仅候选/灵感）；GPL/AGPL 项（Blender、GPL geometry nodes、storyboard-ai、mulmocast-cli 等）单独标注 copyleft 注意事项。
+
+### 变更
+
+- 根清单名称不变：**《Vibe知识大赏视频创作开源项目参考清单》**；仓库内主文件名 `references/reference-projects.md`，中文名文件保留兼容。
+- 历史 306 基线、原清单解析规则与别名修正均在归档 README 中保留说明；历史 CHANGELOG v1.0–v1.2 条目不改写。
+
 ## [v1.2.0] - 2026-12-18
 
 **多引擎工具链按场景选择**：根据实际拍摄/制作场景选择 HyperFrames、Remotion、Three.js、Blender 与开源项目资产，不再开工即锁死单一引擎。

@@ -1,8 +1,8 @@
 # Vibe知识大赏 · 爆款视频创作工作流
 
-> **v1.2 · 叙事驱动 / 电影感 / 多引擎版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
+> **v1.3 · 叙事驱动 / 电影感 / 多引擎 / 340 仓参考库版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
 
-[![version](https://img.shields.io/badge/version-v1.2.0-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-v1.3.0-blue.svg)](#版本)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 本项目是一套可被 **DeepSeek Harness（DSH）** 直接加载的 Skill，也是可独立阅读、可验证的视频创作生产规范。它不是“模板合集”，而是把**叙事弧线、故事母题、导演镜头语言、声音设计、全量开源资产选型、确定性验收**串成一条可审计的生产线。
@@ -37,7 +37,7 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 | 已有 React 工程/组件库、复杂 UI/状态复用 | **Remotion（备选主时间线）** | 个人/小团队 MIT；**>3 人公司商业使用需授权**；无复用收益不选，不维护两个主时间线 |
 | 实时 3D/2.5D 空间、相机环绕/推近、景深、shader、粒子、3D 模型/数据、强立体 hero 镜头 | **Three.js（MIT）** | 嵌入 HyperFrames/Remotion 同一 HTML 时间线并显式时间驱动，或同参预渲；性能超限降级 2.5D / Blender 预渲 |
 | 离线高保真 hero 镜头：光线追踪/全局光、体积光/雾、玻璃金属布料、复杂几何、物理/流体/烟雾仿真 | **Blender（预渲素材）** | 预渲 PNG 序列或带 alpha ProRes/WebM 引入主时间线；不直接做样片主时间线；显式估算渲染时间；GPL 工程/脚本义务自查 |
-| 现成效果/资产 | **阶段 4 全量 306 仓 + 本机/registry + Look Kit** | 六维评分 + 许可资格 + proof；`engine_compatibility` 明确列可用引擎 |
+| 现成效果/资产 | **阶段 4 全量 340 仓 + 本机/registry + Look Kit** | 六维评分 + 许可资格 + proof；`engine_compatibility` 明确列可用引擎 |
 
 - **允许混合**：如 HyperFrames 主时间线 + Three.js 嵌入 S03/S04 + Blender 预渲 hero 镜头素材（如已安装且获批）。
 - **必须记录**：`master_engine`、`master_engine_why`、`master_license_status`、`local_probe`、`shot_routes[]`（`engine, integration_mode, purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine`）、`external_tools`、`proof_refs`、`decision_basis`、`fallback_plan`。
@@ -45,6 +45,19 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 - **真实环境**：先探测已装工具/版本/路径；不得声称未安装引擎可用；缺失工具或付费/授权先取得同意，否则走已记录 fallback。
 - **混合一致性**：一个主时间线最终合成；子渲素材标 `start_sec/duration_sec`，统一帧率/分辨率/色彩/透明通道/重拍对齐；引擎/工具版本进缓存依赖；路线变更重出受影响镜头/样片；实际路线/fallback 统计进 `production_report.md`。
 - **原则**：工具为叙事/强立体/电影感/记忆点/爆款服务，不为用工具而用——简单 2D/图表不强行上 3D，重 3D/光影/仿真不硬用 2D 糊弄。
+
+---
+
+## v1.3 新增：参考清单 v2.0（结构重编 + 34 个新项目）
+
+- **参考清单从 20 个历史检索批次改为 16 个能力域 P00–P15**，按「工作流阶段 → 能力域」导航；原条目全部保留，新增 `VK-307–VK-340` 共 34 个经 GitHub API 核实的项目。
+- 当前 **340 个规范仓库**；2026-12-18 许可风险桶（未标注/未声明 + 未声明/需核对 + 自定义/非OSI）为 **91/340（26.8%）**；GPL/AGPL/LGPL 等另按 copyleft 处理。
+- 新补充覆盖：Blender 官方/离线预渲、fframes/kinetograph/VideoFlow 多引擎、Three.js 后处理/音频响应视觉、故事导演与分镜 Skill（dsh-video-storyboard、claude-video-kit、Cinema DNA 等）、PySceneDetect/TransNetV2/OmniShotCut 镜头检测、PaddleOCR/Tesseract 字幕/文本可读性 QA、VoxCPM/LuxTTS/sopro/ZONOS3/yovoice TTS 与声音克隆、Wan2.2/LTX-2 开源视频模型、FireRed-OpenStoryline/mulmocast-cli/storyboard-ai Agent 流水线。
+- 高价值入口：
+  - [reference-projects.md](references/reference-projects.md) — **v2.0 重编后的主清单（340 仓）**
+  - [reference-archive.md](references/reference-archive.md) — 数据审计版归档（含许可风险明细）
+  - [archive/README.md](references/archive/README.md) — 数据口径/维护说明
+- 同域按「采用优先级 → 星标」排序；列出 `采用提示` 与 `能力 → 工作流用法`，用于阶段 4 **全量扫描候选池**，不等于全部安装或全部采用。
 
 ---
 
@@ -59,7 +72,7 @@ flowchart TD
   G1 --> D["② 视频需求确认 8 项<br/>时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物"]
   D --> G2["关口 2：8 项全部确认 → brief.md"]
   G2 --> E["③ 事实核查 + 故事导演设计 + 分镜<br/>beatgrid/downbeats · director_plan · rhythm_plan · shot-first storyboard<br/>必做 animatic · hook A/B · Look Kit"]
-  E --> F["④ 影院级资产深挖与选型<br/>全量 306 仓+本机/registry → 六维评分 → primary/backups → proof"]
+  E --> F["④ 影院级资产深挖与选型<br/>全量 340 仓+本机/registry → 六维评分 → primary/backups → proof"]
   F --> H["⑤ 音频轨<br/>背景音乐/音效全量 · 口播按前 5 镜试配"]
   H --> I["⑥ 前 5 镜冷开场样片 A/B<br/>sample_first5.mp4 / sample_first5_B.mp4"]
   I --> G3["关口 3：选 A/B 钩子 + 样片确认"]
@@ -152,8 +165,8 @@ flowchart TD
 ### 阶段 4：影院级资产深挖与选型 + 多引擎路由
 
 - **工具链路由**（见上「v1.2 新增」）：写 `toolchain_plan.json`；真实探测本机、按场景选 HyperFrames/Remotion/Three.js/Blender 或混合，关键路线做 proof。
-- `needs.md` 先盘点 Look Kit 可复用组件；再对参考清单 **306 个规范仓库 + 本机素材 + HyperFrames registry** 同池全量检索，拆具体 `subcomponent`
-- `scan_coverage.json`：`scanned_total=306`、按分类扫描、初筛、深读、eligible、shortlisted、排除原因
+- `needs.md` 先盘点 Look Kit 可复用组件；再对参考清单 **340 个规范仓库 + 本机素材 + HyperFrames registry** 同池全量检索，拆具体 `subcomponent`
+- `scan_coverage.json`：`scanned_total=340`、按分类扫描、初筛、深读、eligible、shortlisted、排除原因
 - **六维评分 100**：**电影感与立体感增益 30** / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本与性能 10；每维+总分附机制/示例证据
 - **许可/付费是资格门槛不计分**；未声明/自定义只作候选；付费或外部下载/安装先获批
 - 先过资格/引擎/确定性渲染/无眉脚/安全框/可读性等硬条件，`primary = eligible 最高分` + backups + fallback；不因 star 高或本机就绪自动胜出
@@ -187,11 +200,11 @@ flowchart TD
 | 可读 / 画面 | 横屏正文≥40px、竖屏字幕≥60px；每屏≤2 行；对比度≥4.5:1；90% 动作安全框；**无页眉、无页脚常驻栏** |
 | 音频 | -14 LUFS / -1 dBTP；用户音乐 48kHz、样本数=确认时长×48000、剪裁处 1.0–2.0s 淡出、无爆音/超尾；SFX 与画面动作误差≤1 帧 |
 | 事实 / 许可 | 每个数字/断言有来源 URL/资料名+检索日期+原文摘录或降级定性；付费 API/外部下载/安装/未声明或自定义许可须事先同意；未声明许可不入 `04_assets/`/成片 |
-| 资产选型 | 每视觉组件角色 needs → 全量 306 仓 + 本机候选 → 六维评分 → primary/backup；primary 为 eligible 最高分；proof 已做且验证立体/电影/记忆符号效果 |
+| 资产选型 | 每视觉组件角色 needs → 全量 340 仓 + 本机候选 → 六维评分 → primary/backup；primary 为 eligible 最高分；proof 已做且验证立体/电影/记忆符号效果 |
 | 复现 | 同帧两次渲染像素差 0；缓存复用镜头依赖哈希一致且 `changed_nodes.json` 可追溯 |
 
 **封面规则**：每版成片 2–3 张同风格候选，含 A/B 双主推各 1 张 + 至少 1 张备选；由改写文案+成片生成，主视觉复用成片记忆符号/母题；标题/封面风格/画幅/画质匹配对应成片；手机小图可读无裁切。
-**参考项目许可提醒**：归档 306 个仓库中 88 个（28.8%）为未标注/未声明/自定义许可；详见 [references/archive/README.md](references/archive/README.md)。外部项目不随仓库分发。
+**参考项目许可提醒**：归档 340 个仓库中 91 个（26.8%）为未标注/未声明/自定义许可；详见 [references/archive/README.md](references/archive/README.md)。外部项目不随仓库分发。
 
 ---
 
@@ -207,7 +220,7 @@ vibe-knowledge-video-workflow/
 │  ├─ workflow.md                     # 完整工作流规范
 │  ├─ reference-projects.md              # ASCII 文件名别名（= 下面的中文清单）
 │  ├─ Vibe知识大赏视频创作开源项目参考清单.md
-│  ├─ reference-archive.md            # 306 仓库分类归档（VK-001–VK-306）
+│  ├─ reference-archive.md            # 340 仓库分类归档（VK-001–VK-340）
 │  ├─ project-analysis.md             # 清单分析与视频感优化报告
 │  └─ archive/ (projects.json / projects.csv / README.md)
 ├─ schemas/ (beatgrid / director_plan / toolchain_plan / storyboard / selection .schema.json)
@@ -287,7 +300,7 @@ project-<slug>/
 
 ### 第三方、商标与方法论来源
 
-- 306 个第三方 GitHub 仓库仅作索引、链接与分析，**源码/模型/字体/音频/素材不随本仓库分发**；其版权与许可归各自权利人，许可为快照，安装/下载/商用前请自行核验。
+- 340 个第三方 GitHub 仓库仅作索引、链接与分析，**源码/模型/字体/音频/素材不随本仓库分发**；其版权与许可归各自权利人，许可为快照，安装/下载/商用前请自行核验。
 - “Vibe知识大赏”、抖音、DSH、HyperFrames、Remotion、OpenMontage 等名称/商标归其权利人；本项目非官方，无隶属或背书关系。
 - 方法论参考：[豆包《知识视频爆款制作方法》](https://www.doubao.com/thread/xjZ0Qesqfy2IH8Nxh)（仅借鉴思路并转写为本项目规则，不复制原文，不构成背书）。
 
@@ -295,8 +308,8 @@ project-<slug>/
 
 ## 版本
 
-- 当前版本：**v1.2.0**（2026-12-18）
-- 上一版本：v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
+- 当前版本：**v1.3.0**（2026-12-18）
+- 上一版本：v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
 - 详细变更：[CHANGELOG.md](CHANGELOG.md)
 
 ## 贡献与许可

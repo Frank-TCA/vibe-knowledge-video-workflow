@@ -1,6 +1,6 @@
 ---
 name: vibe-knowledge-video-workflow
-description: Vibe知识大赏 知识短片/知识视频创作的全流程工作流（v1.2 叙事驱动 / 多引擎版；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/混合并写 toolchain_plan.json）。用户给文案要做知识短片、知识动画、科普视频、Vibe知识大赏 风格成片，或说“按 Vibe知识大赏 工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 306 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
+description: Vibe知识大赏 知识短片/知识视频创作的全流程工作流（v1.2 叙事驱动 / 多引擎版；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/混合并写 toolchain_plan.json）。用户给文案要做知识短片、知识动画、科普视频、Vibe知识大赏 风格成片，或说“按 Vibe知识大赏 工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
 ---
 
 # Vibe知识大赏 · 爆款视频创作工作流（v1.1 叙事驱动版）
@@ -11,8 +11,8 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 
 配套资料（`references/`，另有工作区原件）：
 - `references/workflow.md` —— 完整工作流规范（逐维度细则、提示词模板、硬验收门槛、导演自动决策字段）
-- `references/Vibe知识大赏视频创作开源项目参考清单.md` —— 306 个规范仓库的开源参考清单
-- `references/reference-archive.md`、`references/archive/projects.json|csv` —— 306 仓库分类归档与数据（P00–P15，88/306 许可风险）
+- `references/Vibe知识大赏视频创作开源项目参考清单.md` —— 340 个规范仓库的开源参考清单（v2.0 分类重编）
+- `references/reference-archive.md`、`references/archive/projects.json|csv` —— 340 仓库分类归档与数据（P00–P15，91/340 许可风险）
 - `references/project-analysis.md` —— 清单分析与视频感优化报告
 
 > 任何视频任务仍须先加载 `openmontage-video-knowledge` 并按其路由读知识包；实际渲染用 `hyperframes` / `remotion-*` / `media-use` 等 DSH 技能。
@@ -175,7 +175,7 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 - **Three.js（MIT）**：实时 WebGL 3D/2.5D 空间、可旋转相机/景深/透视、shader/后处理、粒子、3D 模型/数据、强立体 hero 镜头；嵌入 HyperFrames/Remotion 同一 HTML 时间线并显式时间驱动，或同参预渲成素材；控制性能/逐帧确定（显式时间、固定种子、无运行时随机/网络）；降级：2.5D SVG/GSAP 分层或 Blender 预渲。
 - **Blender（离线预渲素材，不直接做样片主时间线）**：复杂几何/雕刻、光线追踪/全局光、体积光/雾、玻璃金属布料、物理/流体/烟雾、复杂材质的 hero 镜头；预渲成 PNG 序列/带 alpha ProRes/WebM/MP4 引入主时间线；显式估算 CPU/GPU/重渲成本；GPL 工程/脚本义务与输出用法自查；缺 Blender/需安装/插件付费先取得同意；不划算/不达标降级 Three.js 或 2.5D。
 - **混合允许**：如 HyperFrames 主时间线 + Three.js 嵌入 3D 镜头 + Blender 预渲 hero 素材；一个主时间线最终合成，子渲素材标明 `start_sec/duration_sec`，帧率/分辨率/色彩/透明通道/重拍对齐一致。
-- **选型/开源资产**：`engine_compatibility` 明确列可运行的引擎（hyperframes/remotion/threejs/blender/gsap/canvas/svg 等）；按阶段4六维评分+资格门槛选 primary/backup；资产/引擎/look kit 可来自阶段4全量306仓+本机+registry；外部安装/下载/付费/未声明许可先获批。
+- **选型/开源资产**：`engine_compatibility` 明确列可运行的引擎（hyperframes/remotion/threejs/blender/gsap/canvas/svg 等）；按阶段4六维评分+资格门槛选 primary/backup；资产/引擎/look kit 可来自阶段4全量340仓+本机+registry；外部安装/下载/付费/未声明许可先获批。
 - **真实环境探测**：检查本机已装工具/版本/路径/许可；不得声称未安装引擎可用；缺失工具先取得用户同意再装/购买，否则走可用 fallback。
 - **输出 `02_story/toolchain_plan.json`（必需）**：`master_engine, master_engine_why, master_license_status, local_probe, shot_routes[]（shot_id, engine, integration_mode native/embedded_three/pre_render_asset, purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine）, external_tools[], proof_refs[], decision_basis, fallback_plan`；并同步 `brief.md` 的付费/外装授权状态。
 - **proof**：每种拟用引擎/混合路线至少对目标镜头做 0.5–2s 低清 proof（Blender 可低采样/单帧短段；Three.js 嵌 HTML；Remotion 仅所需组件），验证立体层次/电影质感/记忆点/动作清晰且不破可读/安全框/重拍；不达标/成本超预期 → 换 fallback 更新评分/计划；通过后才大规模使用。
@@ -183,8 +183,8 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 
 - **输入**：已确认文案/改写稿 + `narrative_arc.md`/`retention_curve.md` + `brief.md` **8项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物）+ `visual_style.md` + `director_plan.json` + `rhythm_plan.json` + 每镜 `narrative_purpose/shot_size/composition/subject_action/depth_layers/lighting/lens/motion_layers/visual_peak/memory_symbol_ref/transition_in/exit_transition` + `beatgrid.json/downbeats.md`。
 - **先列 `needs.md`**：从当前故事/文案与分镜抽组件角色 `need_id`（hero visual 主视觉、持续 ambient/粒子层、记忆符号变形、数据生长/图表、kinetic typography、2.5D视差/相机、主转场 shader、纹理/签名字体、前景遮挡/景深/体积光层等），逐条写：用于哪些 `shot_id`、要服务的**叙事拍+立体/电影/记忆点机制**（空间层次/镜头运动/视觉峰值/镜头衔接/符号形变）、硬约束（无眉脚/可读/安全框/落重拍/确定性逐帧渲染/时长）。**优先盘点 `02_story/look_kit.md` 可复用组件**（占候选，可直接评为 primary），缺的再做新挖掘 → `04_assets/selection/needs.md`。
-- **全量资产扫描（不只查常用库/星标 top）**：对开源参考清单规范化后的 **全量306个仓库**（16个归档能力域 P00–P15；用 `references/archive/projects.json`（`references/archive/projects.json`）的 category/tags/notes + 原清单逐条检索；P01/P02/P03/P04/P05/P06/P14 等所有能贡献视觉资产/组件的域全看，必要时也看 P00/P15 可复用组件思路）全部纳入初筛；本机素材、自建签名组件、HyperFrames registry 同池候选。每角色至少留3–5个合格候选（不足如实标注，不硬凑）→ `04_assets/selection/candidates.json`：`need_id, source(local/opensource), archive_id, repo_url, capability_tags, subcomponent（从仓库提炼的具体组件/效果，不必整仓采用）, license, license_status, stars(仅参考), dependencies/size, engine_compatibility, evidence/demo`。
-- **扫描覆盖台账 `scan_coverage.json`**：`scanned_total(=306), scanned_by_category, initial_hits, deep_reviewed, eligible, shortlisted, excluded_reasons`；未覆盖/未深读注明原因，禁止把“只搜了常用库”写成“全量已扫描”。
+- **全量资产扫描（不只查常用库/星标 top）**：对开源参考清单规范化后的 **全量340个仓库**（16个归档能力域 P00–P15；用 `references/archive/projects.json`（工作区 `开源项目归档/projects.json`）的 category/tags/notes + 原清单逐条检索；P01/P02/P03/P04/P05/P06/P14 等所有能贡献视觉资产/组件的域全看，必要时也看 P00/P15 可复用组件思路）全部纳入初筛；本机素材、自建签名组件、HyperFrames registry 同池候选。每角色至少留3–5个合格候选（不足如实标注，不硬凑）→ `04_assets/selection/candidates.json`：`need_id, source(local/opensource), archive_id, repo_url, capability_tags, subcomponent（从仓库提炼的具体组件/效果，不必整仓采用）, license, license_status, stars(仅参考), dependencies/size, engine_compatibility, evidence/demo`。
+- **扫描覆盖台账 `scan_coverage.json`**：`scanned_total(=340), scanned_by_category, initial_hits, deep_reviewed, eligible, shortlisted, excluded_reasons`；未覆盖/未深读注明原因，禁止把“只搜了常用库”写成“全量已扫描”。
 - **深读拆解**：逐候选看 README/示例Demo/API源码入口/最近维护/依赖/LICENSE；从仓库拆出可复用具体资产/组件（效果逻辑、参数、着色器、模板、3D/字体/图标/纹理、动效语法、镜头方案），不整仓打包；普通UI卡片/静态模板/纯文字SKU 不因 star 高入选；AI 生成视频/提示词只作参考或经同意的补充镜头；付费/外部下载/未声明许可事先取得同意。
 - **电影感/立体感/记忆点六维评分（100分制，必做）**：
 
@@ -201,7 +201,7 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 - **选优规则**：先过滤硬条件（许可资格、引擎兼容性、确定性渲染、无眉脚、安全框、可读性、时长/算力）→ eligible 按总分降序；**第1名=primary，必须是 eligible 最高分**；另列1–2个 backup + 1个本机/代码 fallback（无合格者用 SVG/Canvas/GSAP 自建）。同分/分差≤2：电影感与立体感增益 > 叙事与镜头节奏适配 > 记忆点与回扣 > 落地成本低。**不因本机就绪或 star 高自动胜出**；开源候选明显提升电影感/立体感/记忆点且许可成本可接受就选它并记录许可批准 → `04_assets/selection/chosen_assets.json`：need_id→primary/backup/fallback、适用 shot_id、采纳 subcomponent、来源/版本(commit/tag)、许可授权状态、使用次数上限、替代方案；回写 `storyboard.json.components`。
 - **小样验证（内部，不新增人工关口）**：主选针对目标镜头做0.5–2s低清动态 proof 或2–3关键帧（`04_assets/selection/proof/`），核实确实增加**空间层次/镜头运动/光影质感/记忆符号表现或视觉峰值**且不破坏可读性/安全框/重拍对齐；重点看是否更立体、更有电影感、更少PPT感；不足换 backup 更新记录；通过后才落盘 `04_assets/` 并在 `components` 引用。**每条评分/选型可追溯到 archive_id + subcomponent + demo/示例证据，不黑盒“我觉得酷”**。
 - **落盘与红线**：只把选中组件/素材（字体/图标/纹理/图片/3D等）落 `04_assets/`，本地依赖就绪；**优先持续运动/可变形/可分层视差/有空间纵深与光影质感组件**；排除页眉页脚常驻栏/固定顶底信息条模板；下载外部素材/安装模型/付费/未声明或自定义许可前先取得明确同意；来源/许可记录 `00_input/授权与来源.md`、`brief.md`、`selection/chosen_assets.json`；未选中仓库不得安装/下载进工程。样片与全片同一套。
-- **变更重跑**：后续8项（尤其视觉风格/画幅/背景音乐/口播音色）、导演组/样片意见调整（节奏/动效/镜头语法/运镜/转场/音效/记忆符号）或改稿导致视觉需求变化 → **重跑全量306仓扫描→六维评分→小样验证**，更新 `selection/`、`components` 与缓存依赖（chosen_assets版本/哈希）。
+- **变更重跑**：后续8项（尤其视觉风格/画幅/背景音乐/口播音色）、导演组/样片意见调整（节奏/动效/镜头语法/运镜/转场/音效/记忆符号）或改稿导致视觉需求变化 → **重跑全量340仓扫描→六维评分→小样验证**，更新 `selection/`、`components` 与缓存依赖（chosen_assets版本/哈希）。
 
 ## 阶段 5 · 音频轨（背景音乐/音效全量 + 口播音色试配样片段；样片之前）
 
@@ -232,17 +232,17 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 |---|---|
 | 钩子版本 A/B | 选A保持主分镜/主改写稿；选B合并B前5镜覆盖字段到 `rewrite.md`/`storyboard.json` 重验后使用B样片；再改钩子/前5镜重出A/B样片 |
 | 视频时长 | 低于改写稿承载下限：先取得删减/合并授权并回阶段1改 `rewrite.md` 确认；否则重排时间码→用户自带音乐重新剪裁并剪裁处淡出（重算beatgrid）→director_plan/rhythm_plan/分镜→阶段5音频轨→重出样片 |
-| 视觉风格 | `visual_style.md`→更新 `director_plan.cinematic_depth/visual_grammar`→阶段4 **重跑全量306仓+六维评分+proof**→分镜/资产更新→全部画面样片重出 |
+| 视觉风格 | `visual_style.md`→更新 `director_plan.cinematic_depth/visual_grammar`→阶段4 **重跑全量340仓+六维评分+proof**→分镜/资产更新→全部画面样片重出 |
 | 画幅 | 重新排版样片与分镜（含阶段4组件/素材重排、竖屏安全区/构图重算） |
 | 画质/帧率 | 只影响渲染参数（样片按新参数重渲；60fps说明成本；高动态镜头重渲） |
 | 背景音乐 | 重选BGM（用户自带按确认时长剪裁+剪裁处淡出）→重新分析 `beatgrid.json/downbeats.md`→重做阶段5音频→重排全部变化点/转场/SFX→重出A/B样片（不得沿用旧拍点） |
 | 口播音色 | **若切换与已确认 `narrative_arc.md`/`rewrite.md` 相反的口播模式：先回阶段1按新模式重写 `rewrite.md`（口播稿/屏幕文案分工、停顿、句子长度）并重新确认；再到阶段2/此处重确认视频时长/口播音色/背景音乐**；仅换音色/语速/表演：重录 `vo_sample.wav`（B差异 `vo_sample_B.wav`）→重做阶段5音频→重出样片 |
 | 交付物 | 只影响最终交付包，不影响样片 |
-| **样片意见/导演调整**（剪辑节奏、动效、镜头语法、运镜、转场、音效、立体/电影感、记忆符号表现） | 阶段3重写受影响 `director_plan` 字段/`rhythm_plan.json`/`storyboard.json` 对应镜头（重新过镜头/立体/重拍/记忆符号校验）→选型受影响按阶段4重跑全量306仓+六维评分+proof→更新音频/缓存→**重出受影响前5镜样片**；若涉及故事/弧线见下一行 |
+| **样片意见/导演调整**（剪辑节奏、动效、镜头语法、运镜、转场、音效、立体/电影感、记忆符号表现） | 阶段3重写受影响 `director_plan` 字段/`rhythm_plan.json`/`storyboard.json` 对应镜头（重新过镜头/立体/重拍/记忆符号校验）→选型受影响按阶段4重跑全量340仓+六维评分+proof→更新音频/缓存→**重出受影响前5镜样片**；若涉及故事/弧线见下一行 |
 | **叙事弧线/故事母题/记忆符号/钩子**（看不懂、没冲突、记不住） | **回阶段1（必要时阶段0）重写 `narrative_arc.md`/`retention_curve.md`/`rewrite.md` 并重新确认改写稿**→重做 `director_plan`/分镜；如时长/口播模式/背景音乐受影响再重确认相应项→重出A/B样片 |
 | 交付物/文案句式微调不影响故事 | 对应句/镜改起→重做该镜与样片（若改文案回阶段1改 rewrite 并重新确认） |
 
-- **涉及视觉资产的变更**：视觉风格/画幅，或导演调整使画面资产（3D/着色器/纹理/镜头运动/记忆符号装置）需替换 → 按阶段4**重跑全量306仓扫描+六维评分+小样验证**，更新 `selection/chosen_assets.json` 与 `components`。
+- **涉及视觉资产的变更**：视觉风格/画幅，或导演调整使画面资产（3D/着色器/纹理/镜头运动/记忆符号装置）需替换 → 按阶段4**重跑全量340仓扫描+六维评分+小样验证**，更新 `selection/chosen_assets.json` 与 `components`。
 - **循环规则**：任何变更按影响范围重做并**重出前5镜样片**（钩子受影响A/B两版都重出，否则重出受影响版本），再给用户确认，再走一遍 **8 项确认**；直到用户对样片满意且不再改变任何确认项、8项锁定，才解锁阶段8–11出全片。逐轮存 `03_preview/round-01/…round-NN/`（新目录、不覆盖旧样片）；每轮交确认时给当轮 `sample_first5.mp4`、`sample_first5_B.mp4`（若生成）与 `check.md`/`check_B.md` 的绝对落盘路径（可点击链接）；每轮产出 `03_preview/round-NN/changed_nodes.json`，`brief.md` 记录确认项快照、样片意见与变更点。
 - 未经此关口不解锁全片渲染；“部分确认”不算通过。
 
@@ -296,7 +296,7 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 | 封面 | 每版成片2–3张对应封面候选（含A/B双主推各1张+至少1张备选）；由改写文案+成片生成，主视觉复用记忆符号/母题；风格/画幅/画质匹配；标题可读无裁切 |
 | 音频 | 无削波；-14 LUFS/-1 dBTP；SFX 与动作误差≤1帧；用户音乐剪裁到确认时长（样本数=确认时长×48000）、剪裁处1.0–2.0s淡出、|视频−音频时长|≤1帧且无爆音/超尾 |
 | 事实 | 每个数字/断言有来源URL/资料名+检索日期+原文摘录，或降级定性；无编造 |
-| 资产选型 | 每视觉组件角色有 needs→全量306仓+本机候选→六维评分→primary/backup；primary为eligible最高分（不按star/本机优先）；许可来源可追溯；未声明/未授权不入04_assets；proof已做且验证立体/电影/记忆符号效果 |
+| 资产选型 | 每视觉组件角色有 needs→全量340仓+本机候选→六维评分→primary/backup；primary为eligible最高分（不按star/本机优先）；许可来源可追溯；未声明/未授权不入04_assets；proof已做且验证立体/电影/记忆符号效果 |
 | 工具链/引擎路由 | 阶段4写 `toolchain_plan.json`：master_engine、shot_routes(engine/integration_mode/purpose/fallback)、local_probe、许可/授权、decision_basis；按场景选 HyperFrames/Remotion/Three.js/Blender 或混合（允许嵌入/预渲）；不为用工具而用；关键路线已 proof 且覆盖 hero/3D/仿真镜头；缺工具/付费/公司授权（Remotion >3人）先获批否则 fallback；混合路线帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本入缓存依赖，路线变更重出受影响样片；实际路线/fallback 入 `production_report.md` |
 | 留存/记忆点 | `retention_curve.md`覆盖0–3s/3–8s/8.6s/**每10–15s新钩子/证据/转折或奖励**/结尾回扣或CTA；`memory_points[]`≥2类且含反常识金句或可截图知识装置之一；`memory_symbol`至少3次出现（开头/中段/结尾）且有初始→形变→回报态；A/B钩子/标题/封面入实验记录 |
 | 口播/无口播模式 | 有口播：每句≤18–25汉字、一意一句、术语解释、每10–15s新悬念/证据/转折、关键句前后0.3–0.8s停顿、字幕只关键词/关键数字/结论且≤2行、画面不逐字配图、不机械念稿。无口播：一镜一信息、改写句100%上屏且≥2.2s/句、主副字幕/关键词/知识装置层级、音乐音效画面证据承担叙事、无图片轮播/文字堆砌/无动作静镜 |
@@ -342,5 +342,5 @@ project-<slug>/
 ## 许可注意
 
 - Remotion 源码可用非 OSI（>3人公司商用需授权）；HyperFrames Apache-2.0、Revideo/Motion Canvas/Manim MIT；OpenMontage AGPL-3.0；多个 Vibe skill 仓库为 NOASSERTION 或自定义许可，二次分发/商用前先读 LICENSE；CC0 音频（ACE-Step MIT、YuE Apache-2.0）最省心。
-- 归档清单 306 个仓库中 88 个（28.8%）为未声明/未标注/自定义许可，先核 LICENSE，未确认不得进入成片。
+- 归档清单 340 个仓库中 91 个（26.8%）属于未标注/未声明/需核对/自定义非OSI 许可桶，GPL/AGPL/LGPL 等另按 copyleft 评估，先核 LICENSE，未确认不得进入成片。
 - 外部方法论参考：豆包文章《知识视频爆款制作方法》（https://www.doubao.com/thread/xjZ0Qesqfy2IH8Nxh）为外部资料，本工作流仅借鉴其“冲突/画面证据/情绪转折/记忆符号、七拍、镜头六问、有口播/无口播双模式”等思路并与自身硬门槛融合，不构成官方背书；非官方项目，与 Vibe知识大赏/抖音无隶属关系。
