@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/storyboard.schema.json",
-  "title": "Storyboard shot-first（镜头优先分镜表，v1.1 叙事/立体/电影感）",
+  "title": "Storyboard shot-first（v1.4：分镜设计强度 + 镜头缝合 + 立体/电影/叙事）",
   "type": "object",
   "required": [
     "shots"
@@ -99,7 +99,11 @@
           "depth_layers",
           "lighting",
           "lens",
-          "memory_symbol_ref"
+          "memory_symbol_ref",
+          "shot_function",
+          "state_change",
+          "visual_intensity",
+          "shot_link"
         ],
         "properties": {
           "shot_id": {
@@ -326,6 +330,111 @@
           "memory_symbol_ref": {
             "type": "string",
             "minLength": 1
+          },
+          "shot_function": {
+            "enum": [
+              "hook",
+              "setup",
+              "escalate",
+              "evidence",
+              "turn",
+              "payoff",
+              "breathe",
+              "callback"
+            ]
+          },
+          "state_change": {
+            "type": "string",
+            "minLength": 3,
+            "description": "必须可见状态变化 X→Y"
+          },
+          "visual_intensity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "shot_link": {
+            "type": "object",
+            "required": [
+              "to_shot",
+              "primary_link",
+              "secondary_links",
+              "carried_anchor",
+              "screen_anchor",
+              "motion_direction",
+              "cut_on_action",
+              "sound_bridge",
+              "beat_index",
+              "link_strength",
+              "notes"
+            ],
+            "properties": {
+              "to_shot": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "primary_link": {
+                "enum": [
+                  "action_match",
+                  "shape_match",
+                  "object_match",
+                  "motion_match",
+                  "gaze_match",
+                  "camera_match",
+                  "color_match",
+                  "sound_bridge",
+                  "narrative_callback",
+                  "none"
+                ]
+              },
+              "secondary_links": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "enum": [
+                    "action_match",
+                    "shape_match",
+                    "object_match",
+                    "motion_match",
+                    "gaze_match",
+                    "camera_match",
+                    "color_match",
+                    "sound_bridge",
+                    "narrative_callback"
+                  ]
+                }
+              },
+              "carried_anchor": {
+                "type": "string"
+              },
+              "screen_anchor": {
+                "type": "string"
+              },
+              "motion_direction": {
+                "type": "string"
+              },
+              "cut_on_action": {
+                "type": "boolean"
+              },
+              "sound_bridge": {
+                "type": "string"
+              },
+              "beat_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "link_strength": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
           }
         },
         "additionalProperties": true

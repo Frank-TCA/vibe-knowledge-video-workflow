@@ -13,8 +13,8 @@ import argparse
 import json
 import sys
 
-MASTER_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "custom"}
-ENGINE_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "gsap", "canvas", "svg", "other"}
+MASTER_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "fframes", "kinetograph", "videoflow", "custom"}
+ENGINE_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "fframes", "kinetograph", "videoflow", "gsap", "canvas", "svg", "other"}
 MODES = {"native", "embedded_three", "pre_render_asset", "subcomposition", "external_pre_render"}
 
 

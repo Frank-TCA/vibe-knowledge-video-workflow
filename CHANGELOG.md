@@ -2,6 +2,42 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.0.0**。
 
+## [v1.4.0] - 2026-12-18
+
+**分镜设计强度 + 镜头缝合连续性 + 音效确认 + 两道落盘回执关口 + 重点开源项目接入。**
+
+### 变更（破坏性/规则）
+
+- **视频需求确认恢复为 9 项**：`视频时长、视觉风格、画幅、画质、帧率、背景音乐、口播音色、音效、交付物`（在口播音色后新增第8项音效、交付物第9项）。**音效包/方案由用户确认**（电影冲击包/克制 UI 包/拟真环境包、本机 19 cue+Tone.js、CC0 库、开源生成等候选，来源/理由/成本/许可/五维评分/推荐；选定写入 `brief.md`）；阶段3 `director_plan.sound_design` 只在该包内自动编排具体 SFX 事件/重拍/混音。原被移出确认的导演自动决策项缩为 5 项（剪辑节奏、动效、镜头语法、运镜、转场）。
+- **关口由 6 改为 7**：新增 **关口 3 = 分镜落盘回执 + 分镜确认**（确认采用后才进阶段4/5/6与样片生成）；原样片确认→关口4、样片锁定→关口5、成片预览→关口6。
+- **阶段3 分镜设计强度（6.2.0）**：每镜新增必填 `shot_function`（hook/setup/escalate/evidence/turn/payoff/breathe/callback）、`state_change`（必须写 `X→Y` 可见状态变化）、`visual_intensity` 1–5；强化 `subject_action` 必须具体可见动作；任意连续3镜 `shot_function`/`visual_intensity` 不得全同、不得全为 setup/evidence；每3镜小段有升级/转折/峰值/留白；禁止“标题+静态配图+字幕淡入”的常态镜头。
+- **阶段3 镜头缝合层（6.2.1）**：每镜新增必填 `shot_link`（`to_shot, primary_link, secondary_links, carried_anchor, screen_anchor, motion_direction, cut_on_action, sound_bridge, beat_index, link_strength, notes`）；每对相邻镜必须≥1视觉/动作锚点(action/shape/object/motion/gaze/camera/color_match)+≥1声音/叙事锚点；`carried_anchor`/`sound_bridge`非空；每对 `link_strength≥3`、全片平均≥4.0；连续3切点不得同 `primary_link`、全片≥4种 primary_link；每个 `visual_peak`/情绪峰/记忆符号变形入点用视觉/动作主链且强度≥4；新增必需产物 `02_story/continuity_matrix.json`（`pair_pass_ratio=100%`）。
+- **会话交付顺序硬规则**：
+  - **分镜落盘回执**：阶段3产物完成后先在会话给 `storyboard.json`/`continuity_matrix.json`/`director_plan.json`/`rhythm_plan.json`/`hook_variants.json`/`animatic/animatic_report.md` 的绝对路径+可点击链接+存在性/大小+摘要，**回执发出之后才提问【关口3】采用还是修改**；确认采用前不得进入阶段4/5/6或生成样片；要改→改分镜→重发回执→重问。
+  - **样片落盘回执**：阶段6样片生成后先给 A/B 样片与 `check.md`/`check_B.md` 的绝对路径+可点击链接+存在性/大小+ffprobe+摘要，**之后才提问【关口4】采用A/B哪版还是修改**；未确认不得继续；要改→重出受影响样片→重发回执→重问；确认采用后才走阶段7的9项确认（关口5提问同样在回执之后）；未先发回执/未报路径视为未交样片，不得提问关口4/5、不得解锁全片。
+
+### 重点开源项目接入工作流（v1.4）
+
+- **Cinema DNA（VK-320，未声明许可）**：阶段0/2/3风格/分镜灵感（机位/光线/色彩/胶片质感）；只参考、不复制/安装，fallback 本机 preset/mg-styles-15/reelmimic。
+- **VoxCPM VK-331 / LuxTTS VK-332 / sopro VK-333 / ZONOS3-Mini VK-334 / yovoice VK-335**：加入「口播音色」候选池；Frank-V1 仍默认；需安装/许可评估+试配 proof；未获批/不达标 fallback Frank-V1。
+- **dsh-video-storyboard VK-307**：参考片/样片分镜图+transcript+音频包络拆解，存 `07_qa/ref_storyboards/`；未装 fallback PySceneDetect/ffmpeg+WhisperX+人工。
+- **FireRed-OpenStoryline VK-338**：参考 Style Skills/LLM planning/人机协同入 `look_kit.md`/`director_plan.visual_grammar`；不强制直接运行整仓。
+- **claude-video-kit VK-308**：借鉴 brief/script→review receipt→成片；阶段8渲染前必须先写并签收 `07_qa/review_receipt.md`；不强制装其 Remotion 依赖。
+- **fframes VK-312 / kinetograph VK-313 / VideoFlow VK-314**：加入 `toolchain_plan` 备选引擎（探测+0.5–2s proof+写入缓存依赖）；不达标/未获批 fallback HyperFrames/Remotion；schema/checker 允许这些 engine。
+- **pmndrs/postprocessing VK-325**：Three.js 路线的默认后期候选（Bloom/DOF/SSAO/色差/调色），proof 质感/性能，不足降级轻量 shader/2.5D。
+- **PySceneDetect VK-326 / TransNetV2 VK-327 / OmniShotCut VK-328**：阶段8–9真实切点检测，输出 `07_qa/scene_cuts.json`，与 `downbeats/change_events/continuity` 对照；未装 fallback ffmpeg scene detect+抽帧。
+- **PaddleOCR VK-330 / Tesseract VK-329**：阶段9 OCR 可读性，输出 `07_qa/ocr_readability.json`；未装/不稳 fallback 人工抽帧。
+- **Wan2.2 VK-323 / LTX-2 VK-324**：仅经用户明确批准且算力/下载可接受时作可选 AI 补充镜头；未批准不用，走纯代码/Three.js/Blender（若可用）。
+- **P06衔接资产**：`gre/diaporama`、`jdnichollsc/seam`、`yaojie-shen/AutoTransition`、`gl-transitions` 作 `shot_link` 匹配转场实现/参考；不得无锚点硬切或把转场当连续性。
+
+### 新增文件
+
+- `templates/continuity_matrix.example.json`、`schemas/continuity_matrix.schema.json`
+- `scripts/check_storyboard.py` 升级：校验 `shot_function/state_change/visual_intensity`、连续3镜设计变化、`shot_link` 链/视觉锚点/声音桥/strength/主链类型/连续性 avg；输出 pairs/avg strength。
+- `schemas/storyboard.schema.json` 增加 `shot_function, state_change, visual_intensity, shot_link`。
+- 示例：`templates/storyboard.example.json` 补齐上述字段与4对 `shot_link`（shape→motion→action→object，strength 4/4/4/5，avg 4.25）。
+- 文档：workflow/SKILL/AGENTS/README/CHANGELOG/CITATION/scan_coverage 同步9项、7关口、回执规则、连续性与接入映射。
+
 ## [v1.3.0] - 2026-12-18
 
 **参考清单 v2.0：结构重编 + 34 个深度搜索补充项目（306 → 340）。**

@@ -212,6 +212,7 @@
     "storyboard": "02_story/storyboard.json",
     "beatgrid": "05_audio/doc/beatgrid.json",
     "look_kit": "02_story/look_kit.md",
-    "toolchain_plan": "02_story/toolchain_plan.json"
+    "toolchain_plan": "02_story/toolchain_plan.json",
+    "continuity_matrix": "02_story/continuity_matrix.json"
   }
 }

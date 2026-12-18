@@ -1,8 +1,8 @@
 # Vibe知识大赏 · 爆款视频创作工作流
 
-> **v1.3 · 叙事驱动 / 电影感 / 多引擎 / 340 仓参考库版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
+> **v1.4 · 叙事驱动 / 电影感 / 多引擎 / 镜头连续性 / 340 仓参考库版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
 
-[![version](https://img.shields.io/badge/version-v1.3.0-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-v1.4.0-blue.svg)](#版本)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 本项目是一套可被 **DeepSeek Harness（DSH）** 直接加载的 Skill，也是可独立阅读、可验证的视频创作生产规范。它不是“模板合集”，而是把**叙事弧线、故事母题、导演镜头语言、声音设计、全量开源资产选型、确定性验收**串成一条可审计的生产线。
@@ -17,7 +17,7 @@
 v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目标函数钉死为 **去 PPT 感、有明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款**：
 
 1. **爆款改写方案的核心是叙事弧线**：每套方案必须给出故事母题、主角/处境/欲望/阻力/代价、完整七拍弧线、张力/情绪曲线、**冲突 / 画面证据 / 情绪转折 / 记忆符号**四要素；缺关键拍或纯信息罗列不得推荐。评分第一维为 **叙事弧线力 30/100**，另有 **传播力/留存 100 分**，按 `制作六维×70% + 传播力×30%` 排综合分。
-2. **视频需求确认收敛为 8 项**：`视频时长 → 视觉风格 → 画幅 → 画质 → 帧率 → 背景音乐 → 口播音色 → 交付物`。从用户确认里拿掉剪辑节奏、动效、镜头语法、运镜、转场、音效 6 个技术题。
+2. **视频需求确认当前为 9 项（v1.4 恢复音效）**：`视频时长 → 视觉风格 → 画幅 → 画质 → 帧率 → 背景音乐 → 口播音色 → 音效 → 交付物`。剪辑节奏、动效、镜头语法、运镜、转场 5 项技术题由阶段3导演组自动决策。
 3. **导演语法由阶段 3 故事导演组自动决策**：写入 `02_story/director_plan.json`（叙事时间轴、记忆符号出现计划、`visual_grammar`、`cinematic_depth`、`sound_design`、`mode_grammar`），仍受全部硬门槛与审片约束；用户通过样片/成片意见返修。
 4. **强立体 / 强电影视觉成为硬门槛**：默认 `spatial_depth ≥2.5D`；每镜 `depth_layers ≥3`；≥60% 镜头含前景遮挡/分层视差/景深/体积光/尺度层次之一；每 30s ≥1 个 hero 镜头；连续平光/无景深/无运动层 ≤2 镜；所有镜头必须写 `lighting` 与 `lens`；`video_feel_score` 权重升级为 镜头语法与叙事目的 20 + 动效编排与持续运动 15 + 节奏与重拍 15 + **空间立体与电影视觉 25** + 声画协同 15 + **记忆符号与回扣 10**（≥80）。
 5. **双模式纪律落地**：**有口播**（每句≤18–25 汉字、一意一句、每 10–15s 新悬念/证据/转折、关键句前后 0.3–0.8s 停顿、字幕只留关键词/关键数字/结论、画面不逐字配图）与 **无口播**（一镜一信息、改写句 100% 上屏且≥2.2s/句、主副字幕层级+图形化知识装置、音乐/音效/画面证据承担叙事、禁止图片轮播/文字堆砌/无动作静镜）。
@@ -48,6 +48,16 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 
 ---
 
+## v1.4 新增：音效确认 / 分镜设计强度与连续性 / 两道落盘回执关口 / 重点开源项目接入
+
+1. **视频需求确认恢复 9 项**：在「口播音色」后新增第 8 项 **音效**，第 9 项为交付物。音效包（电影冲击/克制 UI/拟真环境、本机 19 cue+Tone.js、CC0 库、开源生成）由用户选择；阶段3 `sound_design` 只在已选方案内编排具体 SFX 事件与混音。
+2. **分镜设计强度（6.2.0）**：每镜新增 `shot_function`、`state_change`（必须写 `X→Y` 可见状态变化）、`visual_intensity`(1–5) 并强化 `subject_action`；任意连续3镜 `shot_function`/`visual_intensity` 不得全同、不得全为 setup/evidence；每3镜小段有升级/转折/峰值/留白；禁止“标题+静态配图+字幕淡入”的常态镜头。
+3. **镜头缝合 / 连续性（6.2.1）**：每镜新增 `shot_link`（`to_shot, primary_link, secondary_links, carried_anchor, screen_anchor, motion_direction, cut_on_action, sound_bridge, beat_index, link_strength`）；每对相邻镜至少1视觉/动作锚点(action/shape/object/motion/gaze/camera/color_match)+1声音/叙事锚点，`carried_anchor`/`sound_bridge`非空，每对 `link_strength≥3`、全片平均≥4.0，连续3切点不同 primary_link、全片≥4种，峰值/转折/记忆符号变形入点用视觉动作主链且≥4；写 `02_story/continuity_matrix.json`（pair_pass_ratio=100%）。参考 VK-307 dsh-video-storyboard、VK-338 FireRed Style Skills 与 P06 转场资产。
+4. **关口调整（7 个关口）**：
+   - 新增 **关口 3 · 分镜确认**：阶段3分镜产物完成后先发《分镜落盘回执》（故事板/连续性矩阵/导演计划/节奏计划/钩子A/B/animatic 的绝对路径+可点击链接+存在性/大小+摘要），**之后才问**采用还是修改；用户明确确认采用前不得进入阶段4/5/6、不得生成样片。要改则改分镜→重发回执→重问。
+   - 原样片确认→**关口 4**：样片生成后先发《样片落盘回执》（A/B两版样片与自查表绝对路径+可点击链接+存在性/大小+ffprobe+摘要），**之后才问**采用 A/B 哪版还是修改；要改→重出→重新发回执→重问；未确认不得继续。原样片锁定→**关口 5**，成片预览→**关口 6**。
+5. **重点开源项目接入工作流**：Cinema DNA（风格/分镜灵感，未声明许可仅参考）；VoxCPM/LuxTTS/sopro/ZONOS3-Mini/yovoice（口播音色候选池，Frank-V1仍默认）；dsh-video-storyboard（参考片/样片分镜图拆解）；FireRed-OpenStoryline（Style Skills/导演架构参考）；claude-video-kit（review receipt → 阶段8渲染前签收 `07_qa/review_receipt.md`）；fframes/kinetograph/VideoFlow（toolchain_plan 备选引擎）；pmndrs/postprocessing（Three.js 后期默认候选）；PySceneDetect/TransNetV2/OmniShotCut（真实切点检测→`07_qa/scene_cuts.json`）；PaddleOCR/Tesseract（OCR可读性→`07_qa/ocr_readability.json`）；Wan2.2/LTX-2（仅获批的可选AI补充镜头）。未安装/未获批走 fallback，不强制安装。完整表见 [references/workflow.md](references/workflow.md) 第十五节。
+
 ## v1.3 新增：参考清单 v2.0（结构重编 + 34 个新项目）
 
 - **参考清单从 20 个历史检索批次改为 16 个能力域 P00–P15**，按「工作流阶段 → 能力域」导航；原条目全部保留，新增 `VK-307–VK-340` 共 34 个经 GitHub API 核实的项目。
@@ -61,7 +71,7 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 
 ---
 
-## 工作流总览（12 个阶段，6 个关口）
+## 工作流总览（12 个阶段，7 个关口）
 
 ```mermaid
 flowchart TD
@@ -69,45 +79,48 @@ flowchart TD
   B --> G0["关口 0：选定方案"]
   G0 --> C["① 故事化爆款改写成稿<br/>narrative_arc.md · retention_curve.md · rewrite.md"]
   C --> G1["关口 1：改写稿确认（报绝对路径）"]
-  G1 --> D["② 视频需求确认 8 项<br/>时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物"]
-  D --> G2["关口 2：8 项全部确认 → brief.md"]
-  G2 --> E["③ 事实核查 + 故事导演设计 + 分镜<br/>beatgrid/downbeats · director_plan · rhythm_plan · shot-first storyboard<br/>必做 animatic · hook A/B · Look Kit"]
-  E --> F["④ 影院级资产深挖与选型<br/>全量 340 仓+本机/registry → 六维评分 → primary/backups → proof"]
+  G1 --> D["② 视频需求确认 9 项<br/>视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/音效/交付物"]
+  D --> G2["关口 2：9 项全部确认 → brief.md"]
+  G2 --> E["③ 事实核查 + 故事导演设计 + 分镜<br/>beatgrid/downbeats · director_plan/rhythm_plan · shot-first storyboard · continuity_matrix<br/>shot_function/state_change/visual_intensity · 必做 animatic · hook A/B · Look Kit"]
+  E --> G3["关口 3：分镜落盘回执 → 确认采用/修改（确认后才进阶段4/5/6）"]
+  G3 --> F["④ 影院级资产深挖与选型 + 工具链路由<br/>全量 340 仓+本机/registry → 六维评分 → primary/backups → proof"]
   F --> H["⑤ 音频轨<br/>背景音乐/音效全量 · 口播按前 5 镜试配"]
   H --> I["⑥ 前 5 镜冷开场样片 A/B<br/>sample_first5.mp4 / sample_first5_B.mp4"]
-  I --> G3["关口 3：选 A/B 钩子 + 样片确认"]
-  G3 --> J["⑦ 样片确认循环<br/>重走 8 项 + 样片意见 → 重出受影响样片"]
-  J -- "8 项锁定 + 叙事弧线确认" --> G4["关口 4：锁定"]
-  G4 --> K["⑧ 全片渲染<br/>补全 vo/final_mix · 缓存复用 · video_feel_report/production_report"]
-  K --> L["⑨ 多轮审片<br/>叙事弧线/立体电影感/双模式/记忆符号/重拍对齐"]
-  L --> G5["关口 5：成片预览确认"]
-  G5 --> M["⑩ 交付包<br/>MP4 · A/B 封面/标题 · publish.md · experiments.json"]
+  I --> G4["关口 4：样片落盘回执 → 选 A/B 钩子/样片确认"]
+  G4 --> J["⑦ 样片确认循环<br/>重走 9 项 + 样片意见 → 重出受影响样片"]
+  J -- "9 项锁定 + 叙事弧线确认" --> G5["关口 5：锁定"]
+  G5 --> K["⑧ 全片渲染<br/>review_receipt · 缓存复用 · scene_cuts · video_feel_report/production_report"]
+  K --> L["⑨ 多轮审片<br/>设计强度/连续性/立体电影感/双模式/记忆符号/重拍对齐/OCR"]
+  L --> G6["关口 6：成片预览确认"]
+  G6 --> M["⑩ 交付包<br/>MP4 · A/B 封面/标题 · publish.md · experiments.json"]
   M --> N["⑪ 发布后复盘（24–72h）<br/>数据 → post_publish_review.md → 回写记忆符号/Look Kit"]
 ```
 
 > 详细规范见 [references/workflow.md](references/workflow.md)；DSH Skill 入口见 [SKILL.md](SKILL.md)。
 
-### 8 项视频需求（固定顺序）
+### 9 项视频需求（固定顺序）
 
-1. **视频时长** — 先算最短可行时长（无口播=句数×2.2s+余量；有口播=试配/语速估算+屏幕停留）；低于下限须授权删减/合并并回阶段 1 改稿重确认。
-2. **视觉风格** — 候选必须同时标注运动人格、空间深度（默认推荐 2.5D 分层视差）、光影/镜头质感；风格不只等于配色。
-3. **画幅** — 16:9 主片 + 9:16 衍生；主片/竖屏分别给构图策略与安全区。
-4. **画质** — 1080p 高码率默认；运动镜头防色带/运动糊；4K 先说明成本。
-5. **帧率** — 大量运镜/粒子/3D/快速推拉→60fps；文字极简→30fps；24fps 仅刻意电影感；插帧仅用于实拍/AI 素材。
-6. **背景音乐** — 候选标 BPM+能量曲线/段落；选定后立即分析 BPM/拍号/全部重拍 `downbeats[]` → `beatgrid.json` + `downbeats.md`；**画面每变一次都落重拍（误差≤1帧、对齐率100%）**；用户自带音乐须剪裁/补足到确认时长并在剪裁处 1.0–2.0s 淡出。
-7. **口播音色（含是否口播）** — 不要口播（纯字幕）／Frank-V1／开源音色／仅关键段落；首选推荐必须匹配已确认改写稿口播模式；相反模式回阶段 1 重写确认。
-8. **交付物** — 主片+竖屏+封面+标题发布文案+QA+源码；封面必含，每版 2–3 张候选含 **A/B 双主推各 1 张 + 至少 1 张备选**。
+1. **视频时长** — 先算最短可行时长（无口播=句数×2.2s+余量；有口播=试配/语速估算+屏幕停留）；低于下限须授权删减/合并并回阶段1改稿重确认。
+2. **视觉风格** — 候选必须标运动人格、空间深度（默认推荐2.5D分层视差）、光影/镜头质感；风格不只等于配色。
+3. **画幅** — 16:9 主片+9:16衍生；主片/竖屏分别给构图策略与安全区。
+4. **画质** — 1080p高码率默认；运动镜头防色带/运动糊；4K先说明成本。
+5. **帧率** — 大量运镜/粒子/3D/快速推拉→60fps；文字极简→30fps；24fps仅刻意电影感；插帧仅用于实拍/AI素材。
+6. **背景音乐** — 候选标 BPM+能量曲线/段落；选定后立即分析 BPM/拍号/全部重拍 `downbeats[]` → `beatgrid.json` + `downbeats.md`；**画面每变一次都落重拍（≤1帧、对齐率100%）**；用户自带音乐剪裁/补足到确认时长并在剪裁处1.0–2.0s淡出。
+7. **口播音色（含是否口播）** — 不要口播（纯字幕）/Frank-V1/开源音色/仅关键段；首选推荐须匹配已确认改写稿口播模式；相反模式回阶段1重写确认。
+8. **音效（v1.4恢复）** — 声音设计包候选：电影冲击包/克制UI包/拟真环境包、本机19 cue+Tone.js、CC0库、开源生成；标注来源/理由/就绪成本/许可付费/五维评分；选定后写入 `brief.md`；阶段3 `sound_design` 只在已选方案内编排具体 SFX 事件/重拍/混音；每拍≤1–2主SFX。
+9. **交付物** — 主片+竖屏+封面+标题发布文案+QA+源码；封面必含，每版2–3张候选含 A/B双主推各1张+至少1张备选。
 
-### 不再由用户确认、由故事导演组自动决策的 6 项
+### 不再由用户确认、由故事导演组自动决策的 5 项
 
-**剪辑节奏、动效、镜头语法、运镜、转场、音效** 移出确认项，由阶段 3 写入 `02_story/director_plan.json`。它们仍必须通过全部硬门槛，用户通过样片与成片意见调整：
+**剪辑节奏、动效、镜头语法、运镜、转场** 移出确认项，由阶段3写入 `02_story/director_plan.json`；**音效方案已恢复为第8项用户确认，`sound_design` 只在该选包内编排具体事件**。它们仍必须通过全部硬门槛，用户通过样片与成片意见调整：
 
 - `narrative`：七拍时间轴、张力曲线、伏笔→回收、记忆句、代价；
-- `memory_symbol`：初始→形变→回报态、开头/中段/结尾 ≥3 次出现镜头、截图帧、可口播金句；
-- `visual_grammar`：景别/构图序列、运镜动机、动效编排、转场、hero 镜头位置（优先 Look Kit）；
-- `cinematic_depth`：2.5D+ 分层、每镜 `depth_layers ≥3`、光照/镜头焦段、前景遮挡/视差/景深/体积光、hero 镜头；
-- `sound_design`：主转场 whoosh/riser、峰值 hit/impact、动作 foley、环境 air，按重拍，每拍≤1–2 主 SFX；
+- `memory_symbol`：初始→形变→回报态、开头/中段/结尾≥3次出现镜头、截图帧、可口播金句；
+- `visual_grammar`：景别/构图序列、运镜动机、动效编排、转场、hero镜头位置、**continuity link策略（shot_link）**（优先Look Kit）；
+- `cinematic_depth`：2.5D+分层、每镜 `depth_layers≥3`、光照/镜头焦段、前景遮挡/视差/景深/体积光、hero镜头；
+- `sound_design`：按用户已选音效方案编排主转场whoosh/riser、视觉峰值hit/impact、动作foley、环境air，按重拍，每拍≤1–2主SFX；
 - `mode_grammar`：有口播/无口播的文案、字幕、停顿、镜头与声音分工。
+
 
 ---
 
@@ -164,7 +177,7 @@ flowchart TD
 
 ### 阶段 4：影院级资产深挖与选型 + 多引擎路由
 
-- **工具链路由**（见上「v1.2 新增」）：写 `toolchain_plan.json`；真实探测本机、按场景选 HyperFrames/Remotion/Three.js/Blender 或混合，关键路线做 proof。
+- **工具链路由**（v1.4扩展）：写 `toolchain_plan.json`；真实探测本机、按场景选 HyperFrames/Remotion/Three.js/Blender/fframes/kinetograph/VideoFlow 或混合；Three.js 路线可默认用 pmndrs/postprocessing；关键路线做 proof；接入/未装 fallback 见 v1.4 新增。
 - `needs.md` 先盘点 Look Kit 可复用组件；再对参考清单 **340 个规范仓库 + 本机素材 + HyperFrames registry** 同池全量检索，拆具体 `subcomponent`
 - `scan_coverage.json`：`scanned_total=340`、按分类扫描、初筛、深读、eligible、shortlisted、排除原因
 - **六维评分 100**：**电影感与立体感增益 30** / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本与性能 10；每维+总分附机制/示例证据
@@ -177,10 +190,10 @@ flowchart TD
 ## 阶段 5–11 概览
 
 - **⑤ 音频轨**：bgm/sfx 全量；有口播时按前 5 镜总时长试配 `vo_sample.wav`/`mix_sample.wav`（B 版差异用 `_B`）；锁定后阶段 8 补全 `vo.wav`/`final_mix.wav`。用户音乐样本级剪裁/补足 + 剪裁处 1–2s 淡出；-14 LUFS / -1 dBTP。
-- **⑥ 前 5 镜冷开场样片 A/B（关口 3）**：`sample_first5.mp4`（A，推荐钩子）/`sample_first5_B.mp4`（B，备选钩子），时长=该版前 5 镜 duration 之和，**不固定 10 秒**；**前 5 镜须走完七拍前三拍（钩子→常态代入→冲突打破+open loop）**；每镜 `depth_layers≥3`、至少 2 镜有深度线索且 ≥1 镜主动运镜；≥1 次记忆符号；无页眉/页脚常驻栏；两版均报绝对可点击路径。
-- **⑦ 样片确认（关口 4）**：先选 A/B 钩子，再重走 **8 项确认**；不变确认放行，要改换选项/自定义；样片意见（节奏/镜头/空间/光影/转场/音效）由导演组自动调整；任何变更重出受影响样片；8 项全部锁定且满意才解锁阶段 8–11。
+- **⑥ 前 5 镜冷开场样片 A/B（关口 4）**：`sample_first5.mp4`（A，推荐钩子）/`sample_first5_B.mp4`（B，备选钩子），时长=该版前 5 镜 duration 之和，**不固定 10 秒**；**前 5 镜须走完七拍前三拍（钩子→常态代入→冲突打破+open loop）**；每镜 `depth_layers≥3`、至少 2 镜有深度线索且 ≥1 镜主动运镜；≥1 次记忆符号；无页眉/页脚常驻栏；两版均报绝对可点击路径。
+- **⑦ 样片确认（关口 5）**：先选 A/B 钩子，再重走 **9 项确认**（含音效）；不变确认放行，要改换选项/自定义；样片意见（节奏/镜头/空间/光影/转场）导演组自动调整，音效包变更回阶段2；任何变更重出受影响样片（先回执后提问）；9 项全部锁定且满意才解锁阶段8–11。
 - **⑧ 全片渲染**：镜头级缓存依赖哈希（只重渲失效镜头、样片与全片共享）；输出 `video_feel_report.json` + `production_report.md`（含 `depth_layers_avg/depth_cue_shot_ratio/hero_shot_count/flat_light_run_max/memory_symbol_appearances/narrative_beats_covered/voice_mode_rule_pass` 与实际引擎/路线/fallback 统计）。
-- **⑨ 审片（关口 5）**：帧/动效/画面变化-重拍对齐 100% / **叙事弧线审片** / **立体与电影视觉审片** / **口播双模式审片** / 留存记忆点 / 响度/覆盖率/事实/对比/安全框/无眉脚/反幻灯片；`video_feel_score ≥80`。
+- **⑨ 审片（关口 6）**：帧/动效/画面变化-重拍对齐 100% / **叙事弧线审片** / **立体与电影视觉审片** / **口播双模式审片** / 留存记忆点 / 响度/覆盖率/事实/对比/安全框/无眉脚/反幻灯片；`video_feel_score ≥80`。
 - **⑩ 交付**：横竖 MP4；封面每版 2–3 张候选含 **A/B 双主推各 1 张 + 备选**（封面主视觉复用成片记忆符号/母题）；`publish.md` 含 3 标题候选（A/B 双主推 + 备选；以「Vibe知识大赏」开头 + #vibe知识大赏 @抖音科技；附实验假设/ID）、置顶评论 CTA、出处、QA 报告、源码；写 `09_growth/experiments.json`。
 - **⑪ 发布后复盘（24–72h）**：2s 跳出/5s 完播/完播率/平均播放/互动率/封面点击 → `post_publish_review.md`；有效结论回写 `look_kit.md`、叙事母题/记忆符号库、钩子库与模板；下一支从阶段 0 重走。
 
@@ -191,6 +204,8 @@ flowchart TD
 | 维度 | 门槛 |
 |---|---|
 | 叙事弧线 | 七拍完整 + 主角/欲望/阻力/代价 + 冲突/画面证据/情绪转折/记忆符号 + 伏笔回收 + 回扣行动；缺关键拍/纯信息罗列不交付 |
+| 分镜设计强度 | 每镜 `shot_function`/`state_change`(X→Y)/`visual_intensity`1–5、具体动作；连续3镜 shot_function/visual_intensity 不全同、不全为setup/evidence；禁止“标题+静态配图+字幕淡入”常态 |
+| 镜头缝合/连续性 | 每对相邻镜 `shot_link` 链完整；每对≥1视觉/动作锚点+≥1声音/叙事锚点、carried_anchor/sound_bridge非空、每对 strength≥3、avg≥4.0、连续3切点不同primary_link、全片≥4种、峰值入点视觉动作主链≥4；`continuity_matrix` pass ratio=100% |
 | 重拍 | 每次离散画面变化落 `downbeats[]`（≤1 帧、`downbeat_hit_ratio=100%`，样片与全片同标准）；每 1.5–3s 可见变化；每 8–12s 视觉峰值（间隔≤14s）；每 20–30s 至少 1 个留白重拍 |
 | 反幻灯片 | 平均镜长 2.2–3.5s、镜长标准差≥0.6s、最长≤5s（慢推≤6s）；连续同景别/构图≤2；连续静态机位≤1；连续无可感知运动≤1.5s；纯文字卡≤25%（高密≤35%注明）；每镜运动层≥2；主动运动覆盖≥60%；转场规则同前 |
 | 立体 / 电影视觉 | 默认 2.5D+；每镜 `depth_layers≥3`；≥60% 镜头有前景遮挡/分层视差/景深/体积光/尺度层次；每 30s≥1 hero 镜头；连续平光/无景深/无运动层≤2 镜；所有镜头填 `lighting` + `lens` |
@@ -223,11 +238,11 @@ vibe-knowledge-video-workflow/
 │  ├─ reference-archive.md            # 340 仓库分类归档（VK-001–VK-340）
 │  ├─ project-analysis.md             # 清单分析与视频感优化报告
 │  └─ archive/ (projects.json / projects.csv / README.md)
-├─ schemas/ (beatgrid / director_plan / toolchain_plan / storyboard / selection .schema.json)
+├─ schemas/ (beatgrid / director_plan / toolchain_plan / storyboard / continuity_matrix / selection .schema.json)
 ├─ templates/
 │  ├─ narrative_arc.example.md  rewrite.example.md  retention_curve.example.md
 │  ├─ brief.example.md  look_kit.example.md  publish.example.md
-│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  storyboard.example.json
+│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  storyboard.example.json  continuity_matrix.example.json
 │  └─ selection/ (needs.example.md candidates/scoring/chosen_assets/scan_coverage .example.json)
 ├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_selection.py check_repo.py)
 └─ .github/ (ISSUE_TEMPLATE/ + PULL_REQUEST_TEMPLATE.md)
@@ -308,8 +323,8 @@ project-<slug>/
 
 ## 版本
 
-- 当前版本：**v1.3.0**（2026-12-18）
-- 上一版本：v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
+- 当前版本：**v1.4.0**（2026-12-18）
+- 上一版本：v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
 - 详细变更：[CHANGELOG.md](CHANGELOG.md)
 
 ## 贡献与许可

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/continuity_matrix.schema.json",
+  "title": "Continuity Matrix（相邻镜头缝合/连续性矩阵）",
+  "type": "object",
+  "required": [
+    "pairs",
+    "summary"
+  ],
+  "properties": {
+    "summary": {
+      "type": "object",
+      "required": [
+        "pair_count",
+        "pair_pass_count",
+        "pair_pass_ratio",
+        "avg_link_strength",
+        "primary_link_types",
+        "same_primary_link_run_max"
+      ]
+    },
+    "pairs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "pair_id",
+          "from_shot",
+          "to_shot",
+          "primary_link",
+          "carried_anchor",
+          "sound_bridge",
+          "beat_index",
+          "link_strength",
+          "pass"
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

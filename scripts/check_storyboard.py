@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Validate a shot-first storyboard.json for the Vibe Knowledge Video Workflow.
+"""Validate a shot-first storyboard.json for the Vibe Knowledge Video Workflow v1.4.
 
-Checks required fields, motion layers, minimum shot-size / composition variety,
-max consecutive repeats, change events and optional downbeat alignment against
-a beatgrid.json (default fps 60, tolerance 1 frame).
+Checks: required fields incl. shot_function/state_change/visual_intensity/shot_link;
+design-strength rules (consecutive 3-shot variety); motion/depth layers; shot-size /
+composition variety and max runs; continuity link rules (chain, visual/action anchor,
+sound bridge, strength >=3, avg >=4, >=4 primary link types, max same primary run <=2);
+optional downbeat alignment against a beatgrid.json (default fps 60, tolerance 1 frame).
 
 Usage:
     python scripts/check_storyboard.py templates/storyboard.example.json
@@ -12,17 +14,25 @@ Usage:
 import argparse
 import json
 import sys
+from collections import Counter
 
 REQUIRED = [
     "shot_id", "start", "duration", "copy_lines", "beat_index", "downbeat_index",
     "change_events", "shot_size", "composition", "subject_action", "bg_motion",
     "focus", "gaze_target", "text_role", "narrative_purpose", "narrative_link_to_next",
-    "retention_task", "memory_point_refs", "memory_symbol_ref", "visual_peak",
+    "retention_task", "shot_function", "state_change", "visual_intensity",
+    "memory_point_refs", "memory_symbol_ref", "visual_peak",
     "depth_layers", "lighting", "lens",
     "motif_before", "motif_after", "visual_metaphor", "motion_verbs", "motion_plan",
     "motion_layers", "camera_move", "transition_in", "exit_transition",
-    "sfx_layer", "sfx", "assets", "safe_note", "rewrite_ref",
+    "sfx_layer", "sfx", "assets", "safe_note", "rewrite_ref", "shot_link",
 ]
+SHOT_FUNCTIONS = {"hook", "setup", "escalate", "evidence", "turn", "payoff", "breathe", "callback"}
+LINK_TYPES = {"action_match", "shape_match", "object_match", "motion_match", "gaze_match",
+              "camera_match", "color_match", "sound_bridge", "narrative_callback"}
+VISUAL_LINKS = {"action_match", "shape_match", "object_match", "motion_match",
+                "gaze_match", "camera_match", "color_match"}
+PRIMARY_ALLOWED = LINK_TYPES | {"none"}
 
 
 def is_num(v):
@@ -30,20 +40,15 @@ def is_num(v):
 
 
 def max_run(items):
-    best = 1
-    cur = 1
+    best, cur = (1, 1) if items else (0, 0)
     for i in range(1, len(items)):
-        if items[i] == items[i - 1]:
-            cur += 1
-            best = max(best, cur)
-        else:
-            cur = 1
-    return best if items else 0
+        cur = cur + 1 if items[i] == items[i - 1] else 1
+        best = max(best, cur)
+    return best
 
 
 def validate(storyboard, beatgrid=None):
-    errs = []
-    warnings = []
+    errs, warnings = [], []
     if not isinstance(storyboard, dict):
         return ["Top-level JSON must be an object."], warnings
     shots = storyboard.get("shots")
@@ -67,6 +72,16 @@ def validate(storyboard, beatgrid=None):
             errs.append(tag + ": duration must be a number > 0")
         if not isinstance(s.get("visual_peak"), bool):
             errs.append(tag + ": visual_peak must be boolean")
+        # design strength
+        fn = s.get("shot_function")
+        if not isinstance(fn, str) or fn not in SHOT_FUNCTIONS:
+            errs.append(tag + ": shot_function must be one of %s" % sorted(SHOT_FUNCTIONS))
+        sc = s.get("state_change")
+        if not isinstance(sc, str) or not sc.strip() or ("→" not in sc and "->" not in sc):
+            errs.append(tag + ": state_change must be a visible X→Y state change")
+        vi = s.get("visual_intensity")
+        if not isinstance(vi, int) or isinstance(vi, bool) or not (1 <= vi <= 5):
+            errs.append(tag + ": visual_intensity must be an integer 1..5")
         ml = s.get("motion_layers")
         if isinstance(ml, int) and not isinstance(ml, bool):
             if ml < 2:
@@ -79,7 +94,7 @@ def validate(storyboard, beatgrid=None):
         dl = s.get("depth_layers")
         if not isinstance(dl, list) or len(dl) < 3:
             errs.append(tag + ": depth_layers must list at least 3 layers (foreground/subject/background/atmosphere)")
-        for k in ("gaze_target", "narrative_purpose", "narrative_link_to_next", "lighting", "lens", "memory_symbol_ref"):
+        for k in ("gaze_target", "narrative_purpose", "narrative_link_to_next", "lighting", "lens", "memory_symbol_ref", "subject_action"):
             if not isinstance(s.get(k), str) or not s.get(k, "").strip():
                 errs.append(tag + ": %s must be a non-empty string" % k)
         ev = s.get("change_events")
@@ -97,6 +112,21 @@ def validate(storyboard, beatgrid=None):
             if not isinstance(e.get("downbeat_index"), int) or isinstance(e.get("downbeat_index"), bool) or e.get("downbeat_index", -1) < 0:
                 errs.append("%s: change_events[%d].downbeat_index invalid" % (tag, j))
 
+    # --- design strength / 3-shot variety ---
+    fns = [s.get("shot_function") for s in shots if isinstance(s, dict)]
+    intensities = [s.get("visual_intensity") for s in shots if isinstance(s, dict)]
+    for i in range(max(0, len(shots) - 2)):
+        win = fns[i:i + 3]
+        if len(win) == 3:
+            if len(set(win)) == 1:
+                errs.append("shots[%d..%d]: shot_function must not be identical across 3 consecutive shots (%s)" % (i, i + 2, win[0]))
+            if all(x in ("setup", "evidence") for x in win):
+                errs.append("shots[%d..%d]: 3 consecutive setup/evidence-only shots are a pure explanation run; add escalation/turn/payoff/breathe" % (i, i + 2))
+        iw = intensities[i:i + 3]
+        if len(iw) == 3 and len(set(iw)) == 1 and isinstance(iw[0], int):
+            errs.append("shots[%d..%d]: visual_intensity must not be identical across 3 consecutive shots (%s)" % (i, i + 2, iw[0]))
+
+    # --- visual grammar ---
     sizes = [s.get("shot_size") for s in shots if isinstance(s, dict)]
     comps = [s.get("composition") for s in shots if isinstance(s, dict)]
     if len(shots) >= 3:
@@ -108,16 +138,76 @@ def validate(storyboard, beatgrid=None):
         errs.append("Same shot_size repeated more than 2 times consecutively (run=%d)." % max_run(sizes))
     if max_run(comps) > 2:
         errs.append("Same composition repeated more than 2 times consecutively (run=%d)." % max_run(comps))
+
     sym_shots = [s.get("memory_symbol_ref") for s in shots if isinstance(s, dict) and s.get("memory_symbol_ref")]
-    from collections import Counter
-    counts = Counter(sym_shots)
-    if not counts:
+    sym_counts = Counter(sym_shots)
+    if not sym_counts:
         errs.append("memory_symbol_ref must appear in at least 3 shots (opening/mid/ending).")
     else:
-        main_sym, main_n = counts.most_common(1)[0]
+        main_sym, main_n = sym_counts.most_common(1)[0]
         if main_n < 3:
             errs.append("memory_symbol_ref %r appears in only %d shot(s); need >=3 (opening/mid/ending)." % (main_sym, main_n))
 
+    # --- shot_link / continuity ---
+    links = []
+    for i, s in enumerate(shots):
+        sid = s.get("shot_id", "?") if isinstance(s, dict) else "?"
+        lk = s.get("shot_link") if isinstance(s, dict) else None
+        if not isinstance(lk, dict):
+            errs.append("shot %s: shot_link must be an object" % sid)
+            links.append(None)
+            continue
+        last = (i == len(shots) - 1)
+        if last:
+            if lk.get("to_shot") is not None:
+                errs.append("shot %s: last shot shot_link.to_shot must be null" % sid)
+            if lk.get("primary_link") != "none":
+                errs.append("shot %s: last shot shot_link.primary_link must be 'none'" % sid)
+            links.append(lk)
+            continue
+        nxt = shots[i + 1].get("shot_id") if isinstance(shots[i + 1], dict) else None
+        if lk.get("to_shot") != nxt:
+            errs.append("shot %s: shot_link.to_shot %r != next shot_id %r" % (sid, lk.get("to_shot"), nxt))
+        pl = lk.get("primary_link")
+        if pl not in PRIMARY_ALLOWED or pl == "none":
+            errs.append("shot %s: shot_link.primary_link invalid: %r" % (sid, pl))
+        sec = lk.get("secondary_links")
+        if not isinstance(sec, list) or len(sec) > 3 or any(x not in LINK_TYPES for x in sec):
+            errs.append("shot %s: shot_link.secondary_links must be 0..3 valid link types" % sid)
+            sec = []
+        all_links = ([pl] if pl in LINK_TYPES else []) + list(sec)
+        if not any(x in VISUAL_LINKS for x in all_links):
+            errs.append("shot %s: shot_link needs at least one visual/action anchor (action/shape/object/motion/gaze/camera/color_match)" % sid)
+        if "sound_bridge" not in all_links and "narrative_callback" not in all_links:
+            errs.append("shot %s: shot_link needs at least one sound or narrative anchor" % sid)
+        for k in ("carried_anchor", "sound_bridge"):
+            if not isinstance(lk.get(k), str) or not lk.get(k, "").strip():
+                errs.append("shot %s: shot_link.%s must be non-empty" % (sid, k))
+        ls = lk.get("link_strength")
+        if not isinstance(ls, int) or isinstance(ls, bool) or not (1 <= ls <= 5):
+            errs.append("shot %s: shot_link.link_strength must be integer 1..5" % sid)
+        elif ls < 3:
+            errs.append("shot %s: shot_link.link_strength %d < 3 (pair must pass for sample)" % (sid, ls))
+        if not isinstance(lk.get("cut_on_action"), bool):
+            errs.append("shot %s: shot_link.cut_on_action must be boolean" % sid)
+        if not isinstance(lk.get("beat_index"), int) or lk.get("beat_index", -1) < 0:
+            errs.append("shot %s: shot_link.beat_index must be integer >=0" % sid)
+        links.append(lk)
+
+    nonlast = [lk for lk in links[:-1] if isinstance(lk, dict)]
+    if nonlast:
+        primaries = [lk.get("primary_link") for lk in nonlast]
+        if len(set(primaries)) < min(4, len(primaries)):
+            errs.append("shot_link needs >=4 distinct primary_link types (got %s)" % sorted(set(primaries)))
+        if max_run(primaries) > 2:
+            errs.append("shot_link primary_link repeated >2 consecutively (run=%d); avoid mechanical cut language" % max_run(primaries))
+        strengths = [lk.get("link_strength") for lk in nonlast if isinstance(lk.get("link_strength"), int)]
+        if strengths:
+            avg = sum(strengths) / len(strengths)
+            if avg < 4.0 - 1e-9:
+                errs.append("continuity avg link_strength %.2f < 4.0" % avg)
+
+    # --- optional beat alignment ---
     if beatgrid is not None:
         dbs = beatgrid.get("downbeats", [])
         db_times = [x.get("time_sec") for x in dbs if isinstance(x, dict) and is_num(x.get("time_sec"))]
@@ -138,24 +228,14 @@ def validate(storyboard, beatgrid=None):
                     t = e["time_sec"]
                     nearest_i, nearest_t = min(enumerate(db_times), key=lambda it: abs(t - it[1]))
                     if abs(t - nearest_t) > tol:
-                        errs.append(
-                            "shot %s change_events[%d] at %.4fs is %.4fs from nearest downbeat %.4fs (tol %.4fs)."
-                            % (sid, j, t, abs(t - nearest_t), nearest_t, tol)
-                        )
+                        errs.append("shot %s change_events[%d] at %.4fs is %.4fs from nearest downbeat %.4fs (tol %.4fs)." % (sid, j, t, abs(t - nearest_t), nearest_t, tol))
                     elif isinstance(e.get("downbeat_index"), int) and e["downbeat_index"] != nearest_i:
-                        errs.append(
-                            "shot %s change_events[%d].downbeat_index=%s but nearest downbeat index is %d."
-                            % (sid, j, e.get("downbeat_index"), nearest_i)
-                        )
+                        errs.append("shot %s change_events[%d].downbeat_index=%s but nearest downbeat index is %d." % (sid, j, e.get("downbeat_index"), nearest_i))
 
-    # Continuity of start times (warn only; manual overlapping shots may be intentional)
     for i in range(1, len(shots)):
         a, b = shots[i - 1], shots[i]
-        if not isinstance(a, dict) or not isinstance(b, dict):
-            continue
-        if is_num(a.get("start")) and is_num(a.get("duration")) and is_num(b.get("start")):
-            end = a["start"] + a["duration"]
-            if b["start"] + 1e-4 < end:
+        if isinstance(a, dict) and isinstance(b, dict) and is_num(a.get("start")) and is_num(a.get("duration")) and is_num(b.get("start")):
+            if b["start"] + 1e-4 < a["start"] + a["duration"]:
                 warnings.append("shot %s starts before previous shot ends (overlap or cross-dissolve)." % b.get("shot_id", "?"))
     return errs, warnings
 
@@ -185,9 +265,11 @@ def main():
         return 1
     shots = sb.get("shots", [])
     total = sum(s.get("duration", 0) for s in shots if is_num(s.get("duration")))
-    print("OK: shots=%d duration_sum=%.2fs distinct_shot_size=%d distinct_composition=%d" % (
+    links = [s.get("shot_link") for s in shots[:-1] if isinstance(s, dict) and isinstance(s.get("shot_link"), dict)]
+    strengths = [l.get("link_strength", 0) for l in links if is_num(l.get("link_strength", 0))]
+    print("OK: shots=%d duration_sum=%.2fs distinct_shot_size=%d distinct_composition=%d continuity_pairs=%d avg_link_strength=%.2f" % (
         len(shots), total, len(set(s.get("shot_size") for s in shots)),
-        len(set(s.get("composition") for s in shots))))
+        len(set(s.get("composition") for s in shots)), len(links), (sum(strengths) / len(strengths) if strengths else 0)))
     return 0
 
 

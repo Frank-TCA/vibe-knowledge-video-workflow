@@ -3,36 +3,139 @@
   "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/toolchain_plan.schema.json",
   "title": "Toolchain Plan（阶段 4 按场景选择引擎/工具链与每镜路由）",
   "type": "object",
-  "required": ["master_engine", "master_engine_why", "master_license_status", "local_probe", "shot_routes", "external_tools", "proof_refs", "decision_basis", "fallback_plan"],
+  "required": [
+    "master_engine",
+    "master_engine_why",
+    "master_license_status",
+    "local_probe",
+    "shot_routes",
+    "external_tools",
+    "proof_refs",
+    "decision_basis",
+    "fallback_plan"
+  ],
   "properties": {
-    "schema_version": { "type": "string" },
-    "master_engine": { "type": "string", "enum": ["hyperframes", "remotion", "threejs", "blender", "custom"] },
-    "master_engine_why": { "type": "string", "minLength": 5 },
-    "master_license_status": { "type": "string", "minLength": 2 },
-    "local_probe": { "type": "object", "minProperties": 1, "additionalProperties": true },
+    "schema_version": {
+      "type": "string"
+    },
+    "master_engine": {
+      "type": "string",
+      "enum": [
+        "hyperframes",
+        "remotion",
+        "threejs",
+        "blender",
+        "fframes",
+        "kinetograph",
+        "videoflow",
+        "custom"
+      ]
+    },
+    "master_engine_why": {
+      "type": "string",
+      "minLength": 5
+    },
+    "master_license_status": {
+      "type": "string",
+      "minLength": 2
+    },
+    "local_probe": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": true
+    },
     "shot_routes": {
-      "type": "array", "minItems": 1,
+      "type": "array",
+      "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["shot_id", "engine", "integration_mode", "purpose", "asset_ids", "render_cost_estimate", "local_ready", "license_status", "fallback_engine"],
+        "required": [
+          "shot_id",
+          "engine",
+          "integration_mode",
+          "purpose",
+          "asset_ids",
+          "render_cost_estimate",
+          "local_ready",
+          "license_status",
+          "fallback_engine"
+        ],
         "properties": {
-          "shot_id": { "type": "string" },
-          "engine": { "enum": ["hyperframes", "remotion", "threejs", "blender", "gsap", "canvas", "svg", "other"] },
-          "integration_mode": { "enum": ["native", "embedded_three", "pre_render_asset", "subcomposition", "external_pre_render"] },
-          "purpose": { "type": "string", "minLength": 2 },
-          "asset_ids": { "type": "array", "items": { "type": "string" } },
-          "render_cost_estimate": { "type": "string" },
-          "local_ready": { "type": "boolean" },
-          "license_status": { "type": "string" },
-          "fallback_engine": { "type": "string" }
+          "shot_id": {
+            "type": "string"
+          },
+          "engine": {
+            "enum": [
+              "hyperframes",
+              "remotion",
+              "threejs",
+              "blender",
+              "fframes",
+              "kinetograph",
+              "videoflow",
+              "gsap",
+              "canvas",
+              "svg",
+              "other"
+            ]
+          },
+          "integration_mode": {
+            "enum": [
+              "native",
+              "embedded_three",
+              "pre_render_asset",
+              "subcomposition",
+              "external_pre_render"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 2
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "render_cost_estimate": {
+            "type": "string"
+          },
+          "local_ready": {
+            "type": "boolean"
+          },
+          "license_status": {
+            "type": "string"
+          },
+          "fallback_engine": {
+            "type": "string"
+          }
         },
         "additionalProperties": true
       }
     },
-    "external_tools": { "type": "array", "items": { "type": "object" } },
-    "proof_refs": { "type": "array", "items": { "type": "string" } },
-    "decision_basis": { "type": "array", "items": { "type": "string" } },
-    "fallback_plan": { "type": "string", "minLength": 5 }
+    "external_tools": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "proof_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_basis": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fallback_plan": {
+      "type": "string",
+      "minLength": 5
+    }
   },
   "additionalProperties": true
 }
