@@ -20,7 +20,7 @@ RISK_BUCKETS = {"未标注/未声明", "未声明/需核对", "自定义/非OSI"
 REQUIRED = [
     "README.md", "SKILL.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md",
     "CODE_OF_CONDUCT.md", "SECURITY.md", "CITATION.cff", ".gitignore",
-    "references/workflow.md", "references/Vibe知识大赏视频创作开源项目参考清单.md",
+    "references/workflow.md", "references/reference-projects.md", "references/Vibe知识大赏视频创作开源项目参考清单.md",
     "references/reference-archive.md", "references/project-analysis.md",
     "references/archive/README.md", "references/archive/projects.json", "references/archive/projects.csv",
     "schemas/beatgrid.schema.json", "schemas/director_plan.schema.json",
@@ -43,6 +43,12 @@ def main():
     for rel in REQUIRED:
         if not (ROOT / rel).exists():
             errors.append("missing required file: " + rel)
+
+    # 0. reference-projects ASCII alias must equal the Chinese-named canonical reference list
+    zh = ROOT / "references" / "Vibe知识大赏视频创作开源项目参考清单.md"
+    en = ROOT / "references" / "reference-projects.md"
+    if zh.exists() and en.exists() and zh.read_bytes() != en.read_bytes():
+        errors.append("references/reference-projects.md is out of sync with the Chinese-named reference list")
 
     # 1. project archive
     proj = ROOT / "references" / "archive" / "projects.json"

@@ -205,6 +205,7 @@ vibe-knowledge-video-workflow/
 ├─ THIRD_PARTY_NOTICES.md
 ├─ references/
 │  ├─ workflow.md                     # 完整工作流规范
+│  ├─ reference-projects.md              # ASCII 文件名别名（= 下面的中文清单）
 │  ├─ Vibe知识大赏视频创作开源项目参考清单.md
 │  ├─ reference-archive.md            # 306 仓库分类归档（VK-001–VK-306）
 │  ├─ project-analysis.md             # 清单分析与视频感优化报告
@@ -277,7 +278,8 @@ project-<slug>/
 
 - [SKILL.md](SKILL.md) — DSH Skill 入口
 - [references/workflow.md](references/workflow.md) — 完整规范（阶段、字段、评分、提示词模板、硬门槛）
-- [references/Vibe知识大赏视频创作开源项目参考清单.md](references/Vibe知识大赏视频创作开源项目参考清单.md)
+- [references/reference-projects.md](references/reference-projects.md) — 原始参考清单（ASCII 文件名别名；同目录 `Vibe知识大赏视频创作开源项目参考清单.md` 内容相同，供 Skill 使用）
+- [references/Vibe知识大赏视频创作开源项目参考清单.md](references/Vibe知识大赏视频创作开源项目参考清单.md) — 原始参考清单（中文文件名，Skill 兼容）
 - [references/reference-archive.md](references/reference-archive.md)
 - [references/project-analysis.md](references/project-analysis.md)
 - [references/archive/README.md](references/archive/README.md)
