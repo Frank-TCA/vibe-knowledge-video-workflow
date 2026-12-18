@@ -4,8 +4,16 @@
   "total_duration_sec": 10.0,
   "hook_variant": "A",
   "memory_points": [
-    { "id": "M01", "type": "counterintuitive_line", "text": "示例反常识金句" },
-    { "id": "M02", "type": "knowledge_device", "text": "示例可截图知识装置（三栏流程图）" }
+    {
+      "id": "M01",
+      "type": "counterintuitive_line",
+      "text": "示例反常识金句"
+    },
+    {
+      "id": "M02",
+      "type": "knowledge_device",
+      "text": "示例可截图知识装置（三栏流程图）"
+    }
   ],
   "shots": [
     {
@@ -14,12 +22,24 @@
       "act": 1,
       "start": 0.0,
       "duration": 2.0,
-      "copy_lines": ["示例第一句：一句反常识开场。"],
+      "copy_lines": [
+        "示例第一句：一句反常识开场。"
+      ],
       "beat_index": 0,
       "downbeat_index": 0,
       "change_events": [
-        { "type": "cut", "time_sec": 0.0, "downbeat_index": 0, "description": "开场硬切" },
-        { "type": "hero_event", "time_sec": 0.0, "downbeat_index": 0, "description": "主标题+母题入场" }
+        {
+          "type": "cut",
+          "time_sec": 0.0,
+          "downbeat_index": 0,
+          "description": "开场硬切"
+        },
+        {
+          "type": "hero_event",
+          "time_sec": 0.0,
+          "downbeat_index": 0,
+          "description": "主标题+母题入场"
+        }
       ],
       "shot_size": "全景",
       "composition": "中心",
@@ -28,25 +48,63 @@
       "focus": "反常识主标题",
       "text_role": "钩子",
       "retention_task": "hook",
-      "memory_point_refs": ["M01"],
+      "memory_point_refs": [
+        "M01"
+      ],
       "visual_peak": false,
       "motif_before": "闭合知识晶体",
       "motif_after": "裂开为三块",
       "visual_metaphor": "知识晶体裂开",
-      "motion_verbs": ["crack", "rotate"],
-      "motion_plan": ["晶体裂开", "粒子外溢"],
-      "motion_layers": ["主体", "背景粒子"],
+      "motion_verbs": [
+        "crack",
+        "rotate"
+      ],
+      "motion_plan": [
+        "晶体裂开",
+        "粒子外溢"
+      ],
+      "motion_layers": [
+        "主体",
+        "背景粒子"
+      ],
       "camera_move": "缓推",
       "transition_in": "hard_cut",
       "exit_transition": "match_cut",
-      "sfx_layer": ["whoosh", "impact"],
-      "sfx": [
-        { "type": "whoosh", "time_offset": 0.0, "downbeat_index": 0 },
-        { "type": "impact", "time_offset": 0.0, "downbeat_index": 0 }
+      "sfx_layer": [
+        "whoosh",
+        "impact"
       ],
-      "assets": ["lookkit/T1"],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "time_offset": 0.0,
+          "downbeat_index": 0
+        },
+        {
+          "type": "impact",
+          "time_offset": 0.0,
+          "downbeat_index": 0
+        }
+      ],
+      "assets": [
+        "lookkit/T1"
+      ],
       "safe_note": "无页眉无页脚；字幕在安全区，主视觉不遮字",
-      "rewrite_ref": ["R01"]
+      "rewrite_ref": [
+        "R01"
+      ],
+      "narrative_purpose": "钩子：用反常识制造冲突，让观众在 0–3s 停下来",
+      "gaze_target": "中心裂开的母题+反常识主标题",
+      "narrative_link_to_next": "晶体裂开的三块延续为下一镜数据图的三个维度",
+      "memory_symbol_ref": "crystal",
+      "depth_layers": [
+        "前景悬浮碎片",
+        "主体裂开的晶体",
+        "背景网格",
+        "氛围粒子"
+      ],
+      "lighting": "冷青侧逆光+边缘轮廓光+低强度体积雾",
+      "lens": "35mm 标准焦段，浅景深"
     },
     {
       "shot_id": "S02",
@@ -54,12 +112,24 @@
       "act": 1,
       "start": 2.0,
       "duration": 2.0,
-      "copy_lines": ["示例第二句：给出承诺/悬念。"],
+      "copy_lines": [
+        "示例第二句：给出承诺/悬念。"
+      ],
       "beat_index": 4,
       "downbeat_index": 1,
       "change_events": [
-        { "type": "cut", "time_sec": 2.0, "downbeat_index": 1, "description": "切到中景图表" },
-        { "type": "hero_event", "time_sec": 2.0, "downbeat_index": 1, "description": "图表生长" }
+        {
+          "type": "cut",
+          "time_sec": 2.0,
+          "downbeat_index": 1,
+          "description": "切到中景图表"
+        },
+        {
+          "type": "hero_event",
+          "time_sec": 2.0,
+          "downbeat_index": 1,
+          "description": "图表生长"
+        }
       ],
       "shot_size": "中景",
       "composition": "三分",
@@ -68,25 +138,63 @@
       "focus": "数据柱",
       "text_role": "承诺",
       "retention_task": "promise",
-      "memory_point_refs": ["M02"],
+      "memory_point_refs": [
+        "M02"
+      ],
       "visual_peak": true,
       "motif_before": "三块晶体",
       "motif_after": "排成三栏图表",
       "visual_metaphor": "晶体化为数据图",
-      "motion_verbs": ["grow", "count_up"],
-      "motion_plan": ["数据柱生长", "数字滚动"],
-      "motion_layers": ["主体数据", "背景网格"],
+      "motion_verbs": [
+        "grow",
+        "count_up"
+      ],
+      "motion_plan": [
+        "数据柱生长",
+        "数字滚动"
+      ],
+      "motion_layers": [
+        "主体数据",
+        "背景网格"
+      ],
       "camera_move": "横移",
       "transition_in": "match_cut",
       "exit_transition": "hard_cut",
-      "sfx_layer": ["riser", "click"],
-      "sfx": [
-        { "type": "riser", "time_offset": 0.0, "downbeat_index": 1 },
-        { "type": "click", "time_offset": 0.5, "downbeat_index": 1 }
+      "sfx_layer": [
+        "riser",
+        "click"
       ],
-      "assets": ["lookkit/data_grow"],
+      "sfx": [
+        {
+          "type": "riser",
+          "time_offset": 0.0,
+          "downbeat_index": 1
+        },
+        {
+          "type": "click",
+          "time_offset": 0.5,
+          "downbeat_index": 1
+        }
+      ],
+      "assets": [
+        "lookkit/data_grow"
+      ],
       "safe_note": "无页眉无页脚；安全区",
-      "rewrite_ref": ["R02"]
+      "rewrite_ref": [
+        "R02"
+      ],
+      "narrative_purpose": "常态代入/建立承诺：把旧认知图表化，留下悬念",
+      "gaze_target": "数据柱与上升的数字",
+      "narrative_link_to_next": "柱状图的三层结构被带入下一镜拆解",
+      "memory_symbol_ref": "crystal",
+      "depth_layers": [
+        "前景数字碎片",
+        "主体数据柱",
+        "背景网格",
+        "氛围光斑"
+      ],
+      "lighting": "冷色侧光+数据柱轮廓高光",
+      "lens": "50mm 标准焦段，中景浅景深"
     },
     {
       "shot_id": "S03",
@@ -94,11 +202,18 @@
       "act": 2,
       "start": 4.0,
       "duration": 2.0,
-      "copy_lines": ["示例第三句：推进拆解。"],
+      "copy_lines": [
+        "示例第三句：推进拆解。"
+      ],
       "beat_index": 8,
       "downbeat_index": 2,
       "change_events": [
-        { "type": "cut", "time_sec": 4.0, "downbeat_index": 2, "description": "切到近景拆解" }
+        {
+          "type": "cut",
+          "time_sec": 4.0,
+          "downbeat_index": 2,
+          "description": "切到近景拆解"
+        }
       ],
       "shot_size": "近景",
       "composition": "对角线",
@@ -107,24 +222,58 @@
       "focus": "拆解结构",
       "text_role": "说明",
       "retention_task": "payoff",
-      "memory_point_refs": ["M02"],
+      "memory_point_refs": [
+        "M02"
+      ],
       "visual_peak": false,
       "motif_before": "三栏图表",
       "motif_after": "拆成三层结构",
       "visual_metaphor": "图表拆解",
-      "motion_verbs": ["split", "orbit"],
-      "motion_plan": ["由图表拆为三层", "轨道粒子环绕"],
-      "motion_layers": ["主体图形", "粒子"],
+      "motion_verbs": [
+        "split",
+        "orbit"
+      ],
+      "motion_plan": [
+        "由图表拆为三层",
+        "轨道粒子环绕"
+      ],
+      "motion_layers": [
+        "主体图形",
+        "粒子"
+      ],
       "camera_move": "视差推进",
       "transition_in": "hard_cut",
       "exit_transition": "hard_cut",
-      "sfx_layer": ["swoosh", "foley"],
-      "sfx": [
-        { "type": "swoosh", "time_offset": 0.0, "downbeat_index": 2 }
+      "sfx_layer": [
+        "swoosh",
+        "foley"
       ],
-      "assets": ["lookkit/diagram"],
+      "sfx": [
+        {
+          "type": "swoosh",
+          "time_offset": 0.0,
+          "downbeat_index": 2
+        }
+      ],
+      "assets": [
+        "lookkit/diagram"
+      ],
       "safe_note": "无页眉无页脚；安全区",
-      "rewrite_ref": ["R03"]
+      "rewrite_ref": [
+        "R03"
+      ],
+      "narrative_purpose": "升级/代价：展示机制拆解，给后面顿悟做证据",
+      "gaze_target": "沿对角线拆开的三层结构",
+      "narrative_link_to_next": "三层结构的每一层与下一镜聚合后的光点位置对应",
+      "memory_symbol_ref": "crystal",
+      "depth_layers": [
+        "前景对角线光束",
+        "主体三层图",
+        "背景噪点纹理",
+        "氛围颗粒"
+      ],
+      "lighting": "暗调环境光+局部暖色轮廓光",
+      "lens": "85mm 中长焦，压缩空间"
     },
     {
       "shot_id": "S04",
@@ -132,12 +281,24 @@
       "act": 2,
       "start": 6.0,
       "duration": 2.0,
-      "copy_lines": ["示例第四句：反直觉转折与视觉峰值。"],
+      "copy_lines": [
+        "示例第四句：反直觉转折与视觉峰值。"
+      ],
       "beat_index": 12,
       "downbeat_index": 3,
       "change_events": [
-        { "type": "cut", "time_sec": 6.0, "downbeat_index": 3, "description": "切到特写" },
-        { "type": "hero_event", "time_sec": 6.0, "downbeat_index": 3, "description": "数字爆点+母题聚合" }
+        {
+          "type": "cut",
+          "time_sec": 6.0,
+          "downbeat_index": 3,
+          "description": "切到特写"
+        },
+        {
+          "type": "hero_event",
+          "time_sec": 6.0,
+          "downbeat_index": 3,
+          "description": "数字爆点+母题聚合"
+        }
       ],
       "shot_size": "特写",
       "composition": "层叠",
@@ -146,25 +307,63 @@
       "focus": "关键数字",
       "text_role": "数据",
       "retention_task": "reward",
-      "memory_point_refs": ["M01"],
+      "memory_point_refs": [
+        "M01"
+      ],
       "visual_peak": true,
       "motif_before": "三层结构",
       "motif_after": "聚合成一个光点",
       "visual_metaphor": "结构聚变成结论",
-      "motion_verbs": ["merge", "pulse"],
-      "motion_plan": ["聚合为光点", "光圈脉冲"],
-      "motion_layers": ["主体数字", "光束背景"],
+      "motion_verbs": [
+        "merge",
+        "pulse"
+      ],
+      "motion_plan": [
+        "聚合为光点",
+        "光圈脉冲"
+      ],
+      "motion_layers": [
+        "主体数字",
+        "光束背景"
+      ],
       "camera_move": "俯冲推近",
       "transition_in": "hard_cut",
       "exit_transition": "dissolve",
-      "sfx_layer": ["riser", "impact"],
-      "sfx": [
-        { "type": "riser", "time_offset": 1.0, "downbeat_index": 3 },
-        { "type": "impact", "time_offset": 2.0, "downbeat_index": 4 }
+      "sfx_layer": [
+        "riser",
+        "impact"
       ],
-      "assets": ["lookkit/data_peak"],
+      "sfx": [
+        {
+          "type": "riser",
+          "time_offset": 1.0,
+          "downbeat_index": 3
+        },
+        {
+          "type": "impact",
+          "time_offset": 2.0,
+          "downbeat_index": 4
+        }
+      ],
+      "assets": [
+        "lookkit/data_peak"
+      ],
       "safe_note": "无页眉无页脚；安全区",
-      "rewrite_ref": ["R04"]
+      "rewrite_ref": [
+        "R04"
+      ],
+      "narrative_purpose": "顿悟/画面证据：数字爆出并聚合成结论，情绪峰值",
+      "gaze_target": "中心爆出的关键数字与聚合光点",
+      "narrative_link_to_next": "聚合光点收缩为下一镜结尾的签名印记",
+      "memory_symbol_ref": "crystal",
+      "depth_layers": [
+        "前景光束/粒子",
+        "主体数字",
+        "背景暗角",
+        "氛围光束"
+      ],
+      "lighting": "强对比侧逆光+体积光+光晕",
+      "lens": "35mm 略广角，微距前后景深"
     },
     {
       "shot_id": "S05",
@@ -172,11 +371,18 @@
       "act": 3,
       "start": 8.0,
       "duration": 2.0,
-      "copy_lines": ["示例第五句：收束回扣并 CTA。"],
+      "copy_lines": [
+        "示例第五句：收束回扣并 CTA。"
+      ],
       "beat_index": 16,
       "downbeat_index": 4,
       "change_events": [
-        { "type": "cut", "time_sec": 8.0, "downbeat_index": 4, "description": "切到图形抽象收束" }
+        {
+          "type": "cut",
+          "time_sec": 8.0,
+          "downbeat_index": 4,
+          "description": "切到图形抽象收束"
+        }
       ],
       "shot_size": "图形抽象",
       "composition": "网格",
@@ -185,24 +391,58 @@
       "focus": "收尾金句与印记",
       "text_role": "金句",
       "retention_task": "cta",
-      "memory_point_refs": ["M01", "M02"],
+      "memory_point_refs": [
+        "M01",
+        "M02"
+      ],
       "visual_peak": false,
       "motif_before": "光谱光点",
       "motif_after": "闭合为签名印记",
       "visual_metaphor": "知识回到母题印记",
-      "motion_verbs": ["assemble", "lock"],
-      "motion_plan": ["光点聚合为印记", "金句书写"],
-      "motion_layers": ["主体印记", "背景网格"],
+      "motion_verbs": [
+        "assemble",
+        "lock"
+      ],
+      "motion_plan": [
+        "光点聚合为印记",
+        "金句书写"
+      ],
+      "motion_layers": [
+        "主体印记",
+        "背景网格"
+      ],
       "camera_move": "缓拉",
       "transition_in": "dissolve",
       "exit_transition": "fade",
-      "sfx_layer": ["chime"],
-      "sfx": [
-        { "type": "chime", "time_offset": 0.0, "downbeat_index": 4 }
+      "sfx_layer": [
+        "chime"
       ],
-      "assets": ["lookkit/end_lockup"],
+      "sfx": [
+        {
+          "type": "chime",
+          "time_offset": 0.0,
+          "downbeat_index": 4
+        }
+      ],
+      "assets": [
+        "lookkit/end_lockup"
+      ],
       "safe_note": "无页眉无页脚；安全区；片尾定格≤1.5s",
-      "rewrite_ref": ["R05"]
+      "rewrite_ref": [
+        "R05"
+      ],
+      "narrative_purpose": "回扣/行动：母题回到闭合符号，落下金句与 CTA",
+      "gaze_target": "中心签名印记+收尾金句",
+      "narrative_link_to_next": "结尾定格为封面/下一条的识别印记",
+      "memory_symbol_ref": "crystal",
+      "depth_layers": [
+        "前景柔和光粒",
+        "主体印记",
+        "背景收拢网格",
+        "氛围暗角"
+      ],
+      "lighting": "暖色轮廓光收束+柔和暗角",
+      "lens": "50mm 标准焦段，平缓拉远"
     }
   ]
 }

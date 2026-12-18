@@ -16,7 +16,9 @@ import sys
 REQUIRED = [
     "shot_id", "start", "duration", "copy_lines", "beat_index", "downbeat_index",
     "change_events", "shot_size", "composition", "subject_action", "bg_motion",
-    "focus", "text_role", "retention_task", "memory_point_refs", "visual_peak",
+    "focus", "gaze_target", "text_role", "narrative_purpose", "narrative_link_to_next",
+    "retention_task", "memory_point_refs", "memory_symbol_ref", "visual_peak",
+    "depth_layers", "lighting", "lens",
     "motif_before", "motif_after", "visual_metaphor", "motion_verbs", "motion_plan",
     "motion_layers", "camera_move", "transition_in", "exit_transition",
     "sfx_layer", "sfx", "assets", "safe_note", "rewrite_ref",
@@ -74,6 +76,12 @@ def validate(storyboard, beatgrid=None):
                 errs.append(tag + ": motion_layers must list at least 2 layers")
         else:
             errs.append(tag + ": motion_layers must be an integer >=2 or a list of layers")
+        dl = s.get("depth_layers")
+        if not isinstance(dl, list) or len(dl) < 3:
+            errs.append(tag + ": depth_layers must list at least 3 layers (foreground/subject/background/atmosphere)")
+        for k in ("gaze_target", "narrative_purpose", "narrative_link_to_next", "lighting", "lens", "memory_symbol_ref"):
+            if not isinstance(s.get(k), str) or not s.get(k, "").strip():
+                errs.append(tag + ": %s must be a non-empty string" % k)
         ev = s.get("change_events")
         if not isinstance(ev, list):
             errs.append(tag + ": change_events must be an array")
@@ -100,6 +108,15 @@ def validate(storyboard, beatgrid=None):
         errs.append("Same shot_size repeated more than 2 times consecutively (run=%d)." % max_run(sizes))
     if max_run(comps) > 2:
         errs.append("Same composition repeated more than 2 times consecutively (run=%d)." % max_run(comps))
+    sym_shots = [s.get("memory_symbol_ref") for s in shots if isinstance(s, dict) and s.get("memory_symbol_ref")]
+    from collections import Counter
+    counts = Counter(sym_shots)
+    if not counts:
+        errs.append("memory_symbol_ref must appear in at least 3 shots (opening/mid/ending).")
+    else:
+        main_sym, main_n = counts.most_common(1)[0]
+        if main_n < 3:
+            errs.append("memory_symbol_ref %r appears in only %d shot(s); need >=3 (opening/mid/ending)." % (main_sym, main_n))
 
     if beatgrid is not None:
         dbs = beatgrid.get("downbeats", [])

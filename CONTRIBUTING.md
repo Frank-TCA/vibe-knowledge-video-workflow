@@ -5,7 +5,7 @@
 ## 提交前
 
 1. 先搜索已有 Issue，避免重复。
-2. 大改动（新增阶段/改动 14 项确认/改变评分权重）请先开 Issue 讨论，写清：动机、影响范围、是否与现有硬规则冲突、如何验证。
+2. 大改动（新增阶段/改动 8 项确认/改变叙事评分权重或导演自动决策）请先开 Issue 讨论，写清：动机、影响范围、是否与现有硬规则冲突、如何验证。
 3. 不要提交任何 API Key、Token、Cookie、`.env`、私密素材或未获授权的音视频/字体/图片。
 4. 提交前请确保：
    - Markdown 为 UTF-8（无 BOM）、LF 换行；
@@ -16,7 +16,8 @@
 
 ```bash
 python scripts/check_beatgrid.py templates/beatgrid.example.json
-python scripts/check_storyboard.py templates/storyboard.example.json
+python scripts/check_director_plan.py templates/director_plan.example.json --beatgrid templates/beatgrid.example.json
+python scripts/check_storyboard.py templates/storyboard.example.json --beatgrid templates/beatgrid.example.json
 python scripts/check_selection.py templates/selection/scoring.example.json
 python scripts/check_repo.py
 ```
@@ -37,7 +38,8 @@ python scripts/check_repo.py
 ## 新增/修改规则
 
 - 任何硬门槛改动都必须同步更新：`references/workflow.md`、`SKILL.md`、`CHANGELOG.md`（Unreleased 段落）。
-- 新增 JSON 字段时，请同时更新对应 `schemas/*.json`、`templates/*.example.json` 和校验脚本。
+- 新增 JSON 字段时，请同时更新对应 `schemas/*.json`、`templates/*.example.json` 和校验脚本（含 `director_plan` / `storyboard` / `beatgrid` / `selection`）。
+- 任何改动不得削弱叙事弧线、8 项需求、双模式纪律、立体/电影感、记忆符号与重拍对齐等硬门槛；如需调整须先开 Issue 讨论。
 - 避免“只写结论、不给可验证口径”；新增指标必须写清定义、阈值、核验方式、例外。
 - 明确区分 **建议**（SHOULD）与 **硬规则**（MUST/硬门槛）。
 

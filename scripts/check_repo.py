@@ -23,14 +23,17 @@ REQUIRED = [
     "references/workflow.md", "references/Vibe知识大赏视频创作开源项目参考清单.md",
     "references/reference-archive.md", "references/project-analysis.md",
     "references/archive/README.md", "references/archive/projects.json", "references/archive/projects.csv",
-    "schemas/beatgrid.schema.json", "schemas/storyboard.schema.json", "schemas/selection.schema.json",
-    "templates/brief.example.md", "templates/rewrite.example.md", "templates/retention_curve.example.md",
-    "templates/look_kit.example.md", "templates/publish.example.md", "templates/beatgrid.example.json",
+    "schemas/beatgrid.schema.json", "schemas/director_plan.schema.json",
+    "schemas/storyboard.schema.json", "schemas/selection.schema.json",
+    "templates/brief.example.md", "templates/narrative_arc.example.md", "templates/rewrite.example.md",
+    "templates/retention_curve.example.md", "templates/look_kit.example.md", "templates/publish.example.md",
+    "templates/beatgrid.example.json", "templates/director_plan.example.json",
     "templates/storyboard.example.json", "templates/experiments.example.json",
     "templates/selection/needs.example.md", "templates/selection/candidates.example.json",
     "templates/selection/scoring.example.json", "templates/selection/chosen_assets.example.json",
     "templates/selection/scan_coverage.example.json",
-    "scripts/check_beatgrid.py", "scripts/check_storyboard.py", "scripts/check_selection.py",
+    "scripts/check_beatgrid.py", "scripts/check_director_plan.py", "scripts/check_storyboard.py",
+    "scripts/check_selection.py",
 ]
 
 
@@ -57,9 +60,12 @@ def main():
 
     # 2. key topics in docs
     checks = {
-        "references/workflow.md": ["传播力", "downbeat_hit_ratio", "sample_first5_B", "阶段 11", "scan_coverage", "look_kit"],
-        "SKILL.md": ["传播力", "downbeat_hit_ratio", "sample_first5_B", "阶段 11", "scan_coverage", "look_kit"],
-        "README.md": ["传播力", "downbeat_hit_ratio", "sample_first5", "阶段 11", "MIT License"],
+        "references/workflow.md": ["叙事弧线", "七拍", "director_plan.json", "downbeat_hit_ratio",
+                                    "sample_first5_B", "depth_layers", "memory_symbol", "8 项", "阶段 11"],
+        "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "downbeat_hit_ratio",
+                     "sample_first5_B", "depth_layers", "memory_symbol", "8 项", "阶段 11"],
+        "README.md": ["叙事弧线", "七拍", "director_plan", "downbeat_hit_ratio",
+                      "sample_first5", "depth_layers", "memory_symbol", "8 项", "MIT License"],
     }
     for rel, words in checks.items():
         p = ROOT / rel

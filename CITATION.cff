@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "如果本工作流对你的创作或研究有帮助，请引用本仓库。"
 title: "Vibe知识大赏 · 爆款视频创作工作流"
 type: software
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-18"
 authors:
   - name: "Frank"
@@ -14,4 +14,4 @@ keywords:
   - dsh-skill
   - video-essay
   - motion-graphics
-abstract: "一套把文案做成有视频感、可复现、可复盘的知识短片的工作流：爆款改写、传播力/留存评分、14 项需求确认、重拍驱动分镜、全量开源资产选型、A/B 样片与发布后复盘。"
+abstract: "一套以叙事弧线为核心、把文案做成有故事线、强立体感、强电影视觉感、强记忆点、能成为爆款并可复现的知识短片工作流：故事母题/七拍弧线、8 项需求确认、导演组自动语法、重拍驱动分镜、全量 306 仓资产选型、A/B 样片与发布后复盘。"

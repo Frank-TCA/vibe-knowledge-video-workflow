@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/director_plan.schema.json",
+  "title": "Director Plan（阶段 3 故事导演组自动决策）",
+  "type": "object",
+  "required": [
+    "narrative",
+    "memory_symbol",
+    "visual_grammar",
+    "cinematic_depth",
+    "sound_design",
+    "mode_grammar"
+  ],
+  "properties": {
+    "narrative": {
+      "type": "object",
+      "required": [
+        "premise",
+        "protagonist",
+        "desire",
+        "obstacle",
+        "stakes",
+        "beats",
+        "tension_curve",
+        "open_loops"
+      ],
+      "properties": {
+        "beats": {
+          "type": "array",
+          "minItems": 7
+        },
+        "tension_curve": {
+          "type": "array",
+          "minItems": 7
+        },
+        "open_loops": {
+          "type": "array",
+          "minItems": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "memory_symbol": {
+      "type": "object",
+      "required": [
+        "name",
+        "before",
+        "transformation",
+        "after",
+        "appearances",
+        "screenshot_frame",
+        "catchphrase"
+      ],
+      "properties": {
+        "appearances": {
+          "type": "array",
+          "minItems": 3
+        }
+      },
+      "additionalProperties": true
+    },
+    "visual_grammar": {
+      "type": "object",
+      "required": [
+        "rhythm_policy",
+        "motion_policy",
+        "camera_policy",
+        "transition_policy",
+        "hero_shot_ids"
+      ],
+      "additionalProperties": true
+    },
+    "cinematic_depth": {
+      "type": "object",
+      "required": [
+        "spatial_depth",
+        "depth_layers_min",
+        "depth_cue_shot_ratio_target",
+        "hero_shot_interval_sec",
+        "lighting",
+        "lens_policy",
+        "rules"
+      ],
+      "properties": {
+        "depth_layers_min": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "spatial_depth": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sound_design": {
+      "type": "object",
+      "required": [
+        "sfx_layers",
+        "sfx",
+        "per_beat_max_primary_sfx",
+        "mix_policy"
+      ],
+      "properties": {
+        "per_beat_max_primary_sfx": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        }
+      },
+      "additionalProperties": true
+    },
+    "mode_grammar": {
+      "type": "object",
+      "required": [
+        "voice_mode",
+        "voiced",
+        "no_voice"
+      ],
+      "properties": {
+        "voice_mode": {
+          "enum": [
+            "voiced",
+            "no_voice",
+            "有口播",
+            "无口播"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

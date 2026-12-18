@@ -1,8 +1,8 @@
 # needs.md 示例（阶段 4 组件需求）
 
 - 项目：`<slug>`
-- 输入摘要：brief 14 项 + visual_style + rhythm_plan + storyboard + beatgrid/downbeats
-- 目标：全量挖掘开源清单 306 仓 + 本机/registry/Look Kit，按视频感六维评分选最优。
+- 输入摘要：narrative_arc.md + retention_curve.md + brief（8 项）+ visual_style + director_plan + rhythm_plan + storyboard + beatgrid/downbeats
+- 目标：按 `narrative_arc.md` 的七拍弧线、记忆符号与 8 项需求，全量挖掘开源清单 306 仓 + 本机/registry/Look Kit，按电影感/立体感/记忆点六维评分选最优。
 
 | need_id | 组件角色 | 用于 shot_id | 要制造的「视频感机制」 | 硬约束 | Look Kit 可复用组件 | 候选数目标 |
 |---|---|---|---|---|---|---|

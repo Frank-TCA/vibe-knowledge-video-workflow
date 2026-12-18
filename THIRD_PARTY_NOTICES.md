@@ -2,6 +2,10 @@
 
 本仓库（`vibe-knowledge-video-workflow`）采用 MIT License，详见 `LICENSE`。
 
+## 0. 外部方法论参考（非代码/非素材）
+
+- 豆包文章《知识视频爆款制作方法》：https://www.doubao.com/thread/xjZ0Qesqfy2IH8Nxh 。本项目仅借鉴其观点与结构（冲突/画面证据/情绪转折/记忆符号、故事母题公式、镜头表六问、有口播/无口播双模式纪律）并转化为自身规则，**不复制原文、不包含其图片/视频/代码/素材**，也不代表其作者或平台对本项目的认可或背书。原文内容与可用性请以原链接为准并遵守原平台条款。
+
 ## 1. 第三方开源项目
 
 - `references/Vibe知识大赏视频创作开源项目参考清单.md`、`references/reference-archive.md` 与 `references/archive/` 中列出/分析的项目均为独立第三方仓库，**源码、模型、字体、音频与素材不随本仓库分发**。

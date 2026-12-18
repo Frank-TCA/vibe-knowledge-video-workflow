@@ -2,7 +2,10 @@
   "schema_version": "1.0",
   "need_id": "N01",
   "role": "hero_visual",
-  "shot_ids": ["S01", "S04"],
+  "shot_ids": [
+    "S01",
+    "S04"
+  ],
   "scoring_scale": 100,
   "dimension_max": {
     "video_feel_gain": 30,
@@ -78,11 +81,14 @@
     }
   ],
   "primary_id": "C01",
-  "backup_ids": ["C02"],
+  "backup_ids": [
+    "C02"
+  ],
   "fallback": "若 C01 proof 未达预期：使用 C02 自建组件，并回退至走查 2.5D 分层形变；不采用未授权的 C03。",
   "proof": {
     "path": "04_assets/selection/proof/N01_C01.mp4",
     "duration_sec": 1.0,
     "check": "已看：S01 开场是否能形成母题裂变峰；与重拍对齐；不影响安全区/可读性。实际项目需填写真实 proof 结果。"
-  }
+  },
+  "scoring_note": "六维：电影感与立体感增益30 / 叙事与镜头节奏适配20 / 风格母题统一15 / 可控性与可组合15 / 记忆点与回扣10 / 落地成本10；许可/付费为资格门槛不计分。候选应服务叙事拍、记忆符号与去PPT感。"
 }
