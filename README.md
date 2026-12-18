@@ -292,7 +292,7 @@ python scripts/check_beatgrid.py templates/beatgrid.example.json
 python scripts/check_director_plan.py templates/director_plan.example.json --beatgrid templates/beatgrid.example.json
 python scripts/check_toolchain_plan.py templates/toolchain_plan.example.json --storyboard templates/storyboard.example.json
 python scripts/check_storyboard.py templates/storyboard.example.json --beatgrid templates/beatgrid.example.json
-python scripts/export_storyboard_md.py templates/storyboard.example.json -o /tmp/storyboard.md
+python scripts/export_storyboard_md.py templates/storyboard.example.json -o templates/storyboard.example.md
 python scripts/check_selection.py templates/selection/scoring.example.json
 ```
 

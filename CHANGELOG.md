@@ -10,6 +10,7 @@
 - md 内容：头部摘要、镜头总表、逐镜可读卡片（叙事目的、文案、state_change、景别构图、主体动作、镜头/焦段/光影、depth_layers、动效、声音、转场、shot_link、记忆符号、资产/安全/rewrite_ref、change_events）、连续性矩阵、读片自检点。
 - **关口3 回执与提问必须同时报 `storyboard.json` 与 `storyboard.md` 的绝对路径+可点击链接，先让用户读 md 再确认采用/修改**；未交 md 不得过关口3/不得生成样片。
 - 新增 `templates/storyboard.example.md`（示例自动生成）、`scripts/export_storyboard_md.py`；`check_repo.py` 校验示例 md 存在；README/SKILL/AGENTS/workflow 同步。
+- **可读版 Markdown 排版整理**：总览表精简为 7 列，逐镜卡片采用固定分组（叙事与文案 / 画面与电影感 / 动效编排 / 记忆与符号 / 声音与转场 / 衔接下一镜 / 资产安全引用）与二级缩进；连续性矩阵改为紧凑 7 列；审片自检 checkbox；修复片尾/衔接块换行与 SFX 事件展示。
 
 > 仅本地 git 提交，未推送 GitHub、未打 tag。
 

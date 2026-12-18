@@ -105,7 +105,7 @@ def main():
     md = ROOT / "templates" / "storyboard.example.md"
     if md.exists():
         mdt = md.read_text(encoding="utf-8")
-        for needle in ("## 1. 一眼看懂", "## 2. 逐镜可读卡片", "## 3. 镜头缝合", "shot_link"):
+        for needle in ("## 1. 镜头总览", "## 2. 逐镜可读卡片", "## 3. 镜头缝合 / 连续性矩阵", "shot_link", "## 4. 读片 / 审片自检"):
             if needle not in mdt:
                 errors.append("templates/storyboard.example.md missing readable section: " + needle)
     else:
