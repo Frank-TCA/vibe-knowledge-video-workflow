@@ -1,8 +1,8 @@
 # Vibe知识大赏 · 爆款视频创作工作流
 
-> **v1.1 · 叙事驱动 / 电影感升级版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
+> **v1.2 · 叙事驱动 / 电影感 / 多引擎版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
 
-[![version](https://img.shields.io/badge/version-v1.1.0-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-v1.2.0-blue.svg)](#版本)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 本项目是一套可被 **DeepSeek Harness（DSH）** 直接加载的 Skill，也是可独立阅读、可验证的视频创作生产规范。它不是“模板合集”，而是把**叙事弧线、故事母题、导演镜头语言、声音设计、全量开源资产选型、确定性验收**串成一条可审计的生产线。
@@ -24,6 +24,27 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 6. **记忆符号 `memory_symbol`**：一个简单、可重复≥3 次、有变化（初始→形变→回报态）、可截图、可口播的核心符号；贯穿开头/中段/结尾，主视觉封面与至少 1 个标题/置顶评论复用。配 ≥2 类 `memory_points[]`（含反常识金句或可截图知识装置之一）。
 
 > **外部方法论参考（取长补短）**：豆包文章《知识视频爆款制作方法》— https://www.doubao.com/thread/xjZ0Qesqfy2IH8Nxh 。本工作流借鉴其“冲突 / 画面证据 / 情绪转折 / 记忆符号”“故事母题公式”“镜头表六问”“有口播/无口播双模式纪律”等思路，并与本项目的可执行硬门槛融合；原文为外部资料，本仓库不复制其正文，也不代表其作者或平台背书。该链接为外部第三方页面，请注意核实内容并遵守其条款。
+
+---
+
+## v1.2 新增：多引擎工具链按场景选择
+
+不在开工时锁死单一引擎。阶段 4 在资产选型的同时，根据**每镜的叙事任务 + 立体/电影/记忆点需求 + 本机真实工具 + 许可/成本 + 团队复用**选择主时间线和每镜路由，写入 `02_story/toolchain_plan.json`：
+
+| 实际场景 | 首选工具/引擎 | 说明 |
+|---|---|---|
+| 2D/2.5D 动字、数据图表、流程图、转场、字幕、快速迭代 | **HyperFrames（默认主时间线，Apache-2.0）** | HTML/CSS/SVG/Canvas/GSAP，逐帧确定性，可嵌 Three.js canvas、引入 Blender 预渲素材 |
+| 已有 React 工程/组件库、复杂 UI/状态复用 | **Remotion（备选主时间线）** | 个人/小团队 MIT；**>3 人公司商业使用需授权**；无复用收益不选，不维护两个主时间线 |
+| 实时 3D/2.5D 空间、相机环绕/推近、景深、shader、粒子、3D 模型/数据、强立体 hero 镜头 | **Three.js（MIT）** | 嵌入 HyperFrames/Remotion 同一 HTML 时间线并显式时间驱动，或同参预渲；性能超限降级 2.5D / Blender 预渲 |
+| 离线高保真 hero 镜头：光线追踪/全局光、体积光/雾、玻璃金属布料、复杂几何、物理/流体/烟雾仿真 | **Blender（预渲素材）** | 预渲 PNG 序列或带 alpha ProRes/WebM 引入主时间线；不直接做样片主时间线；显式估算渲染时间；GPL 工程/脚本义务自查 |
+| 现成效果/资产 | **阶段 4 全量 306 仓 + 本机/registry + Look Kit** | 六维评分 + 许可资格 + proof；`engine_compatibility` 明确列可用引擎 |
+
+- **允许混合**：如 HyperFrames 主时间线 + Three.js 嵌入 S03/S04 + Blender 预渲 hero 镜头素材（如已安装且获批）。
+- **必须记录**：`master_engine`、`master_engine_why`、`master_license_status`、`local_probe`、`shot_routes[]`（`engine, integration_mode, purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine`）、`external_tools`、`proof_refs`、`decision_basis`、`fallback_plan`。
+- **必须 proof**：每种拟用引擎/混合路线至少对目标镜头做一个 0.5–2s 低清 proof（Blender 可低采样/单帧短段、Three.js 嵌 HTML、Remotion 仅所需组件），验证立体/电影/记忆点且不破坏可读/安全框/重拍对齐；不达标换 fallback。
+- **真实环境**：先探测已装工具/版本/路径；不得声称未安装引擎可用；缺失工具或付费/授权先取得同意，否则走已记录 fallback。
+- **混合一致性**：一个主时间线最终合成；子渲素材标 `start_sec/duration_sec`，统一帧率/分辨率/色彩/透明通道/重拍对齐；引擎/工具版本进缓存依赖；路线变更重出受影响镜头/样片；实际路线/fallback 统计进 `production_report.md`。
+- **原则**：工具为叙事/强立体/电影感/记忆点/爆款服务，不为用工具而用——简单 2D/图表不强行上 3D，重 3D/光影/仿真不硬用 2D 糊弄。
 
 ---
 
@@ -128,8 +149,9 @@ flowchart TD
 - `hook_variants.json`：钩子 A/B 各前 5 镜完整覆盖字段，均过校验
 - `look_kit.md` + **必做四段 animatic**（开场前 5 镜 / 首高潮 / 中段 5–8s / 收尾；不新增人工关口）
 
-### 阶段 4：影院级资产深挖与选型
+### 阶段 4：影院级资产深挖与选型 + 多引擎路由
 
+- **工具链路由**（见上「v1.2 新增」）：写 `toolchain_plan.json`；真实探测本机、按场景选 HyperFrames/Remotion/Three.js/Blender 或混合，关键路线做 proof。
 - `needs.md` 先盘点 Look Kit 可复用组件；再对参考清单 **306 个规范仓库 + 本机素材 + HyperFrames registry** 同池全量检索，拆具体 `subcomponent`
 - `scan_coverage.json`：`scanned_total=306`、按分类扫描、初筛、深读、eligible、shortlisted、排除原因
 - **六维评分 100**：**电影感与立体感增益 30** / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本与性能 10；每维+总分附机制/示例证据
@@ -144,7 +166,7 @@ flowchart TD
 - **⑤ 音频轨**：bgm/sfx 全量；有口播时按前 5 镜总时长试配 `vo_sample.wav`/`mix_sample.wav`（B 版差异用 `_B`）；锁定后阶段 8 补全 `vo.wav`/`final_mix.wav`。用户音乐样本级剪裁/补足 + 剪裁处 1–2s 淡出；-14 LUFS / -1 dBTP。
 - **⑥ 前 5 镜冷开场样片 A/B（关口 3）**：`sample_first5.mp4`（A，推荐钩子）/`sample_first5_B.mp4`（B，备选钩子），时长=该版前 5 镜 duration 之和，**不固定 10 秒**；**前 5 镜须走完七拍前三拍（钩子→常态代入→冲突打破+open loop）**；每镜 `depth_layers≥3`、至少 2 镜有深度线索且 ≥1 镜主动运镜；≥1 次记忆符号；无页眉/页脚常驻栏；两版均报绝对可点击路径。
 - **⑦ 样片确认（关口 4）**：先选 A/B 钩子，再重走 **8 项确认**；不变确认放行，要改换选项/自定义；样片意见（节奏/镜头/空间/光影/转场/音效）由导演组自动调整；任何变更重出受影响样片；8 项全部锁定且满意才解锁阶段 8–11。
-- **⑧ 全片渲染**：镜头级缓存依赖哈希（只重渲失效镜头、样片与全片共享）；输出 `video_feel_report.json` + `production_report.md`（含 `depth_layers_avg/depth_cue_shot_ratio/hero_shot_count/flat_light_run_max/memory_symbol_appearances/narrative_beats_covered/voice_mode_rule_pass`）。
+- **⑧ 全片渲染**：镜头级缓存依赖哈希（只重渲失效镜头、样片与全片共享）；输出 `video_feel_report.json` + `production_report.md`（含 `depth_layers_avg/depth_cue_shot_ratio/hero_shot_count/flat_light_run_max/memory_symbol_appearances/narrative_beats_covered/voice_mode_rule_pass` 与实际引擎/路线/fallback 统计）。
 - **⑨ 审片（关口 5）**：帧/动效/画面变化-重拍对齐 100% / **叙事弧线审片** / **立体与电影视觉审片** / **口播双模式审片** / 留存记忆点 / 响度/覆盖率/事实/对比/安全框/无眉脚/反幻灯片；`video_feel_score ≥80`。
 - **⑩ 交付**：横竖 MP4；封面每版 2–3 张候选含 **A/B 双主推各 1 张 + 备选**（封面主视觉复用成片记忆符号/母题）；`publish.md` 含 3 标题候选（A/B 双主推 + 备选；以「Vibe知识大赏」开头 + #vibe知识大赏 @抖音科技；附实验假设/ID）、置顶评论 CTA、出处、QA 报告、源码；写 `09_growth/experiments.json`。
 - **⑪ 发布后复盘（24–72h）**：2s 跳出/5s 完播/完播率/平均播放/互动率/封面点击 → `post_publish_review.md`；有效结论回写 `look_kit.md`、叙事母题/记忆符号库、钩子库与模板；下一支从阶段 0 重走。
@@ -187,13 +209,13 @@ vibe-knowledge-video-workflow/
 │  ├─ reference-archive.md            # 306 仓库分类归档（VK-001–VK-306）
 │  ├─ project-analysis.md             # 清单分析与视频感优化报告
 │  └─ archive/ (projects.json / projects.csv / README.md)
-├─ schemas/ (beatgrid / director_plan / storyboard / selection .schema.json)
+├─ schemas/ (beatgrid / director_plan / toolchain_plan / storyboard / selection .schema.json)
 ├─ templates/
 │  ├─ narrative_arc.example.md  rewrite.example.md  retention_curve.example.md
 │  ├─ brief.example.md  look_kit.example.md  publish.example.md
-│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  storyboard.example.json
+│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  storyboard.example.json
 │  └─ selection/ (needs.example.md candidates/scoring/chosen_assets/scan_coverage .example.json)
-├─ scripts/ (check_beatgrid.py check_director_plan.py check_storyboard.py check_selection.py check_repo.py)
+├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_selection.py check_repo.py)
 └─ .github/ (ISSUE_TEMPLATE/ + PULL_REQUEST_TEMPLATE.md)
 ```
 
@@ -225,6 +247,7 @@ Windows：`%USERPROFILE%\.dsh\skills\vibe-knowledge-video-workflow\`。
 python scripts/check_repo.py
 python scripts/check_beatgrid.py templates/beatgrid.example.json
 python scripts/check_director_plan.py templates/director_plan.example.json --beatgrid templates/beatgrid.example.json
+python scripts/check_toolchain_plan.py templates/toolchain_plan.example.json --storyboard templates/storyboard.example.json
 python scripts/check_storyboard.py templates/storyboard.example.json --beatgrid templates/beatgrid.example.json
 python scripts/check_selection.py templates/selection/scoring.example.json
 ```
@@ -238,7 +261,7 @@ project-<slug>/
 ├─ 00_input/ copy.md 授权与来源.md
 ├─ 00_brief/ brief.md options_seen.json
 ├─ 01_rewrite/ schemes.json narrative_arc.md retention_curve.md rewrite.md facts.md coverage.json
-├─ 02_story/ visual_style.md director_plan.json rhythm_plan.json storyboard.json hook_variants.json look_kit.md animatic/
+├─ 02_story/ visual_style.md director_plan.json toolchain_plan.json rhythm_plan.json storyboard.json hook_variants.json look_kit.md animatic/
 ├─ 03_preview/ round-01/…round-NN/（sample_first5.mp4、sample_first5_B.mp4、check.md、check_B.md、changed_nodes.json）
 ├─ 04_assets/ selection/（needs/candidates/scoring/chosen_assets/scan_coverage/proof）+ assets 子目录
 ├─ 05_audio/ doc/beatgrid.json doc/downbeats.md bgm_source.* bgm.wav sfx.wav vo_sample.wav vo_sample_B.wav mix_sample.wav mix_sample_B.wav vo.wav final_mix.wav
@@ -270,8 +293,8 @@ project-<slug>/
 
 ## 版本
 
-- 当前版本：**v1.1.0**（2026-12-18）
-- 上一版本：v1.0.0（首个公开版）
+- 当前版本：**v1.2.0**（2026-12-18）
+- 上一版本：v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
 - 详细变更：[CHANGELOG.md](CHANGELOG.md)
 
 ## 贡献与许可

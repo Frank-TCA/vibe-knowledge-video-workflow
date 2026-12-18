@@ -1,6 +1,6 @@
 ---
 name: vibe-knowledge-video-workflow
-description: Vibe知识大赏 知识短片/知识视频创作的全流程工作流（v1.1 叙事驱动版）。用户给文案要做知识短片、知识动画、科普视频、Vibe知识大赏 风格成片，或说“按 Vibe知识大赏 工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 306 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
+description: Vibe知识大赏 知识短片/知识视频创作的全流程工作流（v1.2 叙事驱动 / 多引擎版；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/混合并写 toolchain_plan.json）。用户给文案要做知识短片、知识动画、科普视频、Vibe知识大赏 风格成片，或说“按 Vibe知识大赏 工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 306 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
 ---
 
 # Vibe知识大赏 · 爆款视频创作工作流（v1.1 叙事驱动版）
@@ -29,6 +29,7 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 8. **去 PPT / 强立体 / 强电影 / 强记忆点硬门槛**：见「硬门槛」；`video_feel_score ≥80` 才出全片/交付；`downbeat_hit_ratio = 100%`（误差≤1帧，样片与全片同标准）；`memory_symbol` 至少 3 次出现（开头/中段/结尾）并有初始→形变→回报态。
 9. **口播 / 无口播双模式纪律**：有口播——句子简短（≤18–25 汉字）、一意一句、术语通俗解释，每 10–15s 新悬念/证据/转折，关键句前后 0.3–0.8s 停顿，字幕只关键词/关键数字/结论（≤2 行），画面不逐字配图、不机械念稿；无口播——一镜一信息、改写句 100% 上屏且每句≥2.2s、主副字幕/关键词/图形化知识装置，音乐/音效/画面证据承担叙事，禁止图片轮播/文字堆砌/无动作静镜。两者都**不让画面承担文章全部文字、不让配音机械朗读文章**。
 10. **交付路径**：`rewrite.md`、每轮 A/B 样片与各自自查表必须给出可点击绝对落盘路径；未报视为未交稿/未交样片，不得要求确认或解锁全片。
+11. **多引擎工具链按场景选择（v1.2）**：不在开工时锁死单一引擎。阶段4探测本机环境/许可/成本，按每镜实际场景选主时间线（HyperFrames 或 Remotion 二选一）+ 每镜路由（Three.js 实时 3D 嵌入、Blender 离线预渲 hero 镜头素材、HyperFrames 2D/2.5D）+ fallback；写 `02_story/toolchain_plan.json` 并对关键路线做 proof。外部安装/下载/付费/Remotion 公司授权/未声明许可必须先获明确同意，未获批不得用，走 fallback；混合路线保持帧率/分辨率/色彩/时间码/重拍一致；引擎/工具版本纳入缓存依赖。
 
 ## 阶段 0 · 爆款改写方案（以叙事弧线为核心；先于一切确认；关口 0）
 
@@ -165,7 +166,20 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 - **必做内部动态预演（Animatic，不新增人工关口）**：正式资产精修前，低保真色块/大字/占位图按真实 `beatgrid/downbeats` 生成四段低清预演：①开场前5镜（A/B各一段更佳，至少A）②第一次视觉高潮 ③中段5–8s ④收尾；落盘 `02_story/animatic/` + `animatic_report.md`（检查七拍因果/镜长/景别/空间层次/运动覆盖/重拍对齐/留白重拍/记忆符号出现）；不达标先改分镜；不替代阶段6 A/B 前5镜真实样片。
 - **留存曲线**：`retention_curve.md` 覆盖 0–3s/3–8s/8.6s/**每10–15s新悬念/证据/转折/奖励**/结尾回扣或CTA；不能有>20s无新问题/无奖励疲软段。
 
-## 阶段 4 · 影院级资产 & 组件准备（全量开源资产深挖 + 叙事/立体/电影感/记忆点六维评分选优；样片之前）
+## 阶段 4 · 影院级资产 & 组件准备（全量开源资产深挖 + 叙事/立体/电影感/记忆点六维评分选优 + 工具链/引擎按场景路由；样片之前）
+
+### 7.1 工具链 / 引擎路由（必须，与资产选型同步做）
+不在开工时锁死单一引擎；根据**实际场景/每镜叙事任务 + 本机环境 + 许可/成本**选主时间线 + 每镜路由 + 预渲资产（工具服务故事/立体/电影感/记忆点，不为用工具而用；简单2D不强上3D，重3D/光影/模拟不硬用2D糊弄）：
+- **HyperFrames（默认主时间线，Apache-2.0）**：HTML/CSS/SVG/Canvas/GSAP 的 2D/2.5D 动字、图表、流程图、转场、粒子/渐变、快速可迭代；逐帧确定性，可嵌入 Three.js canvas、引入 Blender 预渲素材。
+- **Remotion（备选主时间线/子 composition；公司>3人商业使用需授权）**：已有 React 工程/组件库、复杂 UI/状态复用收益大于学习/授权成本时用；个人/小团队 MIT；不要为多引擎维护两个主时间线，不必要不选。
+- **Three.js（MIT）**：实时 WebGL 3D/2.5D 空间、可旋转相机/景深/透视、shader/后处理、粒子、3D 模型/数据、强立体 hero 镜头；嵌入 HyperFrames/Remotion 同一 HTML 时间线并显式时间驱动，或同参预渲成素材；控制性能/逐帧确定（显式时间、固定种子、无运行时随机/网络）；降级：2.5D SVG/GSAP 分层或 Blender 预渲。
+- **Blender（离线预渲素材，不直接做样片主时间线）**：复杂几何/雕刻、光线追踪/全局光、体积光/雾、玻璃金属布料、物理/流体/烟雾、复杂材质的 hero 镜头；预渲成 PNG 序列/带 alpha ProRes/WebM/MP4 引入主时间线；显式估算 CPU/GPU/重渲成本；GPL 工程/脚本义务与输出用法自查；缺 Blender/需安装/插件付费先取得同意；不划算/不达标降级 Three.js 或 2.5D。
+- **混合允许**：如 HyperFrames 主时间线 + Three.js 嵌入 3D 镜头 + Blender 预渲 hero 素材；一个主时间线最终合成，子渲素材标明 `start_sec/duration_sec`，帧率/分辨率/色彩/透明通道/重拍对齐一致。
+- **选型/开源资产**：`engine_compatibility` 明确列可运行的引擎（hyperframes/remotion/threejs/blender/gsap/canvas/svg 等）；按阶段4六维评分+资格门槛选 primary/backup；资产/引擎/look kit 可来自阶段4全量306仓+本机+registry；外部安装/下载/付费/未声明许可先获批。
+- **真实环境探测**：检查本机已装工具/版本/路径/许可；不得声称未安装引擎可用；缺失工具先取得用户同意再装/购买，否则走可用 fallback。
+- **输出 `02_story/toolchain_plan.json`（必需）**：`master_engine, master_engine_why, master_license_status, local_probe, shot_routes[]（shot_id, engine, integration_mode native/embedded_three/pre_render_asset, purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine）, external_tools[], proof_refs[], decision_basis, fallback_plan`；并同步 `brief.md` 的付费/外装授权状态。
+- **proof**：每种拟用引擎/混合路线至少对目标镜头做 0.5–2s 低清 proof（Blender 可低采样/单帧短段；Three.js 嵌 HTML；Remotion 仅所需组件），验证立体层次/电影质感/记忆点/动作清晰且不破可读/安全框/重拍；不达标/成本超预期 → 换 fallback 更新评分/计划；通过后才大规模使用。
+- **变更**：proof不达标/本机不可用/成本/许可变化/找到更合适开源组件 → 重做路由+选型+proof；更新 toolchain_plan、缓存依赖（引擎/工具版本），重渲受影响镜头并重出受影响样片。
 
 - **输入**：已确认文案/改写稿 + `narrative_arc.md`/`retention_curve.md` + `brief.md` **8项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物）+ `visual_style.md` + `director_plan.json` + `rhythm_plan.json` + 每镜 `narrative_purpose/shot_size/composition/subject_action/depth_layers/lighting/lens/motion_layers/visual_peak/memory_symbol_ref/transition_in/exit_transition` + `beatgrid.json/downbeats.md`。
 - **先列 `needs.md`**：从当前故事/文案与分镜抽组件角色 `need_id`（hero visual 主视觉、持续 ambient/粒子层、记忆符号变形、数据生长/图表、kinetic typography、2.5D视差/相机、主转场 shader、纹理/签名字体、前景遮挡/景深/体积光层等），逐条写：用于哪些 `shot_id`、要服务的**叙事拍+立体/电影/记忆点机制**（空间层次/镜头运动/视觉峰值/镜头衔接/符号形变）、硬约束（无眉脚/可读/安全框/落重拍/确定性逐帧渲染/时长）。**优先盘点 `02_story/look_kit.md` 可复用组件**（占候选，可直接评为 primary），缺的再做新挖掘 → `04_assets/selection/needs.md`。
@@ -238,7 +252,12 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 - **镜头级缓存与失效清单**：`06_video/cache/manifest.json` 为每镜登记依赖哈希（`rewrite_ref` 句文本、`visual_style` 版本、所选组件/素材版本、`chosen_assets` 版本、音频片段与 `beatgrid.json` 版本）；依赖变才失效该镜。每轮输出 `03_preview/round-NN/changed_nodes.json`：`{变更项, 失效镜头, 重渲镜头, 复用缓存镜头, 原因哈希}`；只重渲失效镜头，未变镜头复用缓存，**样片与全片共享缓存**；复用镜头依赖哈希必须一致，交付前抽查。
 - **电影感/立体感/记忆点自动统计 `07_qa/video_feel_report.json`ône**：用 `storyboard.json` + `director_plan.json` + `rhythm_plan.json` + `beatgrid.json` + `sfx` 事件表 + 成片帧差/场景检测（ffmpeg帧间差/OpenCV）+抽帧计算：`shot_count/avg_shot_len/shot_len_std/longest_shot`、`shot_size_dist`、`max_consecutive_same_size/_composition`、`motion_covered_shot_ratio`、`motion_layers_avg`、`static_run_max`、`pure_text_ratio`、`visual_peak_intervals`、`peak_energy_alignment`、`transition_type_count`、`transition_sfx_coverage`、`sfx_action_sync_ratio`、`bpm`、`downbeat_count`、`change_events_total`、`downbeat_hit_count`、`downbeat_hit_ratio`（目标100%）、`depth_layers_avg`、`depth_cue_shot_ratio`、`hero_shot_count`、`flat_light_run_max`、`memory_symbol_appearances`、`narrative_beats_covered`、`voice_mode_rule_pass`、`video_feel_score`（口径见硬门槛）；未达门槛不得进入交付。
 - **一页式制作报告 `07_qa/production_report.md`**：确定性 QA 脚本/模板生成：BPM/拍号、全部重拍摘要、`downbeat_hit_ratio`、镜长分布/最长镜、静止段/运动覆盖/纯文字卡占比/视觉峰值间隔、`depth_layers_avg/depth_cue_shot_ratio/hero_shot_count/flat_light_run_max`、`memory_symbol` 出场次数、七拍覆盖、口播/无口播模式检查、`video_feel_score`、阶段4选型Top3（总分/许可/是否primary）、留存曲线与 `memory_points` 检查；必须与 `video_feel_report.json` 一致。
-- **引擎**：HyperFrames 默认（Apache-2.0）；Remotion 仅需复用 React 模板时用（>3人公司需商业授权）。每镜一个子 composition，元素带 `class="clip" data-start data-duration`；只动画 transform/opacity/color；禁止 `Date.now()`、无种子随机、定时器、无限循环，保证同帧重渲一致；**画面不渲染页眉/页脚常驻栏**。
+- **引擎/工具链（按 `toolchain_plan.json` 实际执行，不再无条件 HyperFrames）**：
+  - `master_engine`：通常 HyperFrames（Apache-2.0）或 Remotion（React 模板复用；>3人公司商业使用需授权），二选一主时间线；
+  - `Three.js`：按镜嵌入主时间线 canvas 或同参预渲；显式时间驱动、固定种子、无运行时随机/联网；性能超限降级 2.5D/预渲；
+  - `Blender`：离线预渲 hero 镜头（PNG序列/带alpha ProRes/WebM），作为主时间线素材引入；记录版本/采样/渲染耗时；缺工具/需安装先获同意；
+  - 混合路线：统一帧率/分辨率/色彩空间/时长/透明通道/`downbeats` 对齐；子渲 `start_sec/duration_sec` 写入 orchestration；引擎/工具版本变更使受影响镜头缓存失效；实际路线/fallback统计写 `production_report.md`。
+- 每镜按主引擎一个子 composition（或预渲素材时间线片段），元素带 `class="clip" data-start data-duration`；只动画 transform/opacity/color；禁止 `Date.now()`、无种子随机、定时器、无限循环，保证同帧重渲一致；**画面不渲染页眉/页脚常驻栏**。
 - **使用已备好的输入**：阶段4组件/素材、阶段5 bgm/sfx + 本阶段补全 vo/final_mix 与 `beatgrid.json/downbeats.md`、阶段3的 `director_plan.json`/`storyboard.json`；按 `downbeats[]` 重拍表排所有离散画面变化：切镜第1帧、文字入场、数字跳、转场中点、主视觉事件起点、SFX起点，全落重拍、误差≤1帧；非重拍只延续已有运动。
 - **渲染**：先 `check` 零错误 → Studio 预览 → 无头逐帧渲染 → ffmpeg 合成音轨并响度归一。
 
@@ -278,6 +297,7 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 | 音频 | 无削波；-14 LUFS/-1 dBTP；SFX 与动作误差≤1帧；用户音乐剪裁到确认时长（样本数=确认时长×48000）、剪裁处1.0–2.0s淡出、|视频−音频时长|≤1帧且无爆音/超尾 |
 | 事实 | 每个数字/断言有来源URL/资料名+检索日期+原文摘录，或降级定性；无编造 |
 | 资产选型 | 每视觉组件角色有 needs→全量306仓+本机候选→六维评分→primary/backup；primary为eligible最高分（不按star/本机优先）；许可来源可追溯；未声明/未授权不入04_assets；proof已做且验证立体/电影/记忆符号效果 |
+| 工具链/引擎路由 | 阶段4写 `toolchain_plan.json`：master_engine、shot_routes(engine/integration_mode/purpose/fallback)、local_probe、许可/授权、decision_basis；按场景选 HyperFrames/Remotion/Three.js/Blender 或混合（允许嵌入/预渲）；不为用工具而用；关键路线已 proof 且覆盖 hero/3D/仿真镜头；缺工具/付费/公司授权（Remotion >3人）先获批否则 fallback；混合路线帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本入缓存依赖，路线变更重出受影响样片；实际路线/fallback 入 `production_report.md` |
 | 留存/记忆点 | `retention_curve.md`覆盖0–3s/3–8s/8.6s/**每10–15s新钩子/证据/转折或奖励**/结尾回扣或CTA；`memory_points[]`≥2类且含反常识金句或可截图知识装置之一；`memory_symbol`至少3次出现（开头/中段/结尾）且有初始→形变→回报态；A/B钩子/标题/封面入实验记录 |
 | 口播/无口播模式 | 有口播：每句≤18–25汉字、一意一句、术语解释、每10–15s新悬念/证据/转折、关键句前后0.3–0.8s停顿、字幕只关键词/关键数字/结论且≤2行、画面不逐字配图、不机械念稿。无口播：一镜一信息、改写句100%上屏且≥2.2s/句、主副字幕/关键词/知识装置层级、音乐音效画面证据承担叙事、无图片轮播/文字堆砌/无动作静镜 |
 | 复现 | 同帧两次渲染像素差0；源文件可重渲；缓存复用镜头依赖哈希一致且changed_nodes可追溯 |
@@ -309,7 +329,7 @@ project-<slug>/
 ├─ 00_input/ copy.md  授权与来源.md
 ├─ 00_brief/ brief.md  options_seen.json   # options_seen：rewrite_scheme + 8 确认项
 ├─ 01_rewrite/ schemes.json  narrative_arc.md  retention_curve.md  rewrite.md  facts.md  coverage.json
-├─ 02_story/ visual_style.md  director_plan.json  rhythm_plan.json  storyboard.json  hook_variants.json  look_kit.md  animatic/（必做四段低清预演 + animatic_report.md）
+├─ 02_story/ visual_style.md  director_plan.json  toolchain_plan.json  rhythm_plan.json  storyboard.json  hook_variants.json  look_kit.md  animatic/（必做四段低清预演 + animatic_report.md）
 ├─ 03_preview/ round-01/…round-NN/（sample_first5.mp4、sample_first5_B.mp4、check.md、check_B.md、确认项快照、changed_nodes.json）
 ├─ 04_assets/ selection/（needs.md candidates.json scoring.json chosen_assets.json scan_coverage.json proof/） + icons/ fonts/ textures/ images/ bgm/ sfx/ vo/
 ├─ 05_audio/ doc/beatgrid.json  doc/downbeats.md  bgm_source.*  bgm.wav  sfx.wav  vo_sample.wav  mix_sample.wav  vo_sample_B.wav  mix_sample_B.wav  vo.wav  final_mix.wav

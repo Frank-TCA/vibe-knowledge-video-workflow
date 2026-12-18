@@ -211,6 +211,7 @@
     "rhythm_plan": "02_story/rhythm_plan.json",
     "storyboard": "02_story/storyboard.json",
     "beatgrid": "05_audio/doc/beatgrid.json",
-    "look_kit": "02_story/look_kit.md"
+    "look_kit": "02_story/look_kit.md",
+    "toolchain_plan": "02_story/toolchain_plan.json"
   }
 }

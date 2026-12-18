@@ -17,6 +17,7 @@
 ```bash
 python scripts/check_beatgrid.py templates/beatgrid.example.json
 python scripts/check_director_plan.py templates/director_plan.example.json --beatgrid templates/beatgrid.example.json
+python scripts/check_toolchain_plan.py templates/toolchain_plan.example.json --storyboard templates/storyboard.example.json
 python scripts/check_storyboard.py templates/storyboard.example.json --beatgrid templates/beatgrid.example.json
 python scripts/check_selection.py templates/selection/scoring.example.json
 python scripts/check_repo.py
@@ -39,7 +40,8 @@ python scripts/check_repo.py
 
 - 任何硬门槛改动都必须同步更新：`references/workflow.md`、`SKILL.md`、`CHANGELOG.md`（Unreleased 段落）。
 - 新增 JSON 字段时，请同时更新对应 `schemas/*.json`、`templates/*.example.json` 和校验脚本（含 `director_plan` / `storyboard` / `beatgrid` / `selection`）。
-- 任何改动不得削弱叙事弧线、8 项需求、双模式纪律、立体/电影感、记忆符号与重拍对齐等硬门槛；如需调整须先开 Issue 讨论。
+- 任何改动不得削弱叙事弧线、8 项需求、双模式纪律、立体/电影感、记忆符号、重拍对齐与多引擎工具链证据（toolchain_plan + proof）等硬门槛；如需调整须先开 Issue 讨论。
+- 引擎/工具相关 PR 须说明实际场景、本机探测、许可/授权、fallback 与 proof；不得要求用户默认安装 Blender 或默认使用需商业授权的 Remotion。
 - 避免“只写结论、不给可验证口径”；新增指标必须写清定义、阈值、核验方式、例外。
 - 明确区分 **建议**（SHOULD）与 **硬规则**（MUST/硬门槛）。
 

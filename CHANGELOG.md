@@ -2,6 +2,31 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.0.0**。
 
+## [v1.2.0] - 2026-12-18
+
+**多引擎工具链按场景选择**：根据实际拍摄/制作场景选择 HyperFrames、Remotion、Three.js、Blender 与开源项目资产，不再开工即锁死单一引擎。
+
+### 新增
+
+- **阶段 4.7.1 工具链 / 引擎路由（必须）**：每片先做真实环境探测，按每镜的叙事目的、立体/电影感/记忆点需求、本机可用性、许可、成本与团队复用，选择 `master_engine`（HyperFrames 默认 / Remotion 备选，二选一主时间线）+ `shot_routes[]`（每镜 engine/integration_mode/purpose/asset_ids/成本/本机就绪/许可/fallback）+ 允许混合（HyperFrames + 嵌入 Three.js + Blender 预渲 hero 素材）。
+- **新产物 `02_story/toolchain_plan.json`**：字段 `master_engine, master_engine_why, master_license_status, local_probe, shot_routes[], external_tools[], proof_refs[], decision_basis, fallback_plan`；并同步 `brief.md` 的付费/外装授权状态。
+- **场景路由表**：
+  - HyperFrames（默认主时间线，Apache-2.0）：HTML/CSS/SVG/Canvas/GSAP 的 2D/2.5D 动字、图表、流程图、转场、快速迭代；
+  - Remotion（备选主时间线，React 组件/复杂 UI 复用收益高时；个人/小团队 MIT，>3 人公司商业使用需授权；不建双主时间线）；
+  - Three.js（MIT）：实时 WebGL 3D/2.5D 空间、可旋转相机/景深/透视、shader/后处理、粒子、3D 模型/数据、强立体 hero 镜头，嵌入主时间线 canvas 显式时间驱动或同参预渲；
+  - Blender（离线预渲 hero 素材，不直接做样片主时间线）：复杂几何/光线追踪/体积光/玻璃金属布料/物理流体烟雾；预渲 PNG 序列或带 alpha ProRes/WebM，显式估算渲染成本；GPL 工程/脚本义务与输出用法自查；
+  - 允许混合：如 HyperFrames 主时间线 + Three.js 嵌入 + Blender 预渲 hero 素材；统一帧率/分辨率/色彩/透明通道/时间码/重拍，一个主时间线最终合成。
+- **环境/许可/成本纪律**：真实探测本机已装工具/版本/路径；不得声称未安装引擎可用；缺失工具/下载/安装/付费/Remotion 公司授权/Blender 插件/未声明许可先取得用户明确同意，否则走记录的 fallback。简单 2D 不强行上 3D，重 3D/仿真不硬用 2D 糊弄；不为用工具而用。
+- **proof 要求**：每种拟用引擎/混合路线至少对目标镜头做 0.5–2s 低清 proof（Blender 可低采样/单帧短段、Three.js 嵌 HTML、Remotion 仅所需组件），验证立体层次/电影质感/记忆点且不破可读/安全框/重拍对齐；不达标/成本超预期换 fallback。
+- **缓存与报告**：引擎/工具版本与路线进入 `manifest.json` 依赖哈希；路线/工具变更使受影响镜头失效并重出受影响镜头/样片；`production_report.md` 与 `video_feel_report.json` 增加实际引擎/路线/fallback 统计。
+- **阶段 6/7/8/硬门槛/目录/启动方式**全部同步：阶段6新增引擎/路线自检；阶段7新增引擎路由调整影响映射；硬门槛新增「工具链 / 引擎路由」；`engine_compatibility` 明确列 HyperFrames/Remotion/Three.js/Blender/GSAP/Canvas/SVG。
+- **新文件**：`templates/toolchain_plan.example.json`、`schemas/toolchain_plan.schema.json`、`scripts/check_toolchain_plan.py`；README/校验命令同步。
+
+### 兼容性
+
+- 不改变 8 项视频需求确认、叙事弧线、七拍、双模式纪律、重拍对齐 100%、记忆符号与立体/电影硬门槛；仅增加工具链选择自由度与证据要求。
+- 现有 `video_feel_score` 权重、模板字段保持兼容；`toolchain_plan.json` 为阶段4新增必需。
+
 ## [v1.1.0] - 2026-12-18
 
 **叙事驱动 / 电影感升级版**：目标函数改为先去 PPT 感、有明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。**
