@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "project": "example",
+  "chosen": [
+    {
+      "need_id": "N01",
+      "role": "hero_visual",
+      "shot_ids": ["S01", "S04"],
+      "primary": {
+        "candidate_id": "C01",
+        "source": "opensource",
+        "archive_id": "VK-XXX",
+        "repo_url": "https://github.com/example/hero-motion",
+        "subcomponent": "2.5D 分层图形形变组件",
+        "version": "commit:<hash> / tag:<...>",
+        "license": "MIT",
+        "license_status": "clear",
+        "authorization": "许可明确，不涉及付费；本地安装前已确认",
+        "used_in_shots": ["S01", "S04"],
+        "usage_limit": "每支片最多 2 个 hero 峰值；不得每镜堆叠",
+        "proof": "04_assets/selection/proof/N01_C01.mp4"
+      },
+      "backups": [
+        { "candidate_id": "C02", "name": "Look Kit crystal-split", "path": "look_kit/crystal-split" }
+      ],
+      "fallback": "若 proof 失败：使用 C02，并重跑该 need 的选型记录"
+    }
+  ],
+  "notes": "只把选中组件/素材落 04_assets/；未选中仓库不得安装/下载进工程。每次变更重跑阶段 4 时递增 version 并更新缓存依赖。"
+}

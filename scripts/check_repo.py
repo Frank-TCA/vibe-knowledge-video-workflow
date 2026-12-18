@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Repository sanity checks for vibe-knowledge-video-workflow.
+
+Stdlib only. Verifies expected file set, project archive counts, key topics in
+the docs, and JSON syntax for schemas/templates. It does not replace
+check_beatgrid.py / check_storyboard.py / check_selection.py or real rendering QA.
+"""
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EXPECTED_CATEGORIES = {
+    "P00": 42, "P01": 9, "P02": 55, "P03": 11, "P04": 9, "P05": 13,
+    "P06": 17, "P07": 7, "P08": 12, "P09": 8, "P10": 22, "P11": 29,
+    "P12": 20, "P13": 13, "P14": 18, "P15": 21,
+}
+RISK_BUCKETS = {"未标注/未声明", "未声明/需核对", "自定义/非OSI"}
+REQUIRED = [
+    "README.md", "SKILL.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md", "SECURITY.md", "CITATION.cff", ".gitignore",
+    "references/workflow.md", "references/Vibe知识大赏视频创作开源项目参考清单.md",
+    "references/reference-archive.md", "references/project-analysis.md",
+    "references/archive/README.md", "references/archive/projects.json", "references/archive/projects.csv",
+    "schemas/beatgrid.schema.json", "schemas/storyboard.schema.json", "schemas/selection.schema.json",
+    "templates/brief.example.md", "templates/rewrite.example.md", "templates/retention_curve.example.md",
+    "templates/look_kit.example.md", "templates/publish.example.md", "templates/beatgrid.example.json",
+    "templates/storyboard.example.json", "templates/experiments.example.json",
+    "templates/selection/needs.example.md", "templates/selection/candidates.example.json",
+    "templates/selection/scoring.example.json", "templates/selection/chosen_assets.example.json",
+    "templates/selection/scan_coverage.example.json",
+    "scripts/check_beatgrid.py", "scripts/check_storyboard.py", "scripts/check_selection.py",
+]
+
+
+def main():
+    errors = []
+    for rel in REQUIRED:
+        if not (ROOT / rel).exists():
+            errors.append("missing required file: " + rel)
+
+    # 1. project archive
+    proj = ROOT / "references" / "archive" / "projects.json"
+    if proj.exists():
+        data = json.loads(proj.read_text(encoding="utf-8-sig"))
+        if len(data) != 306:
+            errors.append("projects.json: expected 306 entries, got %d" % len(data))
+        if len({p.get("id") for p in data}) != len(data):
+            errors.append("projects.json: duplicate archive ids")
+        c = Counter(p.get("category") for p in data)
+        if dict(sorted(c.items())) != EXPECTED_CATEGORIES:
+            errors.append("projects.json: category counts mismatch: %s" % dict(sorted(c.items())))
+        risk = sum(1 for p in data if p.get("license_bucket") in RISK_BUCKETS)
+        if risk != 88:
+            errors.append("projects.json: expected 88 license-risk repos, got %d" % risk)
+
+    # 2. key topics in docs
+    checks = {
+        "references/workflow.md": ["传播力", "downbeat_hit_ratio", "sample_first5_B", "阶段 11", "scan_coverage", "look_kit"],
+        "SKILL.md": ["传播力", "downbeat_hit_ratio", "sample_first5_B", "阶段 11", "scan_coverage", "look_kit"],
+        "README.md": ["传播力", "downbeat_hit_ratio", "sample_first5", "阶段 11", "MIT License"],
+    }
+    for rel, words in checks.items():
+        p = ROOT / rel
+        if not p.exists():
+            continue
+        text = p.read_text(encoding="utf-8-sig")
+        for w in words:
+            if w not in text:
+                errors.append("%s: missing key topic %r" % (rel, w))
+
+    # 3. JSON syntax for all templates/schemas
+    for sub in ("schemas", "templates"):
+        d = ROOT / sub
+        for p in sorted(d.rglob("*.json")):
+            try:
+                json.loads(p.read_text(encoding="utf-8-sig"))
+            except Exception as exc:
+                errors.append("invalid JSON %s: %s" % (p.relative_to(ROOT), exc))
+
+    # 4. README sanity
+    readme = ROOT / "README.md"
+    if readme.exists():
+        r = readme.read_text(encoding="utf-8-sig")
+        if "Vibe知识大赏" not in r:
+            errors.append("README.md: missing project title")
+
+    if errors:
+        for e in errors:
+            print("ERROR: " + e, file=sys.stderr)
+        print("FAILED: %d error(s)" % len(errors), file=sys.stderr)
+        return 1
+    print("OK: repository structure, 306-repo archive (16 categories, 88 license-risk), key docs & JSON templates validated.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

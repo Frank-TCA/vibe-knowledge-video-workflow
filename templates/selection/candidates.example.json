@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "need_id": "N01",
+  "role": "hero_visual",
+  "shot_ids": ["S01", "S04"],
+  "scan_scope_note": "候选必须来自全量 306 仓 + 本机/registry/Look Kit 同池；以下仅为示例，archive_id 需替换为 projects.json 中的真实归档编号。",
+  "candidates": [
+    {
+      "candidate_id": "C01",
+      "source": "opensource",
+      "archive_id": "VK-XXX",
+      "repo_url": "https://github.com/example/hero-motion",
+      "subcomponent": "2.5D 分层图形形变组件（拆自该仓库的例子/模块）",
+      "capability_tags": ["hero_visual", "2.5d", "svg_morph", "transitions"],
+      "license": "MIT",
+      "license_status": "clear",
+      "stars": 1200,
+      "dependencies_size": "轻量（无新增运行时依赖）",
+      "engine_compatibility": ["HyperFrames", "GSAP", "Canvas"],
+      "evidence": ["README 示例 #2", "demo/gif 反例"],
+      "eligible": true,
+      "eligibility_note": "许可明确、可确定性渲染；先在本机做 0.5–2s proof。"
+    },
+    {
+      "candidate_id": "C02",
+      "source": "local",
+      "archive_id": null,
+      "repo_url": null,
+      "subcomponent": "Look Kit 的 crystal-split 自建组件",
+      "capability_tags": ["hero_visual", "look_kit", "svg_morph"],
+      "license": "本项目自建",
+      "license_status": "clear",
+      "stars": null,
+      "dependencies_size": "0（已就绪）",
+      "engine_compatibility": ["HyperFrames", "GSAP"],
+      "evidence": ["本机 Look Kit proof"],
+      "eligible": true,
+      "eligibility_note": "本机就绪但不得因此自动胜出，必须与开源候选同分比较。"
+    },
+    {
+      "candidate_id": "C03",
+      "source": "opensource",
+      "archive_id": "VK-YYY",
+      "repo_url": "https://github.com/example/glow-effect",
+      "subcomponent": "辉光/光斑特效",
+      "capability_tags": ["hero_visual", "shader", "glow"],
+      "license": "未声明",
+      "license_status": "unverified",
+      "stars": 5300,
+      "dependencies_size": "需安装 2 个外部依赖（体积约 20MB）",
+      "engine_compatibility": ["Three.js"],
+      "evidence": ["README 无 demo"],
+      "eligible": false,
+      "eligibility_note": "未声明许可，只作候选；未获批准不得入 04_assets 或成片。"
+    }
+  ]
+}

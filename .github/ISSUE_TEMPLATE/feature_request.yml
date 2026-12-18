@@ -1,0 +1,29 @@
+name: Feature / 新参考项目
+description: 提议新增工作流能力、模板、脚本或开源参考项目
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题 / 创作场景
+      description: 为什么现有工作流还不够？想提升视频感、留存还是制作效率？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 规则放在哪个阶段/确认项？需要改哪些模板/Schema/脚本？
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据与试用结果
+      description: 参考项目请附 URL / License / 示例或 Demo / 与现有 306 条的区别；规则变更请说明如何验证。
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: 兼容性与风险
+      description: 是否影响既有阶段/硬门槛？是否涉及付费、外部下载、未声明许可？

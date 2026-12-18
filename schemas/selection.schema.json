@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/selection.schema.json",
+  "title": "Stage-4 Selection Scoring（组件选型六维评分记录）",
+  "type": "object",
+  "required": ["need_id", "scoring_scale", "dimension_max", "candidates", "primary_id"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "need_id": { "type": "string" },
+    "role": { "type": "string" },
+    "shot_ids": { "type": "array", "items": { "type": "string" } },
+    "scoring_scale": { "const": 100 },
+    "dimension_max": {
+      "type": "object",
+      "required": ["video_feel_gain", "shot_rhythm_fit", "style_motif_fit", "controllability", "memorability", "cost_performance"],
+      "properties": {
+        "video_feel_gain": { "const": 30 },
+        "shot_rhythm_fit": { "const": 20 },
+        "style_motif_fit": { "const": 15 },
+        "controllability": { "const": 15 },
+        "memorability": { "const": 10 },
+        "cost_performance": { "const": 10 }
+      },
+      "additionalProperties": false
+    },
+    "candidates": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["candidate_id", "eligible", "scores", "total", "rationale"],
+        "properties": {
+          "candidate_id": { "type": "string" },
+          "source": { "enum": ["local", "opensource"] },
+          "archive_id": { "type": ["string", "null"] },
+          "repo_url": { "type": ["string", "null"] },
+          "subcomponent": { "type": "string" },
+          "license": { "type": "string" },
+          "license_status": { "enum": ["clear", "unverified", "custom", "paid", "unknown"] },
+          "eligible": { "type": "boolean" },
+          "scores": {
+            "type": "object",
+            "required": ["video_feel_gain", "shot_rhythm_fit", "style_motif_fit", "controllability", "memorability", "cost_performance"],
+            "properties": {
+              "video_feel_gain": { "type": "number", "minimum": 0, "maximum": 30 },
+              "shot_rhythm_fit": { "type": "number", "minimum": 0, "maximum": 20 },
+              "style_motif_fit": { "type": "number", "minimum": 0, "maximum": 15 },
+              "controllability": { "type": "number", "minimum": 0, "maximum": 15 },
+              "memorability": { "type": "number", "minimum": 0, "maximum": 10 },
+              "cost_performance": { "type": "number", "minimum": 0, "maximum": 10 }
+            },
+            "additionalProperties": false
+          },
+          "total": { "type": "number", "minimum": 0, "maximum": 100 },
+          "rationale": { "type": "string", "minLength": 5 },
+          "primary": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "primary_id": { "type": "string" },
+    "backup_ids": { "type": "array", "items": { "type": "string" } },
+    "fallback": { "type": "string" },
+    "proof": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+        "check": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

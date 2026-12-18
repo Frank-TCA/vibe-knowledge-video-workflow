@@ -1,0 +1,40 @@
+{
+  "experiment_id": "EXP-001",
+  "project": "example",
+  "hypotheses": {
+    "hook": "A（反常识）比 B（悬念）有更高的 3s 留存",
+    "title": "A 标题强调数据结果，B 标题强调问题",
+    "cover": "A 封面用数字对照，B 封面用反常识大字"
+  },
+  "variants": {
+    "A": {
+      "hook": "A",
+      "title": "Vibe知识大赏｜…… #vibe知识大赏 @抖音科技",
+      "cover": "cover_16x9_A.png",
+      "published_at": null,
+      "url": null
+    },
+    "B": {
+      "hook": "B",
+      "title": "Vibe知识大赏｜…… #vibe知识大赏 @抖音科技",
+      "cover": "cover_16x9_B.png",
+      "published_at": null,
+      "url": null
+    }
+  },
+  "metrics_to_collect": [
+    "2s_retention_rate",
+    "5s_retention_rate",
+    "completion_rate",
+    "average_play_time_sec",
+    "like_rate",
+    "comment_rate",
+    "share_rate",
+    "favorite_rate",
+    "cover_ctr",
+    "profile_visits",
+    "follows"
+  ],
+  "collection_window_hours": 72,
+  "notes": "平台归因有限，结果只作方向判断；记录样本量与时间窗，不只凭单条播放量下结论。"
+}

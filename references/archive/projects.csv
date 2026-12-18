@@ -1,0 +1,307 @@
+﻿归档编号,主分类,能力域,项目全名,GitHub URL,星标,许可,许可桶,原清单位置,来源标签,原清单要点/用途,采用提示,层
+VK-001,P00,整片Skill与生产方法,Vincentwei1021/video-shotcraft,https://github.com/Vincentwei1021/video-shotcraft,27432,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,124 张分镜配方卡、150 个动效预览、卡点、音效设计、剪映导出,主力候选,生产方法层
+VK-002,P00,整片Skill与生产方法,mromidev/claude-animated-shorts,https://github.com/mromidev/claude-animated-shorts,7104,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,three.js + Remotion 的 2D 角色 3D 世界动画短片,按需候选,生产方法层
+VK-003,P00,整片Skill与生产方法,Vincentwei1021/anything2explainer,https://github.com/Vincentwei1021/anything2explainer,4130,自定义,自定义/非OSI,§3,,主题 → 旁白讲解视频，纯代码逐帧,先核许可（候选/灵感）,生产方法层
+VK-004,P00,整片Skill与生产方法,zhuyansen/awesome-claude-video-skills,https://github.com/zhuyansen/awesome-claude-video-skills,3921,自定义,自定义/非OSI,§3,,180 个 Agent 视频 skill 的分类索引，按类型分级,先核许可（候选/灵感）,生产方法层
+VK-005,P00,整片Skill与生产方法,nateherkai/herk-edit-kit,https://github.com/nateherkai/herk-edit-kit,3631,自定义,自定义/非OSI,§3,,15 个剪辑 skill、406 张动效卡、HyperFrames 模板,先核许可（候选/灵感）,生产方法层
+VK-006,P00,整片Skill与生产方法,artemnovitckii/claude-animation-skills,https://github.com/artemnovitckii/claude-animation-skills,2969,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,16 种动画风格（PS2/Sims/Vox/Kurzgesagt 等）,按需候选,生产方法层
+VK-007,P00,整片Skill与生产方法,Vincentwei1021/video-talkcraft,https://github.com/Vincentwei1021/video-talkcraft,2859,自定义,自定义/非OSI,§3,,旁白驱动的解说动画，逐词同步、109 张动效卡,先核许可（候选/灵感）,生产方法层
+VK-008,P00,整片Skill与生产方法,doorlessai/explainer-video,https://github.com/doorlessai/explainer-video,2524,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,复刻 100+ 爆款频道视觉风格（Vox / Kurzgesagt / 3B1B 等），Three.js + Canvas,按需候选,生产方法层
+VK-009,P00,整片Skill与生产方法,Tejashmakwana/motionmaxxing,https://github.com/Tejashmakwana/motionmaxxing,2273,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,动效品味提升 skill,按需候选,生产方法层
+VK-010,P00,整片Skill与生产方法,HeyChengC/vibe-knowledge-film,https://github.com/HeyChengC/vibe-knowledge-film,2004,自定义,自定义/非OSI,§1,,拆解爆款视频，导演分镜表，自动配音效，一键出片,先核许可（候选/灵感）,生产方法层
+VK-011,P00,整片Skill与生产方法,haidrrrry/claude-remotion-skill,https://github.com/haidrrrry/claude-remotion-skill,1850,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,Remotion 全流程（剪辑、B-roll、字幕、音效设计）,按需候选,生产方法层
+VK-012,P00,整片Skill与生产方法,andyhuo520/vibe-knowledge,https://github.com/andyhuo520/vibe-knowledge,1200,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§1,,知识点 → 有旁白、每句有出处的短片；44 套风格；代码逐帧成片,按需候选,生产方法层
+VK-013,P00,整片Skill与生产方法,feicaiclub/video-spec-builder,https://github.com/feicaiclub/video-spec-builder,1103,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,把想法逼成精确到秒的 video-spec.md，交 HyperFrames 渲染,按需候选,生产方法层
+VK-014,P00,整片Skill与生产方法,charlie947/motion-graphics-skills,https://github.com/charlie947/motion-graphics-skills,1042,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,13 个发布级动效 skill，每帧都是代码,按需候选,生产方法层
+VK-015,P00,整片Skill与生产方法,howseen-ai/claude-motion-design,https://github.com/howseen-ai/claude-motion-design,964,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,HTML + Playwright + ffmpeg 纯代码动效设计，不用 AE / Remotion 授权,小样验证,生产方法层
+VK-016,P00,整片Skill与生产方法,AgriciDaniel/claude-shorts,https://github.com/AgriciDaniel/claude-shorts,862,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,长视频 → 短视频，动效字幕、音频感知切点,小样验证,生产方法层
+VK-017,P00,整片Skill与生产方法,liangdabiao/whiteboard-teacher-video,https://github.com/liangdabiao/whiteboard-teacher-video,647,自定义,自定义/非OSI,§1,,手绘白板 MG 动画（rough.js 逐笔绘制），零生图 API 成本，本地 Chrome 秒级重渲,先核许可（候选/灵感）,生产方法层
+VK-018,P00,整片Skill与生产方法,Kianzzz/xilo-opus-video,https://github.com/Kianzzz/xilo-opus-video,491,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,先给三个方案和预览，确认后逐帧渲染（Canvas/WebGL/Three/Remotion/HyperFrames）,小样验证,生产方法层
+VK-019,P00,整片Skill与生产方法,geekjourneyx/hyperframes-motion-director,https://github.com/geekjourneyx/hyperframes-motion-director,489,AGPL-3.0,AGPL-3.0,§3,,中文优先的 HyperFrames 动效视频生产 skill,小样验证,生产方法层
+VK-020,P00,整片Skill与生产方法,xiazhuo123456789/vibe-knowledge-video,https://github.com/xiazhuo123456789/vibe-knowledge-video,271,自定义,自定义/非OSI,§1,,逆向 8 条爆款原片（1091 帧分析）；讲解设计、结构圣经、画面语法、质量门、渲染手册全套 reference,先核许可（候选/灵感）,生产方法层
+VK-021,P00,整片Skill与生产方法,LuZhong-Li/vibe-knowledge-video-skill,https://github.com/LuZhong-Li/vibe-knowledge-video-skill,75,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§1,,全流程 Skill（文案→分镜→HTML 动画→渲染→音效→发布），带可复现验收脚本与成片样例,专项参考,生产方法层
+VK-022,P00,整片Skill与生产方法,wchhywizd/vibe-knowledge-interactive,https://github.com/wchhywizd/vibe-knowledge-interactive,53,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§1,,Canvas 逐帧 + Playwright + ffmpeg；互动反常识开场模板、100 条爆款样本、25 个选题,专项参考,生产方法层
+VK-023,P00,整片Skill与生产方法,mini-yifan/open-source-video-gen-skill,https://github.com/mini-yifan/open-source-video-gen-skill,49,未声明,未标注/未声明,§18,,Vibe Video：一句话想法→成片；MiniMax H3 + AutoDL GPU，10 个技能组成的 AI 剧组（编剧/美术/导演/配乐/配音）,先核许可（候选/灵感）,生产方法层
+VK-024,P00,整片Skill与生产方法,itwanger/chao-remotion,https://github.com/itwanger/chao-remotion,39,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§1,,Markdown 知识稿 → 小超风格 Remotion 动效视频，本地合成提示音,专项参考,生产方法层
+VK-025,P00,整片Skill与生产方法,liangdabiao/stem-explainer-video,https://github.com/liangdabiao/stem-explainer-video,36,未声明,未标注/未声明,§18,,面向 Vibe知识大赏 与老师课件的严格科学作图 STEM 讲解视频 skill,先核许可（候选/灵感）,生产方法层
+VK-026,P00,整片Skill与生产方法,worlds3/vibe-knowledge,https://github.com/worlds3/vibe-knowledge,33,—,未标注/未声明,§1,,纯前端 Canvas 科普动画 + 制作流程 Skill,先核许可（候选/灵感）,生产方法层
+VK-027,P00,整片Skill与生产方法,Jogzh/concept-reel,https://github.com/Jogzh/concept-reel,31,自定义,自定义/非OSI,§1,,Canvas 动画 + 字幕 + 确定性渲染 + 事件音效,先核许可（候选/灵感）,生产方法层
+VK-028,P00,整片Skill与生产方法,gnipbao/vibe-zhishi,https://github.com/gnipbao/vibe-zhishi,26,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§1,,HyperFrames 卡点成片；查证→文案→卡点→音效→逐帧审片→多平台封面文案,专项参考,生产方法层
+VK-029,P00,整片Skill与生产方法,syydaniel/juzu,https://github.com/syydaniel/juzu,25,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§3,,一人剧组：文案到 4K 成片的 B 站知识视频 skill,专项参考,生产方法层
+VK-030,P00,整片Skill与生产方法,YT-smart/vibe-knowledge-video,https://github.com/YT-smart/vibe-knowledge-video,21,—,未标注/未声明,§1,,vibe知识大赏 skill,先核许可（候选/灵感）,生产方法层
+VK-031,P00,整片Skill与生产方法,imjszhang/awesome-code-video,https://github.com/imjszhang/awesome-code-video,19,CC0-1.0,CC0,§3,,267 个 code-video 模板/食谱/风格索引（Remotion、HyperFrames、Manim、GSAP、Three.js）,专项参考,生产方法层
+VK-032,P00,整片Skill与生产方法,mixailab-team/handdraw-video-skill,https://github.com/mixailab-team/handdraw-video-skill,15,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§18,,手绘风知识视频：把中文文章交给 Agent 自动成片,专项参考,生产方法层
+VK-033,P00,整片Skill与生产方法,aliangSSS/aliang-knowledge-video,https://github.com/aliangSSS/aliang-knowledge-video,10,未声明,未标注/未声明,§18,,Claude Code skill：输入主题自动生成 Remotion 卡点动画 + 拟音的中文知识短片,先核许可（候选/灵感）,生产方法层
+VK-034,P00,整片Skill与生产方法,Anlon-27/vibe-video-studio,https://github.com/Anlon-27/vibe-video-studio,10,未声明,未标注/未声明,§18,,电影级 AI 知识视频引擎 + 抖音爆款流水线：六阶叙事剧本、Canvas 物理动力学、胶囊字幕、BGM/SFX 轨、D3D11+NVENC 导出,先核许可（候选/灵感）,生产方法层
+VK-035,P00,整片Skill与生产方法,xxjj2024/Vibe-Knowledge-Awards-Video-Production,https://github.com/xxjj2024/Vibe-Knowledge-Awards-Video-Production,10,未声明,未标注/未声明,§18,,Vibe知识大赏 视频生产 skill,先核许可（候选/灵感）,生产方法层
+VK-036,P00,整片Skill与生产方法,GuanLi22/vibe-knowledge-video-skill,https://github.com/GuanLi22/vibe-knowledge-video-skill,8,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§1,,Remotion 卡点科普，自动 BPM/downbeat 检测、代码合成拟音,专项参考,生产方法层
+VK-037,P00,整片Skill与生产方法,wangshuosss34/vibe-knowledge-director,https://github.com/wangshuosss34/vibe-knowledge-director,7,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§1,,47 款风格，Remotion，横屏主片 + 竖屏衍生,专项参考,生产方法层
+VK-038,P00,整片Skill与生产方法,AlbertPine/vibe-knowledge-video-director,https://github.com/AlbertPine/vibe-knowledge-video-director,5,未声明,未标注/未声明,§18,,Codex skill：先查证、故事优先的中文知识视频，连续动效 + 语义屏上文字 + 渲染级 QA,先核许可（候选/灵感）,生产方法层
+VK-039,P00,整片Skill与生产方法,steseven/vibe-make,https://github.com/steseven/vibe-make,5,自定义,自定义/非OSI,§1,,选题到成片，配 HyperFrames,先核许可（候选/灵感）,生产方法层
+VK-040,P00,整片Skill与生产方法,huihui20020206-gif/vibe-motion-director,https://github.com/huihui20020206-gif/vibe-motion-director,1,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§18,,无旁白中文字幕知识视频：选题查证→导演构思→逐镜计划→Remotion 合成→审片返工,专项参考,生产方法层
+VK-041,P00,整片Skill与生产方法,createsomethingq3k/vibe-knowledge-film,https://github.com/createsomethingq3k/vibe-knowledge-film,0,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§18,,无旁白代码渲染知识短片 skill,专项参考,生产方法层
+VK-042,P00,整片Skill与生产方法,S-Fan-ZJU/vibe-knowledge-video,https://github.com/S-Fan-ZJU/vibe-knowledge-video,0,未声明,未标注/未声明,§18,,中文优先的 Agent skill，覆盖科学/历史/数学知识视频,先核许可（候选/灵感）,生产方法层
+VK-043,P01,渲染引擎与工程底座,heygen-com/hyperframes,https://github.com/heygen-com/hyperframes,108205,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2,,写 HTML，渲 MP4；Agent 友好；本机已装 hyperframes 技能,主力候选,生产底座
+VK-044,P01,渲染引擎与工程底座,3b1b/manim,https://github.com/3b1b/manim,97822,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2,,数学讲解动画引擎（3Blue1Brown）,主力候选,生产底座
+VK-045,P01,渲染引擎与工程底座,OpenMontageInc/OpenMontage,https://github.com/OpenMontageInc/OpenMontage,88980,AGPL-3.0,AGPL-3.0,§2,,自然语言 → 完整视频的 AI agent 生产系统；本机有知识库,主力候选,生产底座
+VK-046,P01,渲染引擎与工程底座,remotion-dev/remotion,https://github.com/remotion-dev/remotion,79839,源码可用（非 OSI，>3 人公司需商业授权）,自定义/非OSI,§2,,React 写视频；本机已装 remotion-* 技能,先核许可（候选/灵感）,生产底座
+VK-047,P01,渲染引擎与工程底座,ManimCommunity/manim,https://github.com/ManimCommunity/manim,44267,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2,,Manim 社区维护版，文档更友好,主力候选,生产底座
+VK-048,P01,渲染引擎与工程底座,motion-canvas/motion-canvas,https://github.com/motion-canvas/motion-canvas,21206,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2,,矢量讲解动画 + 实时编辑器,主力候选,生产底座
+VK-049,P01,渲染引擎与工程底座,nexu-io/html-video,https://github.com/nexu-io/html-video,5030,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2,,本地 HTML→MP4，21 模板，AI soundtrack,按需候选,生产底座
+VK-050,P01,渲染引擎与工程底座,midrender/revideo,https://github.com/midrender/revideo,4278,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2,,TypeScript 生成器 + 无头渲染 API，适合批量服务端渲染,按需候选,生产底座
+VK-051,P01,渲染引擎与工程底座,itsjwill/vanta,https://github.com/itsjwill/vanta,191,自定义,自定义/非OSI,§13,,流水线：基于 Remotion 的开源 AI 视频引擎（声音克隆、数字人、动画）,先核许可（候选/灵感）,生产底座
+VK-052,P02,动效/组件/模板/图形库,mrdoob/three.js,https://github.com/mrdoob/three.js,121389,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,3D / WebGL 场景,主力候选,表现力引擎
+VK-053,P02,动效/组件/模板/图形库,d3/d3,https://github.com/d3/d3,114143,ISC,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,画面：数据可视化（动态图表、比例尺、过渡）,主力候选,表现力引擎
+VK-054,P02,动效/组件/模板/图形库,animate-css/animate.css,https://github.com/animate-css/animate.css,83140,未声明,未标注/未声明,§14,,动效：CSS 动画预设，做即时入场/强调效果,先核许可（候选/灵感）,表现力引擎
+VK-055,P02,动效/组件/模板/图形库,juliangarnier/anime,https://github.com/juliangarnier/anime,75964,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,JS 动画引擎（CSS/SVG/Canvas/WebGL）,主力候选,表现力引擎
+VK-056,P02,动效/组件/模板/图形库,pixijs/pixijs,https://github.com/pixijs/pixijs,49149,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,画面/动效：2D WebGL/WebGPU 渲染引擎，做粒子、滤镜、大图层动效,主力候选,表现力引擎
+VK-057,P02,动效/组件/模板/图形库,motiondivision/motion,https://github.com/motiondivision/motion,36863,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,Framer Motion，React 动画,主力候选,表现力引擎
+VK-058,P02,动效/组件/模板/图形库,pmndrs/react-three-fiber,https://github.com/pmndrs/react-three-fiber,34479,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,画面/3D：React 写 Three.js，做 3D 知识场景与运镜,主力候选,表现力引擎
+VK-059,P02,动效/组件/模板/图形库,airbnb/lottie-web,https://github.com/airbnb/lottie-web,33060,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,AE 导出的 Lottie 播放,主力候选,表现力引擎
+VK-060,P02,动效/组件/模板/图形库,greensock/GSAP,https://github.com/greensock/GSAP,32385,自定义（多数免费，部分插件收费）,自定义/非OSI,§5,,时间线动画,先核许可（候选/灵感）,表现力引擎
+VK-061,P02,动效/组件/模板/图形库,fabricjs/fabric.js,https://github.com/fabricjs/fabric.js,31589,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,画面：Canvas 图形库，做对象变换与交互式图形,主力候选,表现力引擎
+VK-062,P02,动效/组件/模板/图形库,processing/p5.js,https://github.com/processing/p5.js,24545,LGPL-2.1,LGPL,§14,,画面/动效：创意编程，生成艺术、粒子、程序动画,主力候选,表现力引擎
+VK-063,P02,动效/组件/模板/图形库,rough-stuff/rough,https://github.com/rough-stuff/rough,21629,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,手绘草图风格图形,主力候选,表现力引擎
+VK-064,P02,动效/组件/模板/图形库,KaTeX/KaTeX,https://github.com/KaTeX/KaTeX,20614,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,画面/公式：更快的公式渲染，适合实时逐帧渲染,主力候选,表现力引擎
+VK-065,P02,动效/组件/模板/图形库,Popmotion/popmotion,https://github.com/Popmotion/popmotion,20173,未声明,未标注/未声明,§14,,动效：轻量动画/物理缓动库,先核许可（候选/灵感）,表现力引擎
+VK-066,P02,动效/组件/模板/图形库,plotly/plotly.js,https://github.com/plotly/plotly.js,18407,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,画面：交互图表，可导出动画帧,主力候选,表现力引擎
+VK-067,P02,动效/组件/模板/图形库,maxwellito/vivus,https://github.com/maxwellito/vivus,15511,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.8,,SVG 描边绘制动画 → 白板/手绘「画出来」效果（与 lazy-line-painter 互为备选）,主力候选,表现力引擎
+VK-068,P02,动效/组件/模板/图形库,konvajs/konva,https://github.com/konvajs/konva,15292,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,画面：Canvas 2D 场景图，适合做可编辑的图形动画,主力候选,表现力引擎
+VK-069,P02,动效/组件/模板/图形库,theatre-js/theatre,https://github.com/theatre-js/theatre,13327,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,Web 动效编辑器（注意 2024 后更新放缓）,主力候选,表现力引擎
+VK-070,P02,动效/组件/模板/图形库,mathjax/MathJax,https://github.com/mathjax/MathJax,10959,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,画面/公式：网页数学公式渲染，配 GSAP 做公式推演,主力候选,表现力引擎
+VK-071,P02,动效/组件/模板/图形库,mattdesl/canvas-sketch,https://github.com/mattdesl/canvas-sketch,5346,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,Canvas 生成艺术框架,按需候选,表现力引擎
+VK-072,P02,动效/组件/模板/图形库,LottieFiles/motion-design-skill,https://github.com/LottieFiles/motion-design-skill,4675,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.8,,动效原则 Skill：timing、easing、choreography、Disney 原则 → 动效方案评分与生成规则,按需候选,表现力引擎
+VK-073,P02,动效/组件/模板/图形库,bangtutorial/bang-motion,https://github.com/bangtutorial/bang-motion,3799,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,动效：Agent skill，片头/宣传/栏目包装/动态文字（kinetic typography）,按需候选,表现力引擎
+VK-074,P02,动效/组件/模板/图形库,iart-ai/motion-skills,https://github.com/iart-ai/motion-skills,3217,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,动效：56 个开源 skill 教编码 Agent 做动效图形,按需候选,表现力引擎
+VK-075,P02,动效/组件/模板/图形库,Leonxlnx/cinetic,https://github.com/Leonxlnx/cinetic,2966,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.8,,代码动效片：coding agent 导演的电影感发布片与 motion design → 片头/开场参考,按需候选,表现力引擎
+VK-076,P02,动效/组件/模板/图形库,daybrush/scenejs,https://github.com/daybrush/scenejs,2797,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,动效：JS/CSS 时间线动画库,按需候选,表现力引擎
+VK-077,P02,动效/组件/模板/图形库,Remocn/remocn,https://github.com/Remocn/remocn,2209,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,组件/风格：Remotion 用的动效、转场、背景、场景，复制即用，适合做系列视觉签名,按需候选,表现力引擎
+VK-078,P02,动效/组件/模板/图形库,merri-ment/lazy-line-painter,https://github.com/merri-ment/lazy-line-painter,1977,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,动效：SVG 路径描边动画库，做“画出来”的白板/线稿效果,按需候选,表现力引擎
+VK-079,P02,动效/组件/模板/图形库,kylezantos/design-motion-principles,https://github.com/kylezantos/design-motion-principles,1750,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.8,,动效设计/审片 skill：双模式（构建有意图的动效 or 审查现有动画）→ 动效审片规则,按需候选,表现力引擎
+VK-080,P02,动效/组件/模板/图形库,rive-app/rive-runtime,https://github.com/rive-app/rive-runtime,1280,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,Rive 2D 绑定动画运行时,按需候选,表现力引擎
+VK-081,P02,动效/组件/模板/图形库,pixijs/filters,https://github.com/pixijs/filters,1168,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,特效：PixiJS 显示滤镜集（发光、模糊、位移）,按需候选,表现力引擎
+VK-082,P02,动效/组件/模板/图形库,whaleyxbt/claude-motion,https://github.com/whaleyxbt/claude-motion,1157,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,动效：编码 Agent 用的动效工具箱,按需候选,表现力引擎
+VK-083,P02,动效/组件/模板/图形库,LottieFiles/dotlottie-web,https://github.com/LottieFiles/dotlottie-web,981,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,新一代 dotLottie 播放器（Rust/WASM）,小样验证,表现力引擎
+VK-084,P02,动效/组件/模板/图形库,pixijs-userland/particle-emitter,https://github.com/pixijs-userland/particle-emitter,857,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,动效：PixiJS 粒子系统（星野、火花、尘埃）,小样验证,表现力引擎
+VK-085,P02,动效/组件/模板/图形库,Pluviobyte/video-production-skills,https://github.com/Pluviobyte/video-production-skills,736,未声明,未标注/未声明,§19.8,,复用 skills 库：creation / recreation / motion design / openers / QA → 流程模板,先核许可（候选/灵感）,表现力引擎
+VK-086,P02,动效/组件/模板/图形库,AbubakrChan/product-launch-motion,https://github.com/AbubakrChan/product-launch-motion,624,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,动效：用代码做产品发布级动效视频,小样验证,表现力引擎
+VK-087,P02,动效/组件/模板/图形库,av/remotion-bits,https://github.com/av/remotion-bits,529,未声明,未标注/未声明,§12,,组件：现成动画组件——图表、转场、文字揭示,先核许可（候选/灵感）,表现力引擎
+VK-088,P02,动效/组件/模板/图形库,DanteAlighieri13210914/pv-tool,https://github.com/DanteAlighieri13210914/pv-tool,466,未声明,未标注/未声明,§19.8,,自动 kinetic typography → 动态文字排版参考,先核许可（候选/灵感）,表现力引擎
+VK-089,P02,动效/组件/模板/图形库,remotion-dev/template-tiktok,https://github.com/remotion-dev/template-tiktok,319,,未标注/未声明,§2·模板,,官方模板：template-tiktok（逐词字幕）、template-music-visualization（音乐可视化）、template-audiogram、template-code-hike（代码动画）、template-three（3D）,先核许可（候选/灵感）,表现力引擎
+VK-090,P02,动效/组件/模板/图形库,aykutucesai/motionforge,https://github.com/aykutucesai/motionforge,318,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,动效：开源 AI 动效设计工具链,小样验证,表现力引擎
+VK-091,P02,动效/组件/模板/图形库,remotion-dev/template-audiogram,https://github.com/remotion-dev/template-audiogram,283,,未标注/未声明,§2·模板,,官方模板：template-tiktok（逐词字幕）、template-music-visualization（音乐可视化）、template-audiogram、template-code-hike（代码动画）、template-three（3D）,先核许可（候选/灵感）,表现力引擎
+VK-092,P02,动效/组件/模板/图形库,remotion-dev/template-code-hike,https://github.com/remotion-dev/template-code-hike,227,,未标注/未声明,§2·模板,,官方模板：template-tiktok（逐词字幕）、template-music-visualization（音乐可视化）、template-audiogram、template-code-hike（代码动画）、template-three（3D）,先核许可（候选/灵感）,表现力引擎
+VK-093,P02,动效/组件/模板/图形库,DojoCodingLabs/remotion-superpowers,https://github.com/DojoCodingLabs/remotion-superpowers,220,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,工作流：给 Remotion 的完整视频制作工作室，支持 Claude Code/Codex/Gemini,小样验证,表现力引擎
+VK-094,P02,动效/组件/模板/图形库,codrops/KineticTypePageTransition,https://github.com/codrops/KineticTypePageTransition,134,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.8,,动态文字转场概念 → 字体转场灵感,小样验证,表现力引擎
+VK-095,P02,动效/组件/模板/图形库,remotion-dev/template-three,https://github.com/remotion-dev/template-three,130,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2·模板,,官方模板：template-tiktok（逐词字幕）、template-music-visualization（音乐可视化）、template-audiogram、template-code-hike（代码动画）、template-three（3D）,小样验证,表现力引擎
+VK-096,P02,动效/组件/模板/图形库,ali-abassi/remotion-templates,https://github.com/ali-abassi/remotion-templates,72,,未标注/未声明,§2·模板,,ali-abassi/remotion-templates — 72★，100 个模板族 / 1000 个模板，附 Agent 配方,先核许可（候选/灵感）,表现力引擎
+VK-097,P02,动效/组件/模板/图形库,iart-ai/kinetic-typography-skills,https://github.com/iart-ai/kinetic-typography-skills,57,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,动效：卡点动态字体 skill，文字随拍点入场,专项参考,表现力引擎
+VK-098,P02,动效/组件/模板/图形库,svgdotjs/svg.pathmorphing.js,https://github.com/svgdotjs/svg.pathmorphing.js,57,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,动效：SVG 路径形变，做形态渐变/概念变形,专项参考,表现力引擎
+VK-099,P02,动效/组件/模板/图形库,degueba/onda,https://github.com/degueba/onda,34,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2·模板,,degueba/onda — 34★，MIT，可复制粘贴的 Remotion 动效组件,专项参考,表现力引擎
+VK-100,P02,动效/组件/模板/图形库,VisualxIntelligence/motion-tools-and-skills,https://github.com/VisualxIntelligence/motion-tools-and-skills,34,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,动效：AI 辅助动效设计的 skill 与工具（发布片、开场等）,专项参考,表现力引擎
+VK-101,P02,动效/组件/模板/图形库,RenderComp/free-remotion-templates,https://github.com/RenderComp/free-remotion-templates,29,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§2·模板,,RenderComp/free-remotion-templates — 29★，50 个 MIT 模板,专项参考,表现力引擎
+VK-102,P02,动效/组件/模板/图形库,remotion-dev/template-music-visualization,https://github.com/remotion-dev/template-music-visualization,28,,未标注/未声明,§2·模板,,官方模板：template-tiktok（逐词字幕）、template-music-visualization（音乐可视化）、template-audiogram、template-code-hike（代码动画）、template-three（3D）,先核许可（候选/灵感）,表现力引擎
+VK-103,P02,动效/组件/模板/图形库,shreefentsar/remotion-video-toolkit,https://github.com/shreefentsar/remotion-video-toolkit,25,未声明,未标注/未声明,§12,,工作流/组件：本机 remotion-video-toolkit 技能的上游仓库,先核许可（候选/灵感）,表现力引擎
+VK-104,P02,动效/组件/模板/图形库,POUND0423/claude-animated-text,https://github.com/POUND0423/claude-animated-text,17,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,动效/中文字幕：64 种中文文字动态展示页，附 AI 指令与 MP4 输出脚本,专项参考,表现力引擎
+VK-105,P02,动效/组件/模板/图形库,beast-ofcourse/awesome-motion-graphics,https://github.com/beast-ofcourse/awesome-motion-graphics,15,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§5,,免费动效资源索引（字体、效果、着色器、粒子、转场）,专项参考,表现力引擎
+VK-106,P02,动效/组件/模板/图形库,vargHQ/code2video-templates,https://github.com/vargHQ/code2video-templates,8,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§12,,组件：给 AI Agent 的 code2video 模板,专项参考,表现力引擎
+VK-107,P03,风格/视觉参考/设计原则,3b1b/videos,https://github.com/3b1b/videos,11621,未声明,未标注/未声明,§19.1,,数学/物理解说风：3Blue1Brown 官方 Manim 场景源码 → 公式、动画节奏与分镜风格参考,先核许可（候选/灵感）,表现力引擎
+VK-108,P03,风格/视觉参考/设计原则,Vincentwei1021/mg-styles-15,https://github.com/Vincentwei1021/mg-styles-15,4953,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.1,,风格/动效：15 种 motion design 风格，每种由 Opus 5.5 用一个 prompt 写成代码成片；可看片、抄 prompt、读源码 → 直接做改写方案/风格选项的参考池,按需候选,表现力引擎
+VK-109,P03,风格/视觉参考/设计原则,edenfunf/reelmimic,https://github.com/edenfunf/reelmimic,2077,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.1,,风格复刻：AI video style cloning（2D 动画）——给参考视频/YouTube 链接，Claude Code/Codex 重建其节奏与风格 → 「参考片风格拆解」能力,按需候选,表现力引擎
+VK-110,P03,风格/视觉参考/设计原则,Agents365-ai/video-podcast-maker,https://github.com/Agents365-ai/video-podcast-maker,1754,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.1,,口播讲解风：topic → narrated explainer video 的 Agent skill → 有口播路线参考,按需候选,表现力引擎
+VK-111,P03,风格/视觉参考/设计原则,vincentsch/explainroo,https://github.com/vincentsch/explainroo,1683,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.1,,讲解视频流水线：本地 Kokoro 声音 + Whisper 词级时间 + Canvas 渲染；topic → explainer/product demo → 带字幕同步的风格方案,按需候选,表现力引擎
+VK-112,P03,风格/视觉参考/设计原则,petergyang/video-explainer,https://github.com/petergyang/video-explainer,886,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.1,,多风格解释片：topic/doc/codebase/URL → 1 分钟 explainer，Motion / Illustrated / 3D 三种风格 → 风格切换与选型对照,小样验证,表现力引擎
+VK-113,P03,风格/视觉参考/设计原则,guanmo-ai/awesome-ai-motion,https://github.com/guanmo-ai/awesome-ai-motion,761,未声明,未标注/未声明,§19.8,,动效灵感索引：动效/创意视频/交互艺术案例 + 源码 + prompts + making-of → 方案参考,先核许可（候选/灵感）,表现力引擎
+VK-114,P03,风格/视觉参考/设计原则,tuzhechen2005/opus-video-skills,https://github.com/tuzhechen2005/opus-video-skills,649,未声明,未标注/未声明,§19.1,,风格 Skill：Claude Code 视频制作 skills，一种风格一个 skill（含手绘动画），每帧与音符代码生成 → 多风格方案候选,先核许可（候选/灵感）,表现力引擎
+VK-115,P03,风格/视觉参考/设计原则,CK42BB/vox-explainer-skill,https://github.com/CK42BB/vox-explainer-skill,475,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.1,,Vox 风讲解：一个 topic prompt → Vox-style explainer（脚本、关键帧、动画、配音、音乐）→ Vox 风改写方案参考,小样验证,表现力引擎
+VK-116,P03,风格/视觉参考/设计原则,HiAPIAI/awesome-opus-5-5-video-styles,https://github.com/HiAPIAI/awesome-opus-5-5-video-styles,88,CC-BY-4.0,CC-BY,§19.1,,风格词库：425 条视频提示词按 12 种视觉风格归档，带可复制风格配方 → 风格候选池、匹配理由词表,专项参考,表现力引擎
+VK-117,P03,风格/视觉参考/设计原则,vawe-hq/awesome-motion-design,https://github.com/vawe-hq/awesome-motion-design,0,CC0-1.0,CC0,§12,,动效/风格：动效设计资源索引（灵感、缓动与时间、视频资源）,专项参考,表现力引擎
+VK-118,P04,AI提示词与生图/生视频,ZeroLu/awesome-seedance,https://github.com/ZeroLu/awesome-seedance,2923,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§4,,Seedance 2.0 高保真提示词合集（电影级过渡、角色一致性、动作序列）,按需候选,表现力引擎
+VK-119,P04,AI提示词与生图/生视频,YouMind-OpenLab/awesome-seedance-2-prompts,https://github.com/YouMind-OpenLab/awesome-seedance-2-prompts,2297,自定义,自定义/非OSI,§11,,提示词：2000+ 条 Seedance 2.0 生成提示词（电影感/动漫/UGC 等），找风格参考句式,先核许可（候选/灵感）,表现力引擎
+VK-120,P04,AI提示词与生图/生视频,rediumvex/ai-video-generator-claude,https://github.com/rediumvex/ai-video-generator-claude,533,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§4,,10 个 Claude skill 生成 Seedance 2.0 提示词,小样验证,表现力引擎
+VK-121,P04,AI提示词与生图/生视频,Anil-matcha/awesome-seedance-2.5-api-prompts,https://github.com/Anil-matcha/awesome-seedance-2.5-api-prompts,340,未声明,未标注/未声明,§11,,提示词：Seedance 2.5 提示词与 API 用法（注意版本兼容）,先核许可（候选/灵感）,表现力引擎
+VK-122,P04,AI提示词与生图/生视频,geekjourneyx/awesome-ai-video-prompts,https://github.com/geekjourneyx/awesome-ai-video-prompts,94,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§4,,Veo / Sora / Runway / Pika / Kling 官方指南与提示词模板,专项参考,表现力引擎
+VK-123,P04,AI提示词与生图/生视频,ZeroLu/seedance2.0-how-to,https://github.com/ZeroLu/seedance2.0-how-to,61,未声明,未标注/未声明,§11,,工作流：Seedance 2.0 在即梦等平台的接入/使用教程,先核许可（候选/灵感）,表现力引擎
+VK-124,P04,AI提示词与生图/生视频,cliprise/awesome-image-to-video-prompts,https://github.com/cliprise/awesome-image-to-video-prompts,9,未声明,未标注/未声明,§11,,提示词/运镜：图生视频提示词与工作流示例,先核许可（候选/灵感）,表现力引擎
+VK-125,P04,AI提示词与生图/生视频,ofoxai/awesome-ai-video-prompts,https://github.com/ofoxai/awesome-ai-video-prompts,7,CC0-1.0,CC0,§4,,276 个已验证案例（Seedance 2.5、Hailuo 3、Wan 3.0），含参数与可播放输出,专项参考,表现力引擎
+VK-126,P04,AI提示词与生图/生视频,cliprise/awesome-seedance-2-prompts,https://github.com/cliprise/awesome-seedance-2-prompts,4,未声明,未标注/未声明,§11,,提示词：Seedance 2.0 提示词、多模态工作流、图生视频示例,先核许可（候选/灵感）,表现力引擎
+VK-127,P05,运镜与镜头语言,pmndrs/drei,https://github.com/pmndrs/drei,10291,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.9,,react-three-fiber 辅助组件（相机、环境、后期等）→ Three.js 3D 场景与相机动画实现参考,主力候选,表现力引擎
+VK-128,P05,运镜与镜头语言,yomotsu/camera-controls,https://github.com/yomotsu/camera-controls,2465,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.9,,three.js 相机控制：类似 OrbitControls 但支持平滑过渡与更多运镜参数 → 代码虚拟摄影机主力参考,按需候选,表现力引擎
+VK-129,P05,运镜与镜头语言,sirioberati/ai-filmmaking-camera-control-seedance-2-5,https://github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5,765,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§11,,运镜：用 Seedance 2.5 + Three.js 做镜头控制，从参考片反推相机运动，可迁移到代码虚拟摄影机,小样验证,表现力引擎
+VK-130,P05,运镜与镜头语言,fujc683/seedance-2-5-flash-camera-movements,https://github.com/fujc683/seedance-2-5-flash-camera-movements,434,未声明,未标注/未声明,§19.9,,12 种 AI 视频运镜短语：text-to-video 可复制运镜提示词 → 运镜词库/候选池,先核许可（候选/灵感）,表现力引擎
+VK-131,P05,运镜与镜头语言,liyue-aigc/xianxia-cinematic-video-director,https://github.com/liyue-aigc/xianxia-cinematic-video-director,286,未声明,未标注/未声明,§19.9,,仙侠电影分镜+运镜+连续性 Codex Skill → 古风/叙事运镜结构参考,先核许可（候选/灵感）,表现力引擎
+VK-132,P05,运镜与镜头语言,Rylaispirit/cinematic-video-prompt-skill,https://github.com/Rylaispirit/cinematic-video-prompt-skill,246,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§11,,运镜：电影摄影提示词速查 + Agent Skill，镜头角度、运镜词、光线配方,小样验证,表现力引擎
+VK-133,P05,运镜与镜头语言,gulucaptain/CameraNoise,https://github.com/gulucaptain/CameraNoise,221,未声明,未标注/未声明,§19.9,,AI 视频相机运动忠实控制（ICML'26 研究）→ 生成视频运镜一致性参考,先核许可（候选/灵感）,表现力引擎
+VK-134,P05,运镜与镜头语言,Carmenw1203/DanceCamera3D-Official,https://github.com/Carmenw1203/DanceCamera3D-Official,119,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.9,,音乐+舞蹈驱动 3D 相机轨迹（CVPR 2024）→ 按音乐节奏/动作排运镜轨迹的研究参考,小样验证,表现力引擎
+VK-135,P05,运镜与镜头语言,nikolasfaria/video-sharingan,https://github.com/nikolasfaria/video-sharingan,37,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§11,,运镜：从参考视频反推相机运动（「复制任意运镜」），可迁移到代码虚拟摄影机,专项参考,表现力引擎
+VK-136,P05,运镜与镜头语言,yinxiaowai/awesome-ai-video-camera-movement-prompts,https://github.com/yinxiaowai/awesome-ai-video-camera-movement-prompts,4,未声明,未标注/未声明,§11,,运镜：镜头运动提示词图库，带可播放示例,先核许可（候选/灵感）,表现力引擎
+VK-137,P05,运镜与镜头语言,patipanpealt/alt-cinematography-reference,https://github.com/patipanpealt/alt-cinematography-reference,3,未声明,未标注/未声明,§11,,运镜/镜头语言：单页参考——景别、机位角度、运动、光线术语,先核许可（候选/灵感）,表现力引擎
+VK-138,P05,运镜与镜头语言,haimian01/ai-video-director,https://github.com/haimian01/ai-video-director,1,未声明,未标注/未声明,§11,,分镜/运镜：AI 视频导演与提示词工程 skill，含 storyboard 与运镜,先核许可（候选/灵感）,表现力引擎
+VK-139,P05,运镜与镜头语言,quanluo/awesome-gemini-omni-prompts,https://github.com/quanluo/awesome-gemini-omni-prompts,1,未声明,未标注/未声明,§11,,运镜：Gemini Omni 视频提示词，含运镜控制公式与关键帧导演,先核许可（候选/灵感）,表现力引擎
+VK-140,P06,转场/着色器/后期,gl-transitions/gl-transitions,https://github.com/gl-transitions/gl-transitions,2293,未声明（各 shader 见仓库）,未声明/需核对,§19.10,,开源 GLSL 转场集合：WebGL/视频转场的标准库 → 新 shader 转场来源（可与本机 14 shader 互补）,先核许可（候选/灵感）,表现力引擎
+VK-141,P06,转场/着色器/后期,0beqz/realism-effects,https://github.com/0beqz/realism-effects,1765,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§13,,画面/3D：three.js 的 SSGI、运动模糊、TAA 后处理,按需候选,表现力引擎
+VK-142,P06,转场/着色器/后期,f0e/blur,https://github.com/f0e/blur,1001,GPL-3.0,GPL 系列,§13,,后期/动效：给视频加运动模糊，让代码动画更有速度感,按需候选,表现力引擎
+VK-143,P06,转场/着色器/后期,transitive-bullshit/ffmpeg-concat,https://github.com/transitive-bullshit/ffmpeg-concat,996,未声明,未标注/未声明,§19.10,,ffmpeg + OpenGL 转场串接视频 → 代码片成片后加转场,先核许可（候选/灵感）,表现力引擎
+VK-144,P06,转场/着色器/后期,gre/diaporama,https://github.com/gre/diaporama,781,ISC,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§13,,转场：图片/视频内容幻灯片引擎，高质量过渡效果,小样验证,表现力引擎
+VK-145,P06,转场/着色器/后期,gre/gl-transition-libs,https://github.com/gre/gl-transition-libs,776,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.10,,运行 GL Transitions 的库+源码 → 接入渲染管线,小样验证,表现力引擎
+VK-146,P06,转场/着色器/后期,transitive-bullshit/ffmpeg-gl-transition,https://github.com/transitive-bullshit/ffmpeg-gl-transition,720,未声明,未标注/未声明,§13,,转场：FFmpeg + GLSL 在视频流间做 GPU 转场，适合代码片成片后加转场,先核许可（候选/灵感）,表现力引擎
+VK-147,P06,转场/着色器/后期,akella/webGLImageTransitions,https://github.com/akella/webGLImageTransitions,499,未声明,未标注/未声明,§19.10,,WebGL 图像转场集合 → 图片/贴图序列转场,先核许可（候选/灵感）,表现力引擎
+VK-148,P06,转场/着色器/后期,alexiscn/MTTransitions,https://github.com/alexiscn/MTTransitions,258,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.10,,iOS 端 GL Transitions 移植 → 移动端/原理参考,小样验证,表现力引擎
+VK-149,P06,转场/着色器/后期,dmitrykurash/vhs-productions,https://github.com/dmitrykurash/vhs-productions,168,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§13,,风格/特效：69 种浏览器端复古 VHS/CRT/视频合成滤镜,小样验证,表现力引擎
+VK-150,P06,转场/着色器/后期,scriptituk/xfade-easing,https://github.com/scriptituk/xfade-easing,128,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.10,,FFmpeg xfade 缓动扩展：自定义表达式、CSS easing、GLSL 转场移植 → 成片转场缓动细化,小样验证,表现力引擎
+VK-151,P06,转场/着色器/后期,yaojie-shen/AutoTransition,https://github.com/yaojie-shen/AutoTransition,70,未声明,未标注/未声明,§19.10,,ECCV 2022 自动推荐视频转场 → 按内容选转场的模型参考,先核许可（候选/灵感）,表现力引擎
+VK-152,P06,转场/着色器/后期,alnitak/shader_presets,https://github.com/alnitak/shader_presets,31,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.10,,现成 shader 预设：gl-transitions 转场 + ShaderToy 特效 → 转场/滤镜扩展,专项参考,表现力引擎
+VK-153,P06,转场/着色器/后期,jdnichollsc/seam,https://github.com/jdnichollsc/seam,29,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.10,,首尾帧 → AI 视频转场（烟雾、水波、甩镜等），Web 端渲染 → 可选 AI 转场（需模型/接口）,专项参考,表现力引擎
+VK-154,P06,转场/着色器/后期,seanghay/studio,https://github.com/seanghay/studio,26,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.10,,带 GL 转场的视频编辑器 studio → 编辑器/转场实现参考,专项参考,表现力引擎
+VK-155,P06,转场/着色器/后期,Rhitottam/transition-studio,https://github.com/Rhitottam/transition-studio,2,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§13,,转场：WebGL shader + Web Worker 视频转场效果,专项参考,表现力引擎
+VK-156,P06,转场/着色器/后期,zalramadhan/clipframes,https://github.com/zalramadhan/clipframes,0,未声明,未标注/未声明,§13,,转场：React 里可逐帧 scrub 的 25 种 WebGL 视频转场,先核许可（候选/灵感）,表现力引擎
+VK-157,P07,画幅/版式/竖屏/封面,jwagner/smartcrop.js,https://github.com/jwagner/smartcrop.js,12963,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.2,,内容感知裁剪：图片 smart crop → 封面、配图按成片画幅（16:9 / 9:16 / 1:1）智能裁切,主力候选,质量与画幅层
+VK-158,P07,画幅/版式/竖屏/封面,lumtekvn/lumreels,https://github.com/lumtekvn/lumreels,902,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.2,,9:16 生成+风格：文本 → 160+ 风格竖屏视频；每场 HTML/SVG/WebGL 代码、渲 9:16 MP4（配乐 + 英文/越南语配音）→ 竖屏画幅与风格候选,小样验证,质量与画幅层
+VK-159,P07,画幅/版式/竖屏/封面,chenwr727/ShortDeck,https://github.com/chenwr727/ShortDeck,260,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.2,,1080×1920 竖屏口播：文章 URL → 1080×1920 竖屏口播视频（AI 写稿、Edge TTS、自动素材、剧本/素材/版式两处确认）→ 竖屏整链参考,小样验证,质量与画幅层
+VK-160,P07,画幅/版式/竖屏/封面,pycodebr/heditor,https://github.com/pycodebr/heditor,126,未声明,未标注/未声明,§19.2,,竖屏代码剪辑 skill：创作者向 vertical video editing skill（named styles、HyperFrames）→ 竖屏动效/剪辑方案,先核许可（候选/灵感）,质量与画幅层
+VK-161,P07,画幅/版式/竖屏/封面,GrepCut/OpenClipper,https://github.com/GrepCut/OpenClipper,81,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.2,,长转短 + auto-reframe：本地 Opus Clip 替代，长视频/播客→Shorts/Reels/TikToks（高光、自动重构图）→ 画幅重构流水线,专项参考,质量与画幅层
+VK-162,P07,画幅/版式/竖屏/封面,KazKozDev/auto-vertical-reframe,https://github.com/KazKozDev/auto-vertical-reframe,31,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.2,,自动竖屏重构 CLI：YOLO 主体跟踪、9:16 保主体在框 → 横改竖工具参考,专项参考,质量与画幅层
+VK-163,P07,画幅/版式/竖屏/封面,bmezaris/RetargetVid,https://github.com/bmezaris/RetargetVid,30,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.2,,视频画幅重定向：快速 smart-cropping 方法与数据集 → 16:9→9:16 时保护主体的裁切/重排算法参考,专项参考,质量与画幅层
+VK-164,P08,画质/编码/超分/QA,opencv/opencv,https://github.com/opencv/opencv,92064,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§17,,后期：帧检测/画面分析，做自动化 QA（黑帧、模糊帧、跳帧）,主力候选,质量与画幅层
+VK-165,P08,画质/编码/超分/QA,FFmpeg/FFmpeg,https://github.com/FFmpeg/FFmpeg,69741,未声明（LGPL/GPL 混合）,LGPL,§19.3,,画幅/画质/帧率总控：缩放、裁剪、fps、x264/x265 编码、CRF/码率、色彩空间 → 最终封装的底座（本机已装 ffmpeg 9.0.2）,主力候选,质量与画幅层
+VK-166,P08,画质/编码/超分/QA,HandBrake/HandBrake,https://github.com/HandBrake/HandBrake,25426,未声明（GPL 系列）,GPL 系列,§19.3,,转码质量参考：开源转码器，4K/编码预设/滤镜 → 画质与体积平衡的参数参考,主力候选,质量与画幅层
+VK-167,P08,画质/编码/超分/QA,bloc97/Anime4K,https://github.com/bloc97/Anime4K,21786,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.3,,实时超分：面向动漫/插画风视频的高质量实时放大（GLSL shader）→ 2D 动画风成片画质提升,主力候选,质量与画幅层
+VK-168,P08,画质/编码/超分/QA,BtbN/FFmpeg-Builds,https://github.com/BtbN/FFmpeg-Builds,12183,MIT（构建脚本）,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.3,,各平台 FFmpeg 最新构建：含 libx264/x265 等编码器 → 本机/服务器安装与升级来源,主力候选,质量与画幅层
+VK-169,P08,画质/编码/超分/QA,Netflix/vmaf,https://github.com/Netflix/vmaf,5691,未声明（BSD 系）,未声明/需核对,§19.3,,感知画质评测：VMAF 客观分数 → 画质 QA、编码参数对比（不只看码率）,先核许可（候选/灵感）,质量与画幅层
+VK-170,P08,画质/编码/超分/QA,Djdefrag/QualityScaler,https://github.com/Djdefrag/QualityScaler,3269,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.3,,AI 放大应用：图像/视频超分（Real-ESRGAN）→ 素材放大参考,按需候选,质量与画幅层
+VK-171,P08,画质/编码/超分/QA,staxrip/staxrip,https://github.com/staxrip/staxrip,3061,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.3,,批量编码 GUI：Windows 视频编码（x264/x265/SVT-AV1 等）→ 参数参考与批量转码,按需候选,质量与画幅层
+VK-172,P08,画质/编码/超分/QA,numz/ComfyUI-SeedVR2_VideoUpscaler,https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler,3035,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.3,,SeedVR2 官方 ComfyUI 节点：视频超分修复 → ComfyUI 画质增强工作流,按需候选,质量与画幅层
+VK-173,P08,画质/编码/超分/QA,TNTwise/REAL-Video-Enhancer,https://github.com/TNTwise/REAL-Video-Enhancer,2517,AGPL-3.0,AGPL-3.0,§19.3,,本地画质修复：插帧、超分、解压、降噪一体 → 低清素材增强,按需候选,质量与画幅层
+VK-174,P08,画质/编码/超分/QA,alexheretic/ab-av1,https://github.com/alexheretic/ab-av1,1073,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.3,,AV1 自动寻优：ffmpeg + SVT-AV1 + VMAF 自动选画质/体积折中点 → 高画质小体积成片,按需候选,质量与画幅层
+VK-175,P08,画质/编码/超分/QA,VQAssessment/DOVER,https://github.com/VQAssessment/DOVER,543,未声明,未标注/未声明,§19.3,,UGC 画质评估：ICCV 2023 美学+技术质量评估 → 画质 QA 参考,先核许可（候选/灵感）,质量与画幅层
+VK-176,P09,帧率/插帧,k4yt3x/video2x,https://github.com/k4yt3x/video2x,23150,AGPL-3.0,AGPL-3.0,§19.4,,超分+插帧框架：ML 视频超分与帧插值 → 30fps→60fps / 放大到 4K,主力候选,质量与画幅层
+VK-177,P09,帧率/插帧,AaronFeng753/Waifu2x-Extension-GUI,https://github.com/AaronFeng753/Waifu2x-Extension-GUI,17374,未声明,未标注/未声明,§19.4,,超分+插帧 GUI：Waifu2x/Real-ESRGAN/Real-CUGAN 等集成、视频/GIF 插帧 → 一体化工具,先核许可（候选/灵感）,质量与画幅层
+VK-178,P09,帧率/插帧,baowenbo/DAIN,https://github.com/baowenbo/DAIN,8305,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.4,,DAIN 深度感知插帧（CVPR 2019 老牌）→ 对比/学术参考,按需候选,质量与画幅层
+VK-179,P09,帧率/插帧,hzwer/ECCV2022-RIFE,https://github.com/hzwer/ECCV2022-RIFE,5781,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.4,,RIFE 帧插值：实时中间流估计（ECCV 2022）→ 30→60fps 主力方案,按需候选,质量与画幅层
+VK-180,P09,帧率/插帧,google-research/frame-interpolation,https://github.com/google-research/frame-interpolation,3156,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.4,,FILM：大运动场景帧插值 → 复杂运动镜头的 60fps 参考,按需候选,质量与画幅层
+VK-181,P09,帧率/插帧,nihui/rife-ncnn-vulkan,https://github.com/nihui/rife-ncnn-vulkan,1159,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.4,,RIFE ncnn Vulkan 实现：轻量本地推理 → 无 CUDA 环境插帧,按需候选,质量与画幅层
+VK-182,P09,帧率/插帧,Fannovel16/ComfyUI-Frame-Interpolation,https://github.com/Fannovel16/ComfyUI-Frame-Interpolation,1106,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.4,,ComfyUI 插帧节点集 → 工作流接入,按需候选,质量与画幅层
+VK-183,P09,帧率/插帧,hzwer/Practical-RIFE,https://github.com/hzwer/Practical-RIFE,1077,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.4,,实用版 RIFE：更实用的插帧训练/推理 → 成片插帧备选,按需候选,质量与画幅层
+VK-184,P10,配乐/音乐/节拍,deezer/spleeter,https://github.com/deezer/spleeter,28570,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§15,,音频处理：分轨（人声/鼓/贝斯等），做音轨分析或再混音,主力候选,声音层
+VK-185,P10,配乐/音乐/节拍,facebookresearch/audiocraft,https://github.com/facebookresearch/audiocraft,24036,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§6,,MusicGen / AudioGen 等基础模型,主力候选,声音层
+VK-186,P10,配乐/音乐/节拍,ACE-Music/ACE-Step-1.5,https://github.com/ACE-Music/ACE-Step-1.5,16107,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§6,,本地音乐生成，<4GB 显存，A100 上 2 秒一首歌，可 LoRA 个性化,主力候选,声音层
+VK-187,P10,配乐/音乐/节拍,multimodal-art-projection/YuE,https://github.com/multimodal-art-projection/YuE,14052,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§6,,YuE2 歌曲生成，带旋律和和弦规划、翻唱与编辑,主力候选,声音层
+VK-188,P10,配乐/音乐/节拍,facebookresearch/demucs,https://github.com/facebookresearch/demucs,10452,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§15,,音频处理：人声/伴奏分离，做闪避混音或提取纯伴奏,主力候选,声音层
+VK-189,P10,配乐/音乐/节拍,librosa/librosa,https://github.com/librosa/librosa,10155,ISC,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§15,,卡点/音频分析：BPM、拍点、onset、节拍网格提取（做 beatgrid.json 的首选）,主力候选,声音层
+VK-190,P10,配乐/音乐/节拍,spotify/pedalboard,https://github.com/spotify/pedalboard,6569,GPL-3.0,GPL 系列,§19.5,,Python 音频效果：EQ、压缩、限制器、降噪等插件链 → 配乐/混音母带处理与闪避,按需候选,声音层
+VK-191,P10,配乐/音乐/节拍,fspecii/ace-step-ui,https://github.com/fspecii/ace-step-ui,5360,未声明,未标注/未声明,§19.5,,ACE-Step 1.5 专业 UI：本地音乐生成工作台（底层 ACE-Step 1.5 见旧清单六节）→ 批量生成/替换配乐,先核许可（候选/灵感）,声音层
+VK-192,P10,配乐/音乐/节拍,0xShug0/audio.cpp,https://github.com/0xShug0/audio.cpp,4875,未声明,未标注/未声明,§19.5,,纯 C++/ggml 音频推理：支持 TTS、STT、VAD、语音转换、音乐生成 → 本地一体化音频后端候选,先核许可（候选/灵感）,声音层
+VK-193,P10,配乐/音乐/节拍,riffusion/riffusion-hobby,https://github.com/riffusion/riffusion-hobby,3909,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.5,,实时音乐生成：Stable Diffusion for audio → 短循环/氛围 BGM 实验,按需候选,声音层
+VK-194,P10,配乐/音乐/节拍,aubio/aubio,https://github.com/aubio/aubio,3803,GPL-3.0,GPL 系列,§15,,卡点：实时节拍与音高检测,按需候选,声音层
+VK-195,P10,配乐/音乐/节拍,gcui-art/suno-api,https://github.com/gcui-art/suno-api,3334,LGPL-3.0,LGPL,§19.5,,Suno API 封装：用 API 调 Suno 音乐生成并接到 agent → 仅作可选外部路径（需额度、核对合规）,按需候选,声音层
+VK-196,P10,配乐/音乐/节拍,lucidrains/musiclm-pytorch,https://github.com/lucidrains/musiclm-pytorch,3291,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.5,,MusicLM PyTorch 实现（研究）→ 文本→音乐生成参考,按需候选,声音层
+VK-197,P10,配乐/音乐/节拍,bbc/audiowaveform,https://github.com/bbc/audiowaveform,2181,GPL-3.0,GPL 系列,§19.5,,波形数据与图像：音频波形 JSON/PNG → 配乐波形可视化、卡点对齐核对,按需候选,声音层
+VK-198,P10,配乐/音乐/节拍,CPJKU/madmom,https://github.com/CPJKU/madmom,1752,未声明,未标注/未声明,§15,,卡点：音乐信号处理，节拍/downbeat 检测更专业,先核许可（候选/灵感）,声音层
+VK-199,P10,配乐/音乐/节拍,Stability-AI/stable-audio-3,https://github.com/Stability-AI/stable-audio-3,941,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§6,,Stable Audio 3，含 Small-SFX（CPU 可跑音效模型）,小样验证,声音层
+VK-200,P10,配乐/音乐/节拍,CPJKU/beat_this,https://github.com/CPJKU/beat_this,526,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.5,,节拍/重拍跟踪：精准 beat tracker → 生成 beatgrid.json 的高精度替代/补充,小样验证,声音层
+VK-201,P10,配乐/音乐/节拍,adamstark/BTrack,https://github.com/adamstark/BTrack,432,GPL-3.0,GPL 系列,§19.5,,实时节拍跟踪（C++）→ 本地节拍分析,小样验证,声音层
+VK-202,P10,配乐/音乐/节拍,inikolax/remiqora,https://github.com/inikolax/remiqora,395,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§15,,音乐：本地 AI 音乐工作室，封装 ACE-Step 1.5 / YuE2，文字生成配乐,小样验证,声音层
+VK-203,P10,配乐/音乐/节拍,SoundSafari/CC0-1.0-Music,https://github.com/SoundSafari/CC0-1.0-Music,88,CC0-1.0,CC0,§6,,"约 7,000 首 CC0 音乐（约 40GB）",专项参考,声音层
+VK-204,P10,配乐/音乐/节拍,WildHoneyPie/BEAST,https://github.com/WildHoneyPie/BEAST,49,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.5,,联合 beat/downbeat 跟踪（ICASSP 2024）→ 小节重拍检测,专项参考,声音层
+VK-205,P10,配乐/音乐/节拍,uncle-sheepsky/duru-ai-cc0-bgm,https://github.com/uncle-sheepsky/duru-ai-cc0-bgm,0,CC0-1.0,CC0,§6,,纯代码合成 BGM，无版权风险,专项参考,声音层
+VK-206,P11,配音/TTS/声音克隆,debpalash/VoiceStudio,https://github.com/debpalash/VoiceStudio,129480,AGPL-3.0,AGPL-3.0,§19.6,,全本地 ElevenLabs 替代：声音克隆、音色设计、视频配音、转写 → 全本地配音工作室（AGPL，注意分发）,主力候选,声音层
+VK-207,P11,配音/TTS/声音克隆,bilibili/GPT-SoVITS,https://github.com/bilibili/GPT-SoVITS,64646,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,音色：1 分钟数据 few-shot 声音克隆；适合做专属播客音色,主力候选,声音层
+VK-208,P11,配音/TTS/声音克隆,microsoft/VibeVoice,https://github.com/microsoft/VibeVoice,57851,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,旁白/音色：前沿长语音与多说话人语音 AI,主力候选,声音层
+VK-209,P11,配音/TTS/声音克隆,coqui-ai/TTS,https://github.com/coqui-ai/TTS,46342,MPL-2.0,MPL-2.0,§19.6,,TTS 工具箱：多模型、多语种、XTTS 类声音克隆 → 备用音色/研究,主力候选,声音层
+VK-210,P11,配音/TTS/声音克隆,2noise/ChatTTS,https://github.com/2noise/ChatTTS,40066,AGPL-3.0,AGPL-3.0,§16,,旁白：对话感强的 TTS，适合口语化知识旁白（注意 AGPL）,主力候选,声音层
+VK-211,P11,配音/TTS/声音克隆,RVC-Project/Retrieval-based-Voice-Conversion-WebUI,https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI,39668,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,音色：≤10 分钟语料训练变声模型，把已合成旁白换成本人音色,主力候选,声音层
+VK-212,P11,配音/TTS/声音克隆,myshell-ai/OpenVoice,https://github.com/myshell-ai/OpenVoice,38452,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,即时声音克隆（MIT / MyShell）→ 音色克隆候选,主力候选,声音层
+VK-213,P11,配音/TTS/声音克隆,fishaudio/fish-speech,https://github.com/fishaudio/fish-speech,34192,自定义,自定义/非OSI,§7,,SOTA 开源 TTS,先核许可（候选/灵感）,声音层
+VK-214,P11,配音/TTS/声音克隆,resemble-ai/chatterbox,https://github.com/resemble-ai/chatterbox,28906,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,Chatterbox：开源 TTS 强候选 → 多语配音候选（先实测中文效果）,主力候选,声音层
+VK-215,P11,配音/TTS/声音克隆,index-tts/index-tts,https://github.com/index-tts/index-tts,25580,自定义（B 站模型协议，商用需核对）,自定义/非OSI,§7,,工业级零样本 TTS（本机已有 Frank-V1 音色链路）,先核许可（候选/灵感）,声音层
+VK-216,P11,配音/TTS/声音克隆,QwenAudio/CosyVoice,https://github.com/QwenAudio/CosyVoice,24767,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,多语言声音克隆 + 情感控制,主力候选,声音层
+VK-217,P11,配音/TTS/声音克隆,DrewThomasson/ebook2audiobook,https://github.com/DrewThomasson/ebook2audiobook,20849,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,长文转语音流水线：e-book → 有声书，50+ TTS 引擎、声音克隆、多语 → 长旁白/批量生成参考,主力候选,声音层
+VK-218,P11,配音/TTS/声音克隆,k2-fsa/OmniVoice,https://github.com/k2-fsa/OmniVoice,18526,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,高质量声音克隆 TTS：600+ 语言 → 多语配音、跨语种,主力候选,声音层
+VK-219,P11,配音/TTS/声音克隆,SWivid/F5-TTS,https://github.com/SWivid/F5-TTS,15768,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,流匹配 TTS，声音克隆,主力候选,声音层
+VK-220,P11,配音/TTS/声音克隆,QwenLM/Qwen3-TTS,https://github.com/QwenLM/Qwen3-TTS,15178,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,Qwen3-TTS：稳定、表现力强、流式语音合成 → 中文配音强候选,主力候选,声音层
+VK-221,P11,配音/TTS/声音克隆,abus-aikorea/voice-pro,https://github.com/abus-aikorea/voice-pro,13558,GPL-3.0,GPL 系列,§19.6,,配音 WebUI：Edge-TTS、Kokoro、零样本克隆（E2/F5-TTS/CosyVoice）等集成 → 一把梭试音/克隆,主力候选,声音层
+VK-222,P11,配音/TTS/声音克隆,rany2/edge-tts,https://github.com/rany2/edge-tts,12853,未声明,未标注/未声明,§19.6,,Edge 在线神经语音：Python 库/CLI，免 API Key，多语 + SRT → 快速占位/多语旁白（在线服务，核对条款）,先核许可（候选/灵感）,声音层
+VK-223,P11,配音/TTS/声音克隆,rhasspy/piper,https://github.com/rhasspy/piper,11349,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,Piper：快速本地神经 TTS → 低资源本地配音,主力候选,声音层
+VK-224,P11,配音/TTS/声音克隆,SparkAudio/Spark-TTS,https://github.com/SparkAudio/Spark-TTS,10968,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,Spark-TTS：LLM 驱动 TTS → 备用音色,主力候选,声音层
+VK-225,P11,配音/TTS/声音克隆,hexgrad/kokoro,https://github.com/hexgrad/kokoro,10843,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,82M 参数轻量 TTS，快且可本地部署,主力候选,声音层
+VK-226,P11,配音/TTS/声音克隆,jianchang512/clone-voice,https://github.com/jianchang512/clone-voice,8954,未声明,未标注/未声明,§16,,音色：带 Web 界面的声音克隆工具,先核许可（候选/灵感）,声音层
+VK-227,P11,配音/TTS/声音克隆,myshell-ai/MeloTTS,https://github.com/myshell-ai/MeloTTS,7747,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,MeloTTS：多语高质量 TTS（英/中/日/韩等）→ 轻量备选,按需候选,声音层
+VK-228,P11,配音/TTS/声音克隆,Rikorose/DeepFilterNet,https://github.com/Rikorose/DeepFilterNet,5238,MIT/Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§15,,旁白后处理：实时语音降噪增强,按需候选,声音层
+VK-229,P11,配音/TTS/声音克隆,WhisperSpeech/WhisperSpeech,https://github.com/WhisperSpeech/WhisperSpeech,4661,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,旁白：以 Whisper 反演构建的开源 TTS,按需候选,声音层
+VK-230,P11,配音/TTS/声音克隆,rsxdalv/TTS-WebUI,https://github.com/rsxdalv/TTS-WebUI,3332,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,多 TTS 聚合 WebUI：ACE-Step、OmniVoice、Piper、GPT-SoVITS、CosyVoice、XTTSv2、Kokoro 等 → 多引擎同台对比,按需候选,声音层
+VK-231,P11,配音/TTS/声音克隆,resemble-ai/resemble-enhance,https://github.com/resemble-ai/resemble-enhance,2531,未声明,未标注/未声明,§15,,旁白后处理：语音增强/降噪，提升真人或克隆旁白清晰度,先核许可（候选/灵感）,声音层
+VK-232,P11,配音/TTS/声音克隆,OpenMOSS/MOSS-TTSD,https://github.com/OpenMOSS/MOSS-TTSD,1436,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,多说话人长对话 TTS：长文本、多角色、零样本克隆 → 双人/对话型旁白,按需候选,声音层
+VK-233,P11,配音/TTS/声音克隆,zai-org/GLM-TTS,https://github.com/zai-org/GLM-TTS,1075,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.6,,GLM-TTS：可控、情感表现力强的零样本 TTS → 带情绪旁白,按需候选,声音层
+VK-234,P11,配音/TTS/声音克隆,netease-youdao/Confucius4-TTS,https://github.com/netease-youdao/Confucius4-TTS,875,未声明,未标注/未声明,§19.6,,Confucius4-TTS：多语种、跨语种零样本 TTS → 中英混合旁白,先核许可（候选/灵感）,声音层
+VK-235,P12,音效/Foley/混音素材,Tonejs/Tone.js,https://github.com/Tonejs/Tone.js,15065,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§6,,浏览器内 Web Audio 合成器，代码合成卡点音效（Vibe 片标志做法）,主力候选,声音层
+VK-236,P12,音效/Foley/混音素材,Leonxlnx/earshot,https://github.com/Leonxlnx/earshot,7382,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.7,,代码拟音（新）：给编码 agent 的音效工具——自然语言描述→代码生成音效，仅 CPU、无音频模型 → 与代码合成拟音天然契合,按需候选,声音层
+VK-237,P12,音效/Foley/混音素材,OpenMOSS/MOSS-TTS,https://github.com/OpenMOSS/MOSS-TTS,4464,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.7,,语音/音效模型家族：长语音、对话、音色设计、音效、实时流式 TTS → 音效+配音一体化参考,按需候选,声音层
+VK-238,P12,音效/Foley/混音素材,Stability-AI/stable-audio-tools,https://github.com/Stability-AI/stable-audio-tools,3937,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.7,,条件音频生成工具箱（含音效/音乐）→ 训练/推理参考（配合 Stable Audio 3 Small-SFX）,按需候选,声音层
+VK-239,P12,音效/Foley/混音素材,tidalcycles/strudel,https://github.com/tidalcycles/strudel,3051,AGPL-3.0,AGPL-3.0,§19.7,,算法音乐/节奏 live coding（Web，已迁 Codeberg）→ 节奏型/程序化音效灵感（注意迁移）,按需候选,声音层
+VK-240,P12,音效/Foley/混音素材,haoheliu/AudioLDM,https://github.com/haoheliu/AudioLDM,2925,未声明,未标注/未声明,§19.7,,文本→语音/音效/音乐（AudioLDM）→ 通用音效生成,先核许可（候选/灵感）,声音层
+VK-241,P12,音效/Foley/混音素材,hkchengrex/MMAudio,https://github.com/hkchengrex/MMAudio,2323,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§6,,视频/文本 → 同步音效（CVPR 2025）,按需候选,声音层
+VK-242,P12,音效/Foley/混音素材,declare-lab/tango,https://github.com/declare-lab/tango,1243,未声明,未标注/未声明,§19.7,,Tango 文本→音频扩散模型 → 音效/BGM 生成参考,先核许可（候选/灵感）,声音层
+VK-243,P12,音效/Foley/混音素材,increpare/bfxr,https://github.com/increpare/bfxr,1038,未声明,未标注/未声明,§19.7,,复古 8-bit 程序化音效生成器（基于 Sfxr）→ 游戏感/8bit 风格片拟音参考,先核许可（候选/灵感）,声音层
+VK-244,P12,音效/Foley/混音素材,romainsimon/uisfx,https://github.com/romainsimon/uisfx,994,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.7,,UI 音效集合：hover/click/notification 等 — 轻拟音备选,小样验证,声音层
+VK-245,P12,音效/Foley/混音素材,kapishdima/soundcn,https://github.com/kapishdima/soundcn,990,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.7,,UI 音效库：700+ 精选 UI 音效（点击、通知、过渡）→ 界面/展示类拟音素材,小样验证,声音层
+VK-246,P12,音效/Foley/混音素材,wyzowl/sfx-kit,https://github.com/wyzowl/sfx-kit,468,CC0-1.0,CC0,§6,,320 个原创音效，带 AI 可用的元数据（何时用、长度、同步点、电平）,小样验证,声音层
+VK-247,P12,音效/Foley/混音素材,mirli-ai/soundbox,https://github.com/mirli-ai/soundbox,354,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§15,,音效/旁白：开源替代 ElevenLabs/Suno 的本地声音效果与语音生成,小样验证,声音层
+VK-248,P12,音效/Foley/混音素材,pwilkin/thinksound.cpp,https://github.com/pwilkin/thinksound.cpp,45,未声明,未标注/未声明,§15,,音效：ThinkSound 文字→音效本地推理,先核许可（候选/灵感）,声音层
+VK-249,P12,音效/Foley/混音素材,soundza/soundkit,https://github.com/soundza/soundkit,28,MIT（音频 CC0）,CC0,§6,,250 个音效 + 25 条音乐垫底，适配 Remotion，可 shadcn 安装,专项参考,声音层
+VK-250,P12,音效/Foley/混音素材,Robj1925/free-sfx-library,https://github.com/Robj1925/free-sfx-library,5,CC0-1.0,CC0,§6,,"7,863 个 CC0 音效聚合（约 2GB）",专项参考,声音层
+VK-251,P12,音效/Foley/混音素材,code4fukui/sound-cc0,https://github.com/code4fukui/sound-cc0,1,CC0-1.0,CC0,§15,,音效：少量 CC0 音效（铃、礼花、开关、笑声等）,专项参考,声音层
+VK-252,P12,音效/Foley/混音素材,hazelpe/foleydiff,https://github.com/hazelpe/foleydiff,1,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§15,,音效：紧凑的潜扩散音效工具包（文本→音频）,专项参考,声音层
+VK-253,P12,音效/Foley/混音素材,novincode/atomcut-library,https://github.com/novincode/atomcut-library,1,未声明,未标注/未声明,§15,,音效/素材：700 个公有领域音效 + 公有领域内容,先核许可（候选/灵感）,声音层
+VK-254,P12,音效/Foley/混音素材,moyuwanq-ai/moyutv-sound-library,https://github.com/moyuwanq-ai/moyutv-sound-library,0,未声明,未标注/未声明,§15,,音效/素材：MoyuTV CC0 音效与来源清单,先核许可（候选/灵感）,声音层
+VK-255,P13,字幕/对齐/口型,openai/whisper,https://github.com/openai/whisper,114904,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,语音识别 + 词级时间戳,主力候选,声音层
+VK-256,P13,字幕/对齐/口型,ggml-org/whisper.cpp,https://github.com/ggml-org/whisper.cpp,56169,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,字幕对齐：whisper 的 C/C++ 移植，CPU 也能跑词级时间戳,主力候选,声音层
+VK-257,P13,字幕/对齐/口型,SYSTRAN/faster-whisper,https://github.com/SYSTRAN/faster-whisper,27558,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,Whisper 加速版，字幕对齐首选,主力候选,声音层
+VK-258,P13,字幕/对齐/口型,m-bain/whisperX,https://github.com/m-bain/whisperX,26872,BSD-2-Clause,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,词级时间戳 + 说话人分离，70x 实时,主力候选,声音层
+VK-259,P13,字幕/对齐/口型,modelscope/FunASR,https://github.com/modelscope/FunASR,21325,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,字幕对齐：开源语音识别工具包，中文词级时间戳,主力候选,声音层
+VK-260,P13,字幕/对齐/口型,k2-fsa/sherpa-onnx,https://github.com/k2-fsa/sherpa-onnx,16664,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,端侧 ASR/TTS/VAD 全家桶,主力候选,声音层
+VK-261,P13,字幕/对齐/口型,OpenTalker/SadTalker,https://github.com/OpenTalker/SadTalker,14252,未声明,未标注/未声明,§16,,口型（可选）：静态图/数字人张口播报,先核许可（候选/灵感）,声音层
+VK-262,P13,字幕/对齐/口型,QwenAudio/SenseVoice,https://github.com/QwenAudio/SenseVoice,9935,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,字幕对齐：多语种语音识别/情感，做旁白转写,按需候选,声音层
+VK-263,P13,字幕/对齐/口型,OpenTalker/video-retalking,https://github.com/OpenTalker/video-retalking,7306,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,口型（可选）：已有视频重配音并对口型,按需候选,声音层
+VK-264,P13,字幕/对齐/口型,TMElyralab/MuseTalk,https://github.com/TMElyralab/MuseTalk,7251,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,实时高质量唇形同步,按需候选,声音层
+VK-265,P13,字幕/对齐/口型,bytedance/LatentSync,https://github.com/bytedance/LatentSync,6409,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§7,,扩散口型同步,按需候选,声音层
+VK-266,P13,字幕/对齐/口型,buxuku/SmartSub,https://github.com/buxuku/SmartSub,6353,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,字幕/配音：视频转字幕、翻译、AI 配音、字幕烧录一站式桌面工具,按需候选,声音层
+VK-267,P13,字幕/对齐/口型,readbeyond/aeneas,https://github.com/readbeyond/aeneas,2884,AGPL-3.0,AGPL-3.0,§16,,字幕对齐：给已有文本与音频做强制对齐，输出逐句/逐词时间,按需候选,声音层
+VK-268,P14,素材/字体/图标/3D/配色,lxgw/LxgwWenKai,https://github.com/lxgw/LxgwWenKai,27548,OFL-1.1,OFL（字体）,§14,,素材/字体：霞鹜文楷，中文人文/历史知识片的高辨识度正文字体,主力候选,素材资产层
+VK-269,P14,素材/字体/图标/3D/配色,lucide-icons/lucide,https://github.com/lucide-icons/lucide,26582,NOASSERTION,未标注/未声明,§9,,图标：lucide-icons/lucide、tabler/tabler-icons、iconify/iconify、jdecked/twemoji（Twemoji）、openmoji/openmoji,先核许可（候选/灵感）,素材资产层
+VK-270,P14,素材/字体/图标/3D/配色,tabler/tabler-icons,https://github.com/tabler/tabler-icons,23059,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§9,,图标：lucide-icons/lucide、tabler/tabler-icons、iconify/iconify、jdecked/twemoji（Twemoji）、openmoji/openmoji,主力候选,素材资产层
+VK-271,P14,素材/字体/图标/3D/配色,google/fonts,https://github.com/google/fonts,20907,,未标注/未声明,§9,,"字体：google/fonts（20,904★），中文可用 notofonts/noto-cjk、adobe-fonts/source-han-sans",先核许可（候选/灵感）,素材资产层
+VK-272,P14,素材/字体/图标/3D/配色,adobe-fonts/source-han-sans,https://github.com/adobe-fonts/source-han-sans,17593,NOASSERTION,未标注/未声明,§9,,"字体：google/fonts（20,904★），中文可用 notofonts/noto-cjk、adobe-fonts/source-han-sans",先核许可（候选/灵感）,素材资产层
+VK-273,P14,素材/字体/图标/3D/配色,iconify/iconify,https://github.com/iconify/iconify,6452,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§9,,图标：lucide-icons/lucide、tabler/tabler-icons、iconify/iconify、jdecked/twemoji（Twemoji）、openmoji/openmoji,按需候选,素材资产层
+VK-274,P14,素材/字体/图标/3D/配色,iconoir-icons/iconoir,https://github.com/iconoir-icons/iconoir,4748,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,"素材/图标：1,383 个 SVG 图标，统一线性风格",按需候选,素材资产层
+VK-275,P14,素材/字体/图标/3D/配色,hfg-gmuend/openmoji,https://github.com/hfg-gmuend/openmoji,4602,CC-BY-SA-4.0,CC-BY,§9,,图标：lucide-icons/lucide、tabler/tabler-icons、iconify/iconify、jdecked/twemoji（Twemoji）、openmoji/openmoji,按需候选,素材资产层
+VK-276,P14,素材/字体/图标/3D/配色,notofonts/noto-cjk,https://github.com/notofonts/noto-cjk,4218,,未标注/未声明,§9,,"字体：google/fonts（20,904★），中文可用 notofonts/noto-cjk、adobe-fonts/source-han-sans",先核许可（候选/灵感）,素材资产层
+VK-277,P14,素材/字体/图标/3D/配色,glincker/thesvg,https://github.com/glincker/thesvg,3265,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,素材/图标：8000+ 品牌与云图标,按需候选,素材资产层
+VK-278,P14,素材/字体/图标/3D/配色,jdecked/twemoji,https://github.com/jdecked/twemoji,1961,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§9,,图标：lucide-icons/lucide、tabler/tabler-icons、iconify/iconify、jdecked/twemoji（Twemoji）、openmoji/openmoji,按需候选,素材资产层
+VK-279,P14,素材/字体/图标/3D/配色,basmilius/meteocons,https://github.com/basmilius/meteocons,1711,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,素材/动效图标：手绘动画天气图标,按需候选,素材资产层
+VK-280,P14,素材/字体/图标/3D/配色,lxgw/LxgwWenkaiGB,https://github.com/lxgw/LxgwWenkaiGB,1646,OFL-1.1,OFL（字体）,§14,,素材/字体：霞鹜文楷 GB（简体优化）,按需候选,素材资产层
+VK-281,P14,素材/字体/图标/3D/配色,meodai/poline,https://github.com/meodai/poline,1278,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,风格/配色：生成协调色板的小库，快速给系列定色板,按需候选,素材资产层
+VK-282,P14,素材/字体/图标/3D/配色,ozwaldorf/lutgen-rs,https://github.com/ozwaldorf/lutgen-rs,616,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§14,,风格/调色：程序化生成 LUT 并应用，统一画面色调,小样验证,素材资产层
+VK-283,P14,素材/字体/图标/3D/配色,ToxSam/open-source-3D-assets,https://github.com/ToxSam/open-source-3D-assets,183,未声明（内容多为 CC0）,未声明/需核对,§14,,素材/3D：991+ 个 GLB 模型注册表，3D 场景素材,先核许可（候选/灵感）,素材资产层
+VK-284,P14,素材/字体/图标/3D/配色,ToxSam/os3a-gallery,https://github.com/ToxSam/os3a-gallery,54,未声明,未标注/未声明,§14,,素材/3D：3D 资产发现站,先核许可（候选/灵感）,素材资产层
+VK-285,P14,素材/字体/图标/3D/配色,shorepine/kenney,https://github.com/shorepine/kenney,20,未声明（Kenney 资产为 CC0）,未声明/需核对,§14,,素材/3D：Kenney CC0 游戏/场景资产组织版,先核许可（候选/灵感）,素材资产层
+VK-286,P15,剪辑/自动化/卡点剪辑/流水线,n8n-io/n8n,https://github.com/n8n-io/n8n,214345,自定义（fair-code，非 MIT）,自定义/非OSI,§17,,工作流自动化：可视化编排「文案→配音→生图→渲片→发布」的流水线（延时/排程）,先核许可（候选/灵感）,生产方法层
+VK-287,P15,剪辑/自动化/卡点剪辑/流水线,Comfy-Org/ComfyUI,https://github.com/Comfy-Org/ComfyUI,151594,GPL-3.0,GPL 系列,§17,§9,工作流：节点式生成流水线（图/视频/音频模型都接），与 Pixelle-Video 配套,主力候选,生产方法层
+VK-288,P15,剪辑/自动化/卡点剪辑/流水线,harry0703/MoneyPrinterTurbo,https://github.com/harry0703/MoneyPrinterTurbo,149403,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§8,,主题/关键词 → 脚本+素材+配音+字幕+BGM+成片；WebUI/API/CLI,主力候选,生产方法层
+VK-289,P15,剪辑/自动化/卡点剪辑/流水线,ATH-MaaS/Pixelle-Video,https://github.com/ATH-MaaS/Pixelle-Video,30943,Apache-2.0,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§8,§9,基于 ComfyUI 工作流的全自动短视频引擎，支持 Wan/Kling/Seedance 等,主力候选,生产方法层
+VK-290,P15,剪辑/自动化/卡点剪辑/流水线,Zulko/moviepy,https://github.com/Zulko/moviepy,15322,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§16,,字幕/合成：Python 剪辑，做字幕叠加、音频混流、成片封装（HyperFrames 的主要替代/补充）,主力候选,生产方法层
+VK-291,P15,剪辑/自动化/卡点剪辑/流水线,RayVentura/ShortGPT,https://github.com/RayVentura/ShortGPT,8100,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§8,,短视频自动化框架，含多语言配音/翻译（更新放缓）,按需候选,生产方法层
+VK-292,P15,剪辑/自动化/卡点剪辑/流水线,WyattBlue/auto-editor,https://github.com/WyattBlue/auto-editor,6465,Unlicense,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§17,,剪辑：按静音/运动自动粗剪，长素材先粗剪再进入精编,按需候选,生产方法层
+VK-293,P15,剪辑/自动化/卡点剪辑/流水线,darkzOGx/youtube-automation-agent,https://github.com/darkzOGx/youtube-automation-agent,5655,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§17,,工作流：端到端运营 YouTube 频道的自托管 AI Agent,按需候选,生产方法层
+VK-294,P15,剪辑/自动化/卡点剪辑/流水线,Lightricks/ComfyUI-LTXVideo,https://github.com/Lightricks/ComfyUI-LTXVideo,4331,自定义,自定义/非OSI,§8,,LTX-2.5 ComfyUI 视频+音频工作流示例,先核许可（候选/灵感）,生产方法层
+VK-295,P15,剪辑/自动化/卡点剪辑/流水线,LuoGen-AI/LuoGen-agent,https://github.com/LuoGen-AI/LuoGen-agent,909,—,未标注/未声明,§8,,对标文案提取 → 仿写 → 声音克隆 → 数字人口播 → 多平台发布,先核许可（候选/灵感）,生产方法层
+VK-296,P15,剪辑/自动化/卡点剪辑/流水线,yuxuant2025/vision-video-in-a-weekend,https://github.com/yuxuant2025/vision-video-in-a-weekend,246,未声明,未标注/未声明,§17,,工作流：只用 AI 工具一个周末做出 2–3 分钟产品愿景视频,先核许可（候选/灵感）,生产方法层
+VK-297,P15,剪辑/自动化/卡点剪辑/流水线,notivn/AIEV,https://github.com/notivn/AIEV,169,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§17,,工作流/动效：Claude 调度 HyperFrames（HTML + GSAP 动效图形）的自动视频剪辑,小样验证,生产方法层
+VK-298,P15,剪辑/自动化/卡点剪辑/流水线,notivn/AIEVv2,https://github.com/notivn/AIEVv2,151,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§19.8,,自动剪辑＋动效：Claude 调 HyperFrames（HTML+GSAP）+ Remotion，卡拉OK字幕、动态字幕等 → 自动剪辑/动效联动（旧清单收录 AIEV）,小样验证,生产方法层
+VK-299,P15,剪辑/自动化/卡点剪辑/流水线,Tencent/WeVisCut,https://github.com/Tencent/WeVisCut,129,未声明,未标注/未声明,§17,,工作流：把知识文章/旁白转成知识视频的工具型 Agent（9B）,先核许可（候选/灵感）,生产方法层
+VK-300,P15,剪辑/自动化/卡点剪辑/流水线,chanlyccc/VibeFilming,https://github.com/chanlyccc/VibeFilming,125,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§17,,卡点/歌曲模式：AI 音乐视频导演，节拍同步剪辑与逐字歌词字幕,小样验证,生产方法层
+VK-301,P15,剪辑/自动化/卡点剪辑/流水线,guigulaoshi/music-video-director-skill,https://github.com/guigulaoshi/music-video-director-skill,83,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§17,,卡点：音乐 + 素材 → 按拍点剪辑 MV 的 skill,专项参考,生产方法层
+VK-302,P15,剪辑/自动化/卡点剪辑/流水线,mfahsold/montage-ai,https://github.com/mfahsold/montage-ai,76,未声明,未标注/未声明,§17,,工作流：本地优先的 AI 视频剪辑器，基于转写剪辑并同步节拍,先核许可（候选/灵感）,生产方法层
+VK-303,P15,剪辑/自动化/卡点剪辑/流水线,DarkPancakes/clipforge,https://github.com/DarkPancakes/clipforge,29,—,未标注/未声明,§8,,命令行短视频生成，11 种内容风格 + 25 个爆款 hook 模板,先核许可（候选/灵感）,生产方法层
+VK-304,P15,剪辑/自动化/卡点剪辑/流水线,AbdullahNaveed/ai-shorts-generator,https://github.com/AbdullahNaveed/ai-shorts-generator,23,—,未标注/未声明,§8,,主题 → 带卡拉 OK 字幕的竖屏成片，AI 素材或免费库存素材,先核许可（候选/灵感）,生产方法层
+VK-305,P15,剪辑/自动化/卡点剪辑/流水线,vrgamegirl19/StemSyncVideoEditor,https://github.com/vrgamegirl19/StemSyncVideoEditor,18,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§17,,卡点：多轨分轨同步的音乐视频自动剪辑,专项参考,生产方法层
+VK-306,P15,剪辑/自动化/卡点剪辑/流水线,ZiadAbdelkarim/beat-synced-edit,https://github.com/ZiadAbdelkarim/beat-synced-edit,16,MIT,宽松许可（MIT/Apache/BSD/ISC/Unlicense）,§17,,卡点：喂一首歌 + 原始素材，自动分析节拍并做卡点剪辑,专项参考,生产方法层

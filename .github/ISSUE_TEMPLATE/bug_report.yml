@@ -1,0 +1,33 @@
+name: Bug / 文档/脚本错误
+description: 报告工作流规则、模板、Schema、校验脚本或文档中的错误
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "请勿粘贴 API Key、Token、Cookie 或未公开素材。"
+  - type: input
+    id: file
+    attributes:
+      label: 涉及文件/章节
+      placeholder: "例如：templates/selection/scoring.example.json / 阶段 4"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？为什么不符合规范/预期？
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤或证据
+      description: 命令、输入片段、报错或对照规则
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: "v1.0.0"

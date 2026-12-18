@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "project": "example",
+  "date": "2026-12-18",
+  "source_data": "references/archive/projects.json",
+  "scanned_total": 306,
+  "expected_total": 306,
+  "scanned_by_category": {
+    "P00": 42, "P01": 9, "P02": 55, "P03": 11, "P04": 9,
+    "P05": 13, "P06": 17, "P07": 7, "P08": 12, "P09": 8,
+    "P10": 22, "P11": 29, "P12": 20, "P13": 13, "P14": 18, "P15": 21
+  },
+  "local_and_registry_candidates": "另行计入 needs 候选池（不混入 306 仓计数）",
+  "initial_hits": ["N01: C01,C02,C03", "N02: ...", "N03: ...", "N04: ..."],
+  "deep_reviewed": ["C01", "C02", "C03"],
+  "eligible": ["C01", "C02"],
+  "shortlisted": ["C01", "C02", "C03"],
+  "excluded_reasons": {
+    "C03": "license unverified（未声明）— 仅候选，不入成片"
+  },
+  "coverage_note": "示例数据演示台账格式；实际项目须由全量 306 仓检索日志/脚本生成，不得把只查常用库写成全量已扫描。"
+}

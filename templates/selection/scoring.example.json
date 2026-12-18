@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "need_id": "N01",
+  "role": "hero_visual",
+  "shot_ids": ["S01", "S04"],
+  "scoring_scale": 100,
+  "dimension_max": {
+    "video_feel_gain": 30,
+    "shot_rhythm_fit": 20,
+    "style_motif_fit": 15,
+    "controllability": 15,
+    "memorability": 10,
+    "cost_performance": 10
+  },
+  "candidates": [
+    {
+      "candidate_id": "C01",
+      "source": "opensource",
+      "archive_id": "VK-XXX",
+      "repo_url": "https://github.com/example/hero-motion",
+      "subcomponent": "2.5D 分层图形形变组件",
+      "license": "MIT",
+      "license_status": "clear",
+      "eligible": true,
+      "scores": {
+        "video_feel_gain": 27,
+        "shot_rhythm_fit": 18,
+        "style_motif_fit": 13,
+        "controllability": 14,
+        "memorability": 9,
+        "cost_performance": 6
+      },
+      "total": 87,
+      "rationale": "可直接做母题裂变/聚合与 2.5D 分层视差；示例在 18 帧内完成形变，能对齐 S01/S04 重拍；需做一个 1s proof 验证可移植性。",
+      "primary": true
+    },
+    {
+      "candidate_id": "C02",
+      "source": "local",
+      "archive_id": null,
+      "repo_url": null,
+      "subcomponent": "Look Kit crystal-split 自建组件",
+      "license": "本项目自建",
+      "license_status": "clear",
+      "eligible": true,
+      "scores": {
+        "video_feel_gain": 23,
+        "shot_rhythm_fit": 17,
+        "style_motif_fit": 15,
+        "controllability": 15,
+        "memorability": 7,
+        "cost_performance": 10
+      },
+      "total": 87,
+      "rationale": "与现有风格锁完全一致、零成本；但形变层次与镜头爆发弱于 C01。与 C01 同分，按「视频感增益 > 镜头节奏适配 > 成本」规则，C01 胜出。",
+      "primary": false
+    },
+    {
+      "candidate_id": "C03",
+      "source": "opensource",
+      "archive_id": "VK-YYY",
+      "repo_url": "https://github.com/example/glow-effect",
+      "subcomponent": "辉光/光斑特效",
+      "license": "未声明",
+      "license_status": "unverified",
+      "eligible": false,
+      "scores": {
+        "video_feel_gain": 28,
+        "shot_rhythm_fit": 16,
+        "style_motif_fit": 12,
+        "controllability": 12,
+        "memorability": 9,
+        "cost_performance": 4
+      },
+      "total": 81,
+      "rationale": "数值高但许可未声明，且需外部安装；按资格门槛不可当选 primary；只可作灵感，待授权后再评。",
+      "primary": false
+    }
+  ],
+  "primary_id": "C01",
+  "backup_ids": ["C02"],
+  "fallback": "若 C01 proof 未达预期：使用 C02 自建组件，并回退至走查 2.5D 分层形变；不采用未授权的 C03。",
+  "proof": {
+    "path": "04_assets/selection/proof/N01_C01.mp4",
+    "duration_sec": 1.0,
+    "check": "已看：S01 开场是否能形成母题裂变峰；与重拍对齐；不影响安全区/可读性。实际项目需填写真实 proof 结果。"
+  }
+}
