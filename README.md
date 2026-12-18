@@ -48,6 +48,13 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 
 ---
 
+## 最新调整：样片确认后直接进入阶段 8（取消 9 项逐项复核）
+
+- **样片确认（关口 4）后直接进入阶段 8 全片渲染**，不再按固定顺序复核 9 项；原“样片确认循环/关口 5”取消，**关口总数 7 → 6**：0 方案、1 改写、2 九项需求、3 分镜、4 样片确认（含锁定，直接出全片）、5 成片预览。
+- 已确认的 9 项、`brief.md`、`storyboard.json/storyboard.md`、音效/音频方案以样片确认版本为准；用户回“采用 A / 采用 B / 确认样片”即锁定并解锁阶段 8–11。
+- **只有用户主动提出修改意见时**才进入“阶段 7（仅按需）修订”：按变更影响映射只重做受影响部分 → 重出受影响样片 → 先发《样片落盘回执》→ 再问【关口 4】；不再顺带把 9 项重新逐项问一遍。若只改 9 项中的某一项，只重选该项；分镜重写则先重走分镜回执+关口 3。
+- 每次新样片仍遵守“先报落盘回执（绝对路径+可点击链接+存在性+ffprobe），后提问”；未确认仍不得进入全片。
+
 ## v1.4.1 补丁：人类可读分镜 `storyboard.md`
 
 - 阶段3除 `storyboard.json` 外，必须生成 **`02_story/storyboard.md`**，供用户/导演/剪辑直接阅读。
@@ -67,9 +74,9 @@ python scripts/export_storyboard_md.py templates/storyboard.example.json -o temp
 1. **视频需求确认恢复 9 项**：在「口播音色」后新增第 8 项 **音效**，第 9 项为交付物。音效包（电影冲击/克制 UI/拟真环境、本机 19 cue+Tone.js、CC0 库、开源生成）由用户选择；阶段3 `sound_design` 只在已选方案内编排具体 SFX 事件与混音。
 2. **分镜设计强度（6.2.0）**：每镜新增 `shot_function`、`state_change`（必须写 `X→Y` 可见状态变化）、`visual_intensity`(1–5) 并强化 `subject_action`；任意连续3镜 `shot_function`/`visual_intensity` 不得全同、不得全为 setup/evidence；每3镜小段有升级/转折/峰值/留白；禁止“标题+静态配图+字幕淡入”的常态镜头。
 3. **镜头缝合 / 连续性（6.2.1）**：每镜新增 `shot_link`（`to_shot, primary_link, secondary_links, carried_anchor, screen_anchor, motion_direction, cut_on_action, sound_bridge, beat_index, link_strength`）；每对相邻镜至少1视觉/动作锚点(action/shape/object/motion/gaze/camera/color_match)+1声音/叙事锚点，`carried_anchor`/`sound_bridge`非空，每对 `link_strength≥3`、全片平均≥4.0，连续3切点不同 primary_link、全片≥4种，峰值/转折/记忆符号变形入点用视觉动作主链且≥4；写 `02_story/continuity_matrix.json`（pair_pass_ratio=100%）。参考 VK-307 dsh-video-storyboard、VK-338 FireRed Style Skills 与 P06 转场资产。
-4. **关口调整（7 个关口）**：
+4. **关口调整（6 个关口；v1.4 曾设 7 个，后把关口5样片锁定并入关口4）**：
    - 新增 **关口 3 · 分镜确认**：阶段3分镜产物完成后先发《分镜落盘回执》（故事板/连续性矩阵/导演计划/节奏计划/钩子A/B/animatic 的绝对路径+可点击链接+存在性/大小+摘要），**之后才问**采用还是修改；用户明确确认采用前不得进入阶段4/5/6、不得生成样片。要改则改分镜→重发回执→重问。
-   - 原样片确认→**关口 4**：样片生成后先发《样片落盘回执》（A/B两版样片与自查表绝对路径+可点击链接+存在性/大小+ffprobe+摘要），**之后才问**采用 A/B 哪版还是修改；要改→重出→重新发回执→重问；未确认不得继续。原样片锁定→**关口 5**，成片预览→**关口 6**。
+   - 原样片确认→**关口 4**：样片生成后先发《样片落盘回执》（A/B两版样片与自查表绝对路径+可点击链接+存在性/大小+ffprobe+摘要），**之后才问**采用 A/B 哪版还是修改；要改→重出→重新发回执→重问；未确认不得继续。**用户确认采用即锁定并直接进入阶段8全片渲染，不再逐项复核9项；成片预览→关口5。**
 5. **重点开源项目接入工作流**：Cinema DNA（风格/分镜灵感，未声明许可仅参考）；VoxCPM/LuxTTS/sopro/ZONOS3-Mini/yovoice（口播音色候选池，Frank-V1仍默认）；dsh-video-storyboard（参考片/样片分镜图拆解）；FireRed-OpenStoryline（Style Skills/导演架构参考）；claude-video-kit（review receipt → 阶段8渲染前签收 `07_qa/review_receipt.md`）；fframes/kinetograph/VideoFlow（toolchain_plan 备选引擎）；pmndrs/postprocessing（Three.js 后期默认候选）；PySceneDetect/TransNetV2/OmniShotCut（真实切点检测→`07_qa/scene_cuts.json`）；PaddleOCR/Tesseract（OCR可读性→`07_qa/ocr_readability.json`）；Wan2.2/LTX-2（仅获批的可选AI补充镜头）。未安装/未获批走 fallback，不强制安装。完整表见 [references/workflow.md](references/workflow.md) 第十五节。
 
 ## v1.3 新增：参考清单 v2.0（结构重编 + 34 个新项目）
@@ -85,7 +92,7 @@ python scripts/export_storyboard_md.py templates/storyboard.example.json -o temp
 
 ---
 
-## 工作流总览（12 个阶段，7 个关口）
+## 工作流总览（12 个阶段，6 个关口）
 
 ```mermaid
 flowchart TD
@@ -100,13 +107,13 @@ flowchart TD
   G3 --> F["④ 影院级资产深挖与选型 + 工具链路由<br/>全量 340 仓+本机/registry → 六维评分 → primary/backups → proof"]
   F --> H["⑤ 音频轨<br/>背景音乐/音效全量 · 口播按前 5 镜试配"]
   H --> I["⑥ 前 5 镜冷开场样片 A/B<br/>sample_first5.mp4 / sample_first5_B.mp4"]
-  I --> G4["关口 4：样片落盘回执 → 选 A/B 钩子/样片确认"]
-  G4 --> J["⑦ 样片确认循环<br/>重走 9 项 + 样片意见 → 重出受影响样片"]
-  J -- "9 项锁定 + 叙事弧线确认" --> G5["关口 5：锁定"]
-  G5 --> K["⑧ 全片渲染<br/>review_receipt · 缓存复用 · scene_cuts · video_feel_report/production_report"]
+  I --> G4["关口 4：样片落盘回执 → 选 A/B / 确认采用（直接进阶段8）"]
+  G4 -- "仅在用户提出修改时" --> J["⑦ 按需修订<br/>只重做受影响部分 → 重出样片 → 回执后再问关口4"]
+  J --> K["⑧ 全片渲染<br/>review_receipt · 缓存复用 · scene_cuts · video_feel_report/production_report"]
+  G4 -- "用户确认采用" --> K
   K --> L["⑨ 多轮审片<br/>设计强度/连续性/立体电影感/双模式/记忆符号/重拍对齐/OCR"]
-  L --> G6["关口 6：成片预览确认"]
-  G6 --> M["⑩ 交付包<br/>MP4 · A/B 封面/标题 · publish.md · experiments.json"]
+  L --> G5["关口 5：成片预览确认"]
+  G5 --> M["⑩ 交付包<br/>MP4 · A/B 封面/标题 · publish.md · experiments.json"]
   M --> N["⑪ 发布后复盘（24–72h）<br/>数据 → post_publish_review.md → 回写记忆符号/Look Kit"]
 ```
 
@@ -204,10 +211,10 @@ flowchart TD
 ## 阶段 5–11 概览
 
 - **⑤ 音频轨**：bgm/sfx 全量；有口播时按前 5 镜总时长试配 `vo_sample.wav`/`mix_sample.wav`（B 版差异用 `_B`）；锁定后阶段 8 补全 `vo.wav`/`final_mix.wav`。用户音乐样本级剪裁/补足 + 剪裁处 1–2s 淡出；-14 LUFS / -1 dBTP。
-- **⑥ 前 5 镜冷开场样片 A/B（关口 4）**：`sample_first5.mp4`（A，推荐钩子）/`sample_first5_B.mp4`（B，备选钩子），时长=该版前 5 镜 duration 之和，**不固定 10 秒**；**前 5 镜须走完七拍前三拍（钩子→常态代入→冲突打破+open loop）**；每镜 `depth_layers≥3`、至少 2 镜有深度线索且 ≥1 镜主动运镜；≥1 次记忆符号；无页眉/页脚常驻栏；两版均报绝对可点击路径。
-- **⑦ 样片确认（关口 5）**：先选 A/B 钩子，再重走 **9 项确认**（含音效）；不变确认放行，要改换选项/自定义；样片意见（节奏/镜头/空间/光影/转场）导演组自动调整，音效包变更回阶段2；任何变更重出受影响样片（先回执后提问）；9 项全部锁定且满意才解锁阶段8–11。
+- **⑥ 前 5 镜冷开场样片 A/B（关口 4）**：`sample_first5.mp4`（A，推荐钩子）/`sample_first5_B.mp4`（B，备选钩子），时长=该版前 5 镜 duration 之和，**不固定 10 秒**；**前 5 镜须走完七拍前三拍（钩子→常态代入→冲突打破+open loop）**；每镜 `depth_layers≥3`、至少 2 镜有深度线索且 ≥1 镜主动运镜；≥1 次记忆符号；无页眉/页脚常驻栏；**先发《样片落盘回执》（绝对路径+可点击链接+存在性+ffprobe），再问关口4采用A/B或修改**。
+- **⑦ 样片修订（仅按需，不设新关口）**：**确认样片后直接进阶段8，不再逐项复核9项**。只有用户提出修改时才按影响映射重做并重出受影响样片，先回执后关口4再确认；若改某一确认项，只重选该项；分镜重写先重走回执+关口3。
 - **⑧ 全片渲染**：镜头级缓存依赖哈希（只重渲失效镜头、样片与全片共享）；输出 `video_feel_report.json` + `production_report.md`（含 `depth_layers_avg/depth_cue_shot_ratio/hero_shot_count/flat_light_run_max/memory_symbol_appearances/narrative_beats_covered/voice_mode_rule_pass` 与实际引擎/路线/fallback 统计）。
-- **⑨ 审片（关口 6）**：帧/动效/画面变化-重拍对齐 100% / **叙事弧线审片** / **立体与电影视觉审片** / **口播双模式审片** / 留存记忆点 / 响度/覆盖率/事实/对比/安全框/无眉脚/反幻灯片；`video_feel_score ≥80`。
+- **⑨ 审片（关口 5）**：帧/动效/画面变化-重拍对齐 100% / **叙事弧线审片** / **立体与电影视觉审片** / **口播双模式审片** / 留存记忆点 / 响度/覆盖率/事实/对比/安全框/无眉脚/反幻灯片；`video_feel_score ≥80`。
 - **⑩ 交付**：横竖 MP4；封面每版 2–3 张候选含 **A/B 双主推各 1 张 + 备选**（封面主视觉复用成片记忆符号/母题）；`publish.md` 含 3 标题候选（A/B 双主推 + 备选；以「Vibe知识大赏」开头 + #vibe知识大赏 @抖音科技；附实验假设/ID）、置顶评论 CTA、出处、QA 报告、源码；写 `09_growth/experiments.json`。
 - **⑪ 发布后复盘（24–72h）**：2s 跳出/5s 完播/完播率/平均播放/互动率/封面点击 → `post_publish_review.md`；有效结论回写 `look_kit.md`、叙事母题/记忆符号库、钩子库与模板；下一支从阶段 0 重走。
 
