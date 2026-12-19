@@ -1,8 +1,12 @@
 # 更新日志
 
-本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.0.0**。
+本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.6.0**。
 
-## [Unreleased] - 2026-12-19（Canvas 2.5D + 故事演出层）
+## [v1.6.0] - 2026-12-19
+
+**Canvas 2.5D / 故事演出层 / 多引擎 + 反伪 PPT 审计 / 样片确认直达阶段 8 / 可读版 storyboard.md**
+
+### Canvas 2.5D + 故事演出层
 
 ### 新增
 
@@ -12,7 +16,7 @@
 - 反伪 PPT 审计扩展：`render_trace.json` 增加 `dramatization_ref`/`visible_story_event`，`consumed_fields` 需消费 `dramatization_ref`；`anti_ppt_audit.json` 增加 `dramatized_shot_ratio≥70%`、`headline_card_ratio_measured≤20%`、`max_visible_story_event_gap_s≤12s`、`muted_story_pass=true`；`check_anti_ppt.py` 同步校验。
 - 文档同步 canonical workflow（6.2.-1、7.2、硬门槛、阶段3/8/9）、SKILL、AGENTS、README、check_repo、CHANGELOG。
 
-## [Unreleased] - 2026-12-19（多引擎 + 反伪 PPT 审计）
+### 多引擎 + 反伪 PPT 审计
 
 ### 新增
 
@@ -21,17 +25,13 @@
 - 文档同步 canonical workflow（7.1/7.2、硬门槛、阶段8/9）、SKILL、AGENTS、README、check_repo；新增 `check_anti_ppt.py` 快速校验示例与阈值。
 - 真实最新华为视频诊断结论见交付回复：渲染器未消费 storyboard 关键字段、自评 80 分且多项 `by construction`/自评；本提交从规则上封堵“纸面合规、成片仍 PPT”。
 
-## [Unreleased] - 2026-12-19
-
-### 变更
+### 样片确认后直接进入阶段 8
 
 - **样片确认后直接进入阶段 8**：关口4确认采用某版后即锁定已确认的9项/`brief.md`/`storyboard.json|md`/音效音频方案，直接进入全片渲染；**删除固定顺序的9项复核循环**，原关口5（样片锁定）并入关口4；关口总数 7→6，成片预览关口6→5。
 - **阶段7改为“仅按需修订”**：仅当用户提出修改意见时按影响映射只重做受影响部分并重出受影响样片；先发《样片落盘回执》→再问关口4；如仅改某一已确认项，只重选该项，不顺带重问其他项；涉及分镜重写则先重走《分镜落盘回执》+关口3。用户确认采用/满意即直接解锁阶段8–11。
 - 同步更新 canonical workflow、SKILL、AGENTS、README 流程图与阶段5–11概览、check_repo 校验所需关键词；`storyboard.md` 排版保持新格式。
 
-> 仅本地 git 提交，未推送 GitHub、未打 tag。
-
-## [Unreleased] - 2026-12-18
+### 人类可读分镜 storyboard.md
 
 ### 新增
 
@@ -40,8 +40,6 @@
 - **关口3 回执与提问必须同时报 `storyboard.json` 与 `storyboard.md` 的绝对路径+可点击链接，先让用户读 md 再确认采用/修改**；未交 md 不得过关口3/不得生成样片。
 - 新增 `templates/storyboard.example.md`（示例自动生成）、`scripts/export_storyboard_md.py`；`check_repo.py` 校验示例 md 存在；README/SKILL/AGENTS/workflow 同步。
 - **可读版 Markdown 排版整理**：总览表精简为 7 列，逐镜卡片采用固定分组（叙事与文案 / 画面与电影感 / 动效编排 / 记忆与符号 / 声音与转场 / 衔接下一镜 / 资产安全引用）与二级缩进；连续性矩阵改为紧凑 7 列；审片自检 checkbox；修复片尾/衔接块换行与 SFX 事件展示。
-
-> 仅本地 git 提交，未推送 GitHub、未打 tag。
 
 ## [v1.4.0] - 2026-12-18
 
