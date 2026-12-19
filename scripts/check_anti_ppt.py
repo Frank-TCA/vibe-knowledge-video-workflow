@@ -16,7 +16,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-CRITICAL_FIELDS = ["shot_function", "state_change", "shot_link", "motion_plan", "subject_action", "dramatization_ref"]
+CRITICAL_FIELDS = ["shot_function", "state_change", "shot_link", "motion_plan", "subject_action", "dramatization_ref", "light_time", "detail_notes"]
 BY_CONSTRUCTION = {"by construction", "by_construction", "自报", "self-reported", "constructed", ""}
 
 

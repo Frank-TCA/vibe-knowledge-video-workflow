@@ -22,7 +22,7 @@ REQUIRED = [
     "focus", "gaze_target", "text_role", "narrative_purpose", "narrative_link_to_next",
     "retention_task", "shot_function", "state_change", "visual_intensity",
     "memory_point_refs", "memory_symbol_ref", "visual_peak",
-    "depth_layers", "lighting", "lens", "dramatization_ref",
+    "depth_layers", "lighting", "light_time", "detail_notes", "lens", "dramatization_ref",
     "motif_before", "motif_after", "visual_metaphor", "motion_verbs", "motion_plan",
     "motion_layers", "camera_move", "transition_in", "exit_transition",
     "sfx_layer", "sfx", "assets", "safe_note", "rewrite_ref", "shot_link",
@@ -94,9 +94,12 @@ def validate(storyboard, beatgrid=None):
         dl = s.get("depth_layers")
         if not isinstance(dl, list) or len(dl) < 3:
             errs.append(tag + ": depth_layers must list at least 3 layers (foreground/subject/background/atmosphere)")
-        for k in ("gaze_target", "narrative_purpose", "narrative_link_to_next", "lighting", "lens", "memory_symbol_ref", "subject_action", "dramatization_ref"):
+        for k in ("gaze_target", "narrative_purpose", "narrative_link_to_next", "lighting", "light_time", "lens", "memory_symbol_ref", "subject_action", "dramatization_ref"):
             if not isinstance(s.get(k), str) or not s.get(k, "").strip():
                 errs.append(tag + ": %s must be a non-empty string" % k)
+        dn = s.get("detail_notes")
+        if not isinstance(dn, list) or len([x for x in dn if isinstance(x, str) and x.strip()]) < 3:
+            errs.append(tag + ": detail_notes must list at least 3 concrete details (subject/environment/micro-detail/time trace)")
         ev = s.get("change_events")
         if not isinstance(ev, list):
             errs.append(tag + ": change_events must be an array")
@@ -206,6 +209,18 @@ def validate(storyboard, beatgrid=None):
             avg = sum(strengths) / len(strengths)
             if avg < 4.0 - 1e-9:
                 errs.append("continuity avg link_strength %.2f < 4.0" % avg)
+
+    # --- cinematic scale / light-time coverage ---
+    wide_kw = ("大远景", "远景", "全景", "wide", "WIDE", "WS", "EPIC", "establishing")
+    close_kw = ("特写", "微距", "近景", "close", "CLOSE", "CU", "ECU", "macro", "MACRO", "insert")
+    shot_sizes_all = [str(s.get("shot_size", "")) for s in shots if isinstance(s, dict)]
+    if not any(any(k in x for k in wide_kw) for x in shot_sizes_all):
+        errs.append("Need at least one big wide / establishing shot (大远景/远景/全景/WS/wide) in the storyboard.")
+    if not any(any(k in x for k in close_kw) for x in shot_sizes_all):
+        errs.append("Need at least one intimate close-up / macro detail shot (特写/微距/近景/CU/ECU/macro).")
+    lts = [s.get("light_time") for s in shots if isinstance(s, dict) and isinstance(s.get("light_time"), str) and s.get("light_time").strip()]
+    if len(shots) >= 3 and len(set(lts)) < 2:
+        errs.append("light_time must vary across the storyboard (use light changes to tell time; at least 2 distinct states).")
 
     # --- optional beat alignment ---
     if beatgrid is not None:

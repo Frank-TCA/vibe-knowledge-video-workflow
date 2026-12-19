@@ -41,7 +41,7 @@
           "description": "主标题+母题入场"
         }
       ],
-      "shot_size": "全景",
+      "shot_size": "大远景",
       "composition": "中心",
       "subject_action": "母题从中心裂开并旋转",
       "bg_motion": "网格缓慢横移",
@@ -124,7 +124,14 @@
         "link_strength": 4,
         "notes": "形状+运动方向延续，禁止无锚点硬切"
       },
-      "dramatization_ref": "B01"
+      "dramatization_ref": "B01",
+      "light_time": "冷蓝晨光（06:00）→ 晶体裂开处透出暖金裂光；阴影由长渐短",
+      "detail_notes": [
+        "晶体表面细密裂纹与折射高光",
+        "裂开时喷出的微粒与前景悬浮尘埃",
+        "背景网格冷光与暗角层次",
+        "裂口处暖金光溢出的方向性"
+      ]
     },
     {
       "shot_id": "S02",
@@ -234,7 +241,14 @@
         "link_strength": 4,
         "notes": "动作进行中切入下一镜，柱形与三层结构同构"
       },
-      "dramatization_ref": "B02"
+      "dramatization_ref": "B02",
+      "light_time": "暖金主光渐强（07:00）→ 数据冷蓝光加入；侧光阴影缩短",
+      "detail_notes": [
+        "三根柱体的金属/玻璃材质高光",
+        "柱体生长时的细碎粒子与刻度",
+        "数字滚动时的微弱残影",
+        "背景网格与侧光的遮挡关系"
+      ]
     },
     {
       "shot_id": "S03",
@@ -333,7 +347,14 @@
         "link_strength": 4,
         "notes": "拆解动作收束为聚合动作，保持中心聚焦"
       },
-      "dramatization_ref": "B03"
+      "dramatization_ref": "B03",
+      "light_time": "冷蓝顶光 + 暖金边光（10:00）；层间阴影清晰、逐层点亮",
+      "detail_notes": [
+        "三层结构的边缘厚度与分层阴影",
+        "每层被点亮时的细小节点与纹理",
+        "前景漂浮微粒与后景虚化",
+        "边光在结构缝隙中的折射"
+      ]
     },
     {
       "shot_id": "S04",
@@ -360,7 +381,7 @@
           "description": "数字爆点+母题聚合"
         }
       ],
-      "shot_size": "特写",
+      "shot_size": "微距特写",
       "composition": "层叠",
       "subject_action": "数字从三层中合并爆出",
       "bg_motion": "暗角与光束呼吸",
@@ -443,7 +464,14 @@
         "link_strength": 5,
         "notes": "最强 hero 收益镜头；光点颜色/形状成为结尾印记"
       },
-      "dramatization_ref": "B04"
+      "dramatization_ref": "B04",
+      "light_time": "暖金主光 → 高亮白炽爆点（正午 12:00）；阴影几乎消失",
+      "detail_notes": [
+        "聚合光点的核心白炽与暖金边缘",
+        "光点周围被吸引的细碎光粒",
+        "关键数字的金属质感与微弱投影",
+        "爆点瞬间前景遮挡与背景压暗"
+      ]
     },
     {
       "shot_id": "S05",
@@ -464,7 +492,7 @@
           "description": "切到图形抽象收束"
         }
       ],
-      "shot_size": "图形抽象",
+      "shot_size": "全景",
       "composition": "网格",
       "subject_action": "母题聚合为签名印记",
       "bg_motion": "网格缓慢收拢",
@@ -539,7 +567,14 @@
         "link_strength": 0,
         "notes": "片尾收束；无下一镜"
       },
-      "dramatization_ref": "B05"
+      "dramatization_ref": "B05",
+      "light_time": "黄昏暖橙（18:00）→ 深蓝夜色；阴影重新拉长，印记冷光定格",
+      "detail_notes": [
+        "闭合印记的刻线、边缘高光与材质纹理",
+        "印记落定时的细小尘粒与光晕衰减",
+        "夜色背景的冷光渐变与暗角",
+        "金句/CTA 与印记之间的安全留白"
+      ]
     }
   ],
   "fps": 30

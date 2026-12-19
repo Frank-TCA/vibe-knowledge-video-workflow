@@ -75,6 +75,12 @@
   - Vibe知识大赏视频创作开源项目参考清单：`Vibe知识大赏视频创作开源项目参考清单.md` 全部条目（结构规则、钩子模板、叙事/故事结构、动效组件、转场、配音、音乐音效、素材、整条流水线等）。第 19–20 节按维度增补：风格（mg-styles-15、reelmimic、awesome-opus-5-5-video-styles、vox-explainer-skill、3b1b/videos 等）、画幅（lumreels、ShortDeck、heditor、RetargetVid、auto-vertical-reframe）、画质（FFmpeg/HandBrake、vmaf、ab-av1、Anime4K、SeedVR2）、帧率（video2x、RIFE、FILM、rife-ncnn-vulkan）、配乐（beat_this、BTrack、BEAST、ace-step-ui、riffusion、pedalboard、audiowaveform）、配音（VoiceStudio 等）、转场/运镜/音效/动效/素材。
   - 可复用的改写规则来源：xiazhuo123456789/vibe-knowledge-video 的 `structure-bible.md` / `copywriting-rules.md` / `visualization-design.md`；gnipbao/vibe-zhishi 的 10 秒开头；wchhywizd/vibe-knowledge-interactive 的互动式反常识开场模板；HeyChengC/vibe-knowledge-film 的导演分镜表；LuZhong-Li/vibe-knowledge-video-skill 的带旁白规范；OpenMontage `narration.md` / `motion-graphics` 等。
 
+- **电影感参考资产（每套方案必须覆盖，不限于以下示例；从 340 清单/本机真实检索并引用 VK 编号）**：
+  - **大远景 / 建立镜头**：`reelmimic`、`mg-styles-15`、`awesome-opus-5-5-video-styles`、`Cinema DNA`（VK-320，仅参考/许可未声明）、`awesome-opus-5-5-video-prompts`（VK-322）、OpenMontage visual-style gallery、本机 `frame-presets`、Blender/Three.js 大空间场景；
+  - **贴身特写 / 微距小细节**：Blender（VK-311，微距材质/光影）、`gaussian-splat-to-blender-nodes`（VK-336）、`blender-geometry-nodes-collection`（VK-337）、`pmndrs/postprocessing`（VK-325，景深/质感）、`threejs`/Canvas 2.5D 微距层、P14 纹理/材质/字体/图标与本地 Look Kit；
+  - **光线变化讲时间**：`Cinema DNA`（VK-320，仅参考）、`awesome-opus-5-5-video-prompts`（VK-322）、`reelmimic`/`mg-styles-15` 的 time-of-day/lighting 参考、`pmndrs/postprocessing`（VK-325）后期、P06 着色器/光效与 OpenMontage gallery。
+  - 每套方案至少引用 **3 项**（覆盖上述三类），写清项目/VK、用于哪一拍/哪类镜头、许可/就绪状态；不得只写“电影感风格”而不落到具体参考资产。
+
 ### 0.2 每批给出 2–3 套爆款改写方案
 
 每套方案必须包含以下全部内容，缺一不可：
@@ -91,6 +97,11 @@
 | **记忆符号 `memory_symbol`** | 1 个核心视觉/语言符号，须同时满足：**简单一眼懂、可重复出现 ≥3 次（开头/中段/结尾）、会变化（被突破/点亮/闭合/重构/聚合）、可截图、能压成一句可口播金句**；写清 `初始态→形变→回报态`，例：透明围栏中的 Agent 被危险操作撞击→围栏收缩为盾牌。不能只是装饰 Icon |
 | 视觉母题链 | 记忆符号与视觉母题的连续演变：`motif_before → motif_after` 如何随叙事拍变形/推进/收束（不是每段换一张配图） |
 | 电影感与立体感规划 | 全片如何通过 **景别变化 + 主动运镜 + 2.5D 分层/3D 空间 + 光影/镜头质感 + 前景遮挡/景深** 让画面“像电影”而不是会动的 PPT；标 1–2 个 hero 镜头（如推近揭示、环绕、低机位仰拍、轴测变成空间） |
+| **大远景 / 建立镜头（必填）** | 至少 1 个**大远景/远景/全景建立镜头**（优先开场前 3–5 镜或每一幕/小场开头）：把主体放回世界，交代空间尺度、环境、天气/地貌/机房/产线等上下文；不是“标题大字+背景”；写清 `shot_id/拍`、画面层次（前景/主体/远景/大气）、镜头运动与停留时长 |
+| **贴身特写 / 微距细节（必填）** | 至少 1 个**贴着主体拍的特写/微距/insert 镜头**（优先与大远景形成尺度反差）：材质纹理、边缘/裂纹/水珠/金属/沙粒/芯片焊点/手部动作/光影颗粒/时间痕迹等小细节；写清 `shot_id/拍`、放大倍率/焦段、焦点、前景遮挡、能看见的具体细节（≥3 项） |
+| **光线时间线（必填）** | 用**光线的变化讲时间**：写清全片/关键场景的 `time_range`（如黎明→正午→黄昏→夜）、`light_state_start → light_state_end`、主光/辅光/轮廓光/体积光、色温变化、阴影方向/长度变化、载体（炉火/日光/机房灯/月光/闪电/粒子）；至少每个幕/小场有一次可见光变，**不能全片同一套静态光晕**；阶段3 `storyboard.lighting`/`light_time` 必须落实 |
+| **细节密度（必填）** | 关键镜头/hero 镜头至少写 **3 类细节**（主体材质/结构细节、环境/背景细节、微细节/时间痕迹/光影尘埃）；越丰富越好，但必须服务叙事与可读性；每镜分镜 `detail_notes[]` 至少 3 条，禁止只有“大字+纯色背景/光晕” |
+| **参考开源资产（必填）** | 至少 3 项（覆盖大远景/贴身细节/光时间），引用清单项目名/VK 编号并说明用在哪一拍/哪类镜头；标许可/就绪/是否需安装；优先从 P03/P05/P06/P14 与本机 Look Kit 检索 |
 | 视觉峰值规划 | 每 8–12s 的视觉峰值内容（数据爆出/图形生长/镜头俯冲/空间环绕/大字冲击等）与承载方式；视觉峰值服务于叙事拍/情绪曲线，不抢戏 |
 | 开场钩子 A/B | 给 2 个不同类型的 0–3s 钩子句（A 推荐 / B 对照），说明反常识/悬念/损失/身份代入类型；阶段 6 用真实前 5 镜样片对照 |
 | **口播适配** | **必须明确标注：`适合有口播` / `适合无口播` / `两可`**，并说明理由（句子长度、字幕负担、节奏依赖、叙事主载体） |
@@ -100,7 +111,7 @@
 | **评分** | 按 0.3 的六维制作分（100 制）+ **传播力/留存评分（100 制）**；**爆款综合分 = 制作六维总分 × 70% + 传播力留存评分 × 30%**；评分理由必须引用文案具体原句/段落与目标受众/观看场景证据 |
 | **传播力 / 留存设计** | 目标受众与观看场景；0–3s 停住理由、3–8s 建立的承诺/悬念、8.6s 点题、每 10–15s 新钩子/证据/转折/奖励、结尾回扣或 CTA；一句可转述点、情绪唤起类型、评论/收藏/转发动机 |
 
-**方案差异度要求**：同一批 2–3 套方案必须在「**叙事弧线类型 / 冲突类型 / 开场钩子类型 / 口播适配（有口播·无口播·两可）**」四项中**至少两项明显不同**（不是换标题、换措辞的同一套方案）；`换一批` 的新批次同样满足，且整体与已出现过的方案保持差异。**每批至少 1 套“强叙事弧线 + 强记忆符号 + 强画面证据”的方案**；纯信息罗列/无冲突/无代价的稿子不得标推荐（除非用户明确要求纯资料流，并如实说明爆款风险）。
+**方案差异度要求**：同一批 2–3 套方案必须在「**叙事弧线类型 / 冲突类型 / 开场钩子类型 / 口播适配（有口播·无口播·两可） / 电影视觉策略（大远景/贴身特写/光时间）**」五项中**至少两项明显不同**（不是换标题、换措辞的同一套方案）；`换一批` 的新批次同样满足，且整体与已出现过的方案保持差异。**每批至少 1 套“强叙事弧线 + 强记忆符号 + 强画面证据”的方案**；纯信息罗列/无冲突/无代价的稿子不得标推荐（除非用户明确要求纯资料流，并如实说明爆款风险）。
 
 ### 0.3 评分标准（100 分制，所有方案统一口径）
 
@@ -110,7 +121,7 @@
 |---|---:|---|
 | **叙事弧线力** | 30 | 关键：主角/处境/欲望/阻力/代价是否成立；七拍是否完整；冲突→升级→证据→顿悟→回扣是否形成因果；情绪/张力曲线是否有起伏与峰值； **缺任一关键拍或没有明确主角/欲望/阻力/代价 → 本项不及格且方案不得推荐** |
 | 钩子与传播力 | 20 | 0–3s 反常识/悬念/损失/身份代入是否停住；能否用一句话复述并转述；情绪唤起与评论/收藏动机是否有证据 |
-| 画面证据与可视化/动效潜力 | 20 | 细分：母题可动性 8 + 镜头/空间变化潜力 6 + 视觉峰值与电影感设计 6；证据能否被看见/演示/对比，而非口头断言 |
+| 画面证据与可视化/动效潜力 | 20 | 细分：母题可动性 6 + **景别跨度（大远景建立 + 贴身特写/微距细节）+ 细节密度 7** + **视觉峰值/光时间线/电影感 7**；证据能否被看见/演示/对比，而非口头断言；无大远景或无贴身特写/微距细节 → 本项不得给高分 |
 | **记忆符号与回扣** | 10 | `memory_symbol` 是否简单、可重复≥3次、会变化、可截图、能口播；是否有可截图知识装置/金句 + 首尾回扣；看完记得住什么 |
 | 口播/无口播适配度 | 10 | 标注的模式与文本是否匹配：有口播句子口语短句≤18–25字、一意一句、术语有翻译；无口播一镜一信息、字幕强视觉化、音乐/音效承担节奏；不能画面逐字配图 |
 | 本机落地与成本 | 10 | 本机素材/技能可复用度、渲染耗时、付费调用、版权风险 |
@@ -127,14 +138,14 @@
 - **每个方案逐维度打分并给总分**：六维制作分（100）与传播力留存分（100）都展示；**爆款综合分 = 制作六维总分 × 70% + 传播力留存评分 × 30%**，按综合分排序；
 - **第 1 名标「推荐」，并在正文明确说「最推荐的是哪个方案」及推荐理由**；
 - 所有方案列出评分表（方案 × 六维制作分/各维度分 + 总分 + 传播力留存分 + 爆款综合分 + 口播适配 + 推荐标记）；
-- **硬否决（不得推荐）**：叙事弧线缺关键拍 / 无主角欲望阻力代价 / 叙事弧线力 <18（满分30）/ 制作总分 <60 / 传播力留存 <60；用户明确指定时须如实说明风险，不得称“推荐”；
+- **硬否决（不得推荐）**：叙事弧线缺关键拍 / 无主角欲望阻力代价 / 叙事弧线力 <18（满分30）/ 制作总分 <60 / 传播力留存 <60 / **无大远景建立镜头、无贴身特写/微距细节、无光线时间线、关键镜头细节<3项或未引用至少3项开源参考资产**；用户明确指定时须如实说明风险，不得称“推荐”；
 - **评分理由必须引用文案证据**（具体到原句/段落、叙事拍、受众假设，例如“原文第 2 句的设问天然适合 3 秒钩子”；不能只写“故事感强/容易火”）。
 
 ### 0.4 方案选项与「换一批」
 
 - 用交互选项弹给用户选（一次一题）。候选项只写**纯方案名**（可带「推荐」标记与简短理由）；**任何候选项前不加「换一批」前缀**。选项列表末尾并列两个独立选项：**`换一批`** 与 **`自定义`**。
 - 用户选 **`换一批`**（对当前方案都不满意）时：**再次根据文案内容，遍历本机素材和能力 + Vibe知识大赏视频创作开源项目参考清单，按相同要求（2–3 套、字段齐全、同样六维制作分+传播力留存评分、标明口播适配、给出推荐）给出下一批方案选项**；**排除此前已出现过的方案**（记录在 `00_brief/options_seen.json` 的 `rewrite_scheme` 下）；`换一批` 可反复使用，**直到用户选定满意方案**。未出现过的候选不足时如实说明并给自定义/扩充方向选项。
-- 用户选 **`自定义`**：按用户意见形成自定义方案（同样补齐六维制作分、传播力留存评分、叙事弧线/故事母题、口播适配与评分理由；**仍按同一评分标准排序，只有最高分方案可标「推荐/最推荐」**；若自定义方案得分低于已有方案或叙事弧线不完整，要如实说明分数、风险与差距，不得因为是用户提的就自动称其为“推荐”）。
+- 用户选 **`自定义`**：按用户意见形成自定义方案（同样补齐六维制作分、传播力留存评分、叙事弧线/故事母题、**大远景/贴身特写/光时间/细节密度/参考开源资产**、口播适配与评分理由；**仍按同一评分标准排序，只有最高分方案可标「推荐/最推荐」**；若自定义方案得分低于已有方案或叙事弧线不完整，要如实说明分数、风险与差距，不得因为是用户提的就自动称其为“推荐”）。
 - 选定结果写入 `01_rewrite/schemes.json`（含各批方案、故事母题、叙事弧线、评分、口播适配、用户选择）。
 
 ### 0.5 结束条件
@@ -293,7 +304,7 @@
 
 ### 6.2 分镜表（shot-first）与镜头语言六问
 
-**`storyboard.json` 字段**：`shot_id, scene_id, act, start, duration, copy_lines, beat_index, downbeat_index, change_events, shot_size, composition, subject_action, bg_motion, depth_layers, lighting, lens, camera_move, focus, gaze_target, text_role, narrative_purpose, narrative_link_to_next, retention_task, **dramatization_ref**, shot_function, state_change, visual_intensity, memory_point_refs, memory_symbol_ref, visual_peak, motif_before, motif_after, visual_metaphor, motion_verbs, motion_plan, motion_layers, transition_in, exit_transition, sfx_layer, sfx, assets, safe_note, rewrite_ref, shot_link`。**其中 `shot_link` 是 v1.4 新增的镜头缝合层（见 6.2.1）**。
+**`storyboard.json` 字段**：`shot_id, scene_id, act, start, duration, copy_lines, beat_index, downbeat_index, change_events, shot_size, composition, subject_action, bg_motion, depth_layers, lighting, light_time, detail_notes, lens, camera_move, focus, gaze_target, text_role, narrative_purpose, narrative_link_to_next, retention_task, **dramatization_ref**, shot_function, state_change, visual_intensity, memory_point_refs, memory_symbol_ref, visual_peak, motif_before, motif_after, visual_metaphor, motion_verbs, motion_plan, motion_layers, transition_in, exit_transition, sfx_layer, sfx, assets, safe_note, rewrite_ref, shot_link`。**其中 `shot_link` 是 v1.4 新增的镜头缝合层（见 6.2.1）**。
 
 每镜必须回答**镜头表六问**（写入字段；不是只写“放什么图”）：
 1. **叙事目的 `narrative_purpose`**：这一镜在七拍叙事弧线中承担什么（引起冲突/给证据/制造代价/情绪转折/顿悟/回扣/留白）？删掉会损失什么？
@@ -324,6 +335,11 @@
 | `shot_function` | 镜头在局部小段里的功能：`hook`（抓注意）/ `setup`（建场/立题）/ `escalate`（升级/加码）/ `evidence`（给画面证据）/ `turn`（反转/转折）/ `payoff`（释放/顿悟/峰值）/ `breathe`（留白/呼吸）/ `callback`（回扣/落点） |
 | `state_change` | 本镜从开始到结束**画面/认知从 X 变成 Y**（如“完整晶体 → 裂成三块”“只有抽象结论 → 看见三层结构”）；必须是可见状态变化；不能写“展示…/说明…/介绍…” |
 | `visual_intensity` | 本镜视觉强度 1–5（1 极克制留白、5 视觉峰值/hero 镜头）；用于编排快慢起伏与峰值 |
+
+| `light_time` | 本镜/本段时段、光源、色温、阴影方向/长度变化（例：`06:00 冷蓝晨光 → 07:30 暖金裂光，阴影由长渐短`）；用光的变化讲时间，不得全片静态光晕 |
+| `detail_notes[]` | 至少 3 条具体细节：主体材质/结构细节、环境/背景细节、微细节/时间痕迹/光影尘埃；越丰富越好但服务叙事与可读性 |
+
+**电影感画面硬校验**：全片至少 1 个**大远景/远景/全景建立镜头** + 至少 1 个**贴身特写/微距/insert 细节镜头**；`light_time` 至少 2 个不同状态、随时间推进；每镜 `detail_notes` ≥3 条；与阶段0方案的 `大远景 / 贴身特写 / 光线时间线 / 细节密度 / 参考开源资产` 对应，禁止“大字+纯色背景/光晕”。
 
 **分镜设计硬校验（与连续性校验并行）**：
 - 每镜 `subject_action` 必须是具体可见动作/变化（位移/变形/生长/拆解/聚合/点亮/撞击/书写…），不能只是“放大/滑入字幕/展示图片”；`state_change` 必须是 `X→Y` 的状态变化，不能为空或缺 `→`。
@@ -410,7 +426,7 @@
    - `02_story/hook_variants.json`（A/B 前 5 镜覆盖）
    - `02_story/animatic/animatic_report.md`（四段预演自查）
    - 必要时附 `visual_style.md`、`look_kit.md`、`facts.md`
-   回执摘要至少含：镜头数/总时长、**连续性 pair_count / pair_pass_ratio=100% / avg_link_strength≥4.0 / primary_link 类型数 ≥4 / 连续相同主链最大≤2**、`dramatized_beat_ratio≥70%`、每镜 `depth_layers`/hero 镜头统计、`shot_function`/`visual_intensity` 曲线摘要、七拍覆盖、`memory_symbol` 出场次数、钩子 A/B 差异、animatic 是否通过。示例链接：`[storyboard.json](<D:\...\project-<slug>\02_story\storyboard.json>)`、`[storyboard.md](<...>)`、`[continuity_matrix.json](<...>)`；**用户先读 md，再确认采用/修改**。
+   回执摘要至少含：镜头数/总时长、**连续性 pair_count / pair_pass_ratio=100% / avg_link_strength≥4.0 / primary_link 类型数 ≥4 / 连续相同主链最大≤2**、`dramatized_beat_ratio≥70%`、大远景/贴身特写/光时间覆盖、每镜 `depth_layers`/hero 镜头统计、`shot_function`/`visual_intensity` 曲线摘要、七拍覆盖、`memory_symbol` 出场次数、钩子 A/B 差异、animatic 是否通过。示例链接：`[storyboard.json](<D:\...\project-<slug>\02_story\storyboard.json>)`、`[storyboard.md](<...>)`、`[continuity_matrix.json](<...>)`；**用户先读 md，再确认采用/修改**。
 2. **回执发出之后，才可提出【关口 3 · 分镜确认】问题**：向用户确认——“是否采用当前分镜（adopt）？还是需要修改？”并列出可改项（镜号/时长/镜头衔接/构图/动作/运镜/动效/转场/镜头语法/记忆符号/钩子 A/B；对 9 项有影响时说明需回阶段2）。
    - 若可分两条消息：**先发《分镜落盘回执》，再发关口 3 问题**；若同一条消息：完整回执块必须出现在问题之前并用分隔线隔开。**不得先提问再补路径；未报绝对路径视为尚未交分镜，不得提问关口 3/4。**
 3. **用户明确“采用/确认”后**：分镜基线锁定（记录 `storyboard.json` 与 `storyboard.md` 的版本/哈希与确认轮次），才可进入 **阶段 4 资产选型+工具链路由 → 阶段 5 音频轨 → 阶段 6 样片 A/B**；未获确认不得生成样片，也不得进入阶段 4/5 的生产执行（可先做只读资料调研，但不得落 `04_assets/`、不得出样片）。
@@ -458,8 +474,8 @@
 > 触发背景：分镜 JSON 写得很完整、指标也“全绿”，但实际成片仍是同一套大字模板 + 光晕/粒子。**写在 JSON 里的字段不等于成片实现；自评分不等于通过；`by construction` 的指标不等于独立验证。**
 
 **A. 实现一致性（render trace，必需）**
-- 阶段8渲染脚本/工程必须输出 `07_qa/render_trace.json`，逐镜记录：`shot_id, dramatization_ref, visible_story_event, template_id, layout_id, engine_route, renderer_files[], consumed_fields{shot_function,state_change,subject_action,visual_intensity,motion_plan,shot_link,dramatization_ref,depth_layers,...}（true/false + 代码/参数位置）, subject_motion_layers, background_motion_layers, depth_layers_real, text_area_ratio, boundary_link{primary, frames[], evidence}, proof_refs`。
-- `shot_function / state_change / shot_link / motion_plan / subject_action / dramatization_ref` **必须被实际渲染实现消费**；`visible_story_event` 必须写明本镜实际可见的故事事件，不是文字摘要；如果渲染器只读 `copy_lines/duration/start`，或这些字段只用于写报告，审计直接 FAIL。不得用“已按分镜执行”的口头声明代替实现。
+- 阶段8渲染脚本/工程必须输出 `07_qa/render_trace.json`，逐镜记录：`shot_id, dramatization_ref, visible_story_event, template_id, layout_id, engine_route, renderer_files[], consumed_fields{shot_function,state_change,subject_action,visual_intensity,motion_plan,shot_link,dramatization_ref,light_time,detail_notes,depth_layers,...}（true/false + 代码/参数位置）, subject_motion_layers, background_motion_layers, depth_layers_real, text_area_ratio, boundary_link{primary, frames[], evidence}, proof_refs`。
+- `shot_function / state_change / shot_link / motion_plan / subject_action / dramatization_ref / light_time / detail_notes` **必须被实际渲染实现消费**；`visible_story_event` 必须写明本镜实际可见的故事事件，不是文字摘要；如果渲染器只读 `copy_lines/duration/start`，或这些字段只用于写报告，审计直接 FAIL。不得用“已按分镜执行”的口头声明代替实现。
 - 模板/布局审计：`template_id/layout_id` 逐镜可查；`distinct_layout_count ≥ min(6, max(3, ceil(shot_count×0.2)))`；`max_template_share ≤ 35%`；`max_same_layout_run ≤ 2`。同一模板/布局铺满全片、只换文字/数字，不算分镜设计。
 - `07_qa/anti_ppt_audit.json`（必需、独立审计）字段：`self_assessed`（必须 false 才能 pass）、`independent_method`、`shot_count`、`distinct_layout_count`、`max_template_share`、`max_same_layout_run`、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、`depth_layers_measured_avg`、`scene_cut_checked`、`downbeat_method`、`video_feel_score`、`verdict`、`dramatized_shot_ratio`、`headline_card_ratio_measured`、`max_visible_story_event_gap_s`、`muted_story_pass`。
 - 阈值（任一不达标 → 审计 FAIL，回阶段3/4/8 修实现/分镜/引擎）：`pure_text_card_ratio_measured ≤ 0.25`；`background_only_motion_ratio ≤ 0.35`；`hero_motion_shot_ratio ≥ 0.40`；`boundary_visual_match_ratio ≥ 0.70`；`dramatized_shot_ratio ≥ 0.70`；`headline_card_ratio_measured ≤ 0.20`；`max_visible_story_event_gap_s ≤ 12`；`muted_story_pass=true`；`scene_cut_checked=true`；`downbeat_method` 不得只写 `by construction`；`self_assessed=false`；`video_feel_score≥80`。
@@ -739,6 +755,7 @@
 | 口播 / 无口播模式 | 有口播：每句≤18–25 汉字、一意一句、术语有通俗解释、每 10–15s 新悬念/证据/转折、关键句前后 0.3–0.8s 停顿、字幕只留关键词/关键数字/结论（≤2 行）、画面不逐字配图、不机械念稿；无口播：一镜一信息、改写句 100% 上屏且≥2.2s/句、主副字幕/关键词/知识装置层级、音乐/音效/画面证据承担叙事、无图片轮播/无文字堆砌/无无动作静镜 |
 | **分镜设计强度 / 可读版** | 每镜 `shot_function`、`state_change`（必须 X→Y 可见状态变化）、`visual_intensity` 1–5、具体 `subject_action`；连续 3 镜 shot_function/visual_intensity 不得全同；连续 3 镜不得全为 setup/evidence；每 3 镜小段有升级/转折/峰值/留白；非文字主视觉+主动作+空间层次三者成立，禁止“标题+静态配图+字幕淡入”常态；**必须同时交 `storyboard.md`（由 storyboard.json 派生、用户可读），JSON 修改后重新生成，md/json 版本一致，关口3 回执同时报两者绝对路径** | `storyboard.shot_function/state_change/visual_intensity` + 抽帧/审片 |
 | **镜头缝合 / 连续性** | 每对相邻镜有 `shot_link` 且 `to_shot` 链完整；每对至少 1 视觉/动作锚点 + 1 声音/叙事锚点；`carried_anchor`/`sound_bridge` 非空；每对 `link_strength≥3`、全片平均≥4.0；连续 3 切点不得同 primary_link；全片≥4 种 primary_link；每个 `visual_peak` 入点用视觉/动作主链且强度≥4；`continuity_matrix.json` pair_pass_ratio=100%；完整规则见 6.2.1 | `continuity_matrix.json` + storyboard `shot_link` + 抽帧/静音审 |
+| **电影感画面（大远景/贴身细节/光时间）** | 阶段0每套方案有大远景建立 + 贴身特写/微距细节 + 光线时间线 + 关键镜头≥3类细节 + ≥3项开源参考资产；阶段3 storyboard 至少1个大远景/远景/全景 + 至少1个特写/微距/近景，`light_time` 至少2种且随时间变化，每镜 `detail_notes≥3`；渲染必须消费 `light_time`/`detail_notes`；无光变/只有静态光晕或只有中景文字卡 → 不得推荐/不得过关 | `rewrite`/`storyboard.light_time/detail_notes/shot_size` + `check_storyboard.py` + 抽帧审片 |
 | **故事被演在画面里** | 阶段3必须先写 `02_story/dramatization_plan.json`（`rule=show_dont_tell`；每 beat 有 actor/desire/obstacle/visible_action/reaction/consequence/before→after/proof；dramatized beat ratio≥70%；连续 typography_only≤1；前3 beat 不全为 typography_only；3–5镜小场覆盖全部 beats/shots；每镜 `dramatization_ref` 对应 beat）；`muted_story_pass=true`、`dramatized_shot_ratio≥70%`、`headline_card_ratio_measured≤20%`、`max_visible_story_event_gap_s≤12s`；详见 6.2.-1/7.2 | `dramatization_plan.json` + storyboard `dramatization_ref` + `check_dramatization.py` + 静音复述/抽帧 |
 | **反伪 PPT / 实现一致性** | 阶段8输出 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`；`shot_function/state_change/shot_link/motion_plan/subject_action` 被实际渲染消费（不是只写 JSON）；`distinct_layout_count≥min(6,max(3,ceil(shot_count×0.2)))`、`max_template_share≤35%`、`max_same_layout_run≤2`；`pure_text_card_ratio_measured≤25%`、`background_only_motion_ratio≤35%`、`hero_motion_shot_ratio≥40%`、`boundary_visual_match_ratio≥70%`、`scene_cut_checked=true`、`downbeat_method` 非 `by construction`、`self_assessed=false`、`video_feel_score≥80`；详见 7.2 | `render_trace.json`+`anti_ppt_audit.json`+独立审片/切点/抽帧 |
 | **工具链 / 引擎路由** | 阶段4 必须写 `toolchain_plan.json`：master_engine、每镜 shot_routes（engine/integration_mode/purpose/fallback）、local_probe、许可/授权批准、decision_basis；按实际场景选择 HyperFrames/Remotion/Three.js/Blender 或其混合（允许嵌入/预渲），不强制单一引擎、不为用工具而用；关键路线已做 proof 且至少覆盖最复杂 hero/3D/仿真镜头；缺工具/付费/公司授权（尤其 Remotion >3人公司）须先获批，否则走 fallback；混合路线统一帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本进入缓存依赖，路线变更重出受影响样片；实际路线/fallback 记录进 `production_report.md` | `toolchain_plan.json` + `production_report.md` + 抽帧/渲染记录 |

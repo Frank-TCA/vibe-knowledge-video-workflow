@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.6.0**。
 
+## [Unreleased] - 2026-12-19（电影感画面升级）
+
+### 新增
+
+- **爆款改写方案（阶段0）强化故事感/画面感/电影感**：每套方案必填 **大远景/建立镜头≥1**、**贴身特写/微距细节≥1**、**光线时间线**（time_range/光源/色温/阴影方向与长度变化/至少每幕一次可见光变）、**关键镜头≥3类细节**、**参考开源资产≥3项**（覆盖大远景/贴身细节/光时间；可引用 reelmimic、mg-styles-15、awesome-opus-5-5-video-styles、Cinema DNA VK-320、awesome-opus-5-5-video-prompts VK-322、Blender VK-311、gaussian-splat-to-blender-nodes VK-336、blender-geometry-nodes-collection VK-337、pmndrs/postprocessing VK-325 等）；缺项→画面感/电影感不合格不得推荐。
+- 六维评分「画面证据与可视化/动效潜力」细分更新：母题可动性 6 + 景别跨度/大远景与贴身特写/微距细节密度 7 + 视觉峰值/光时间线/电影感 7；方案差异度增加电影视觉策略维度。
+- **storyboard 必填 `light_time` 与 `detail_notes[]`**（每镜≥3条具体细节）；`check_storyboard.py` 校验全片至少1个大远景/远景/全景 + 1个特写/微距/近景，`light_time` 至少2种随时间变化；schema/示例/`storyboard.md` 同步。
+- 反伪 PPT 审计 `consumed_fields` 扩展为必须消费 `light_time`/`detail_notes`；示例 trace 同步。
+- 同步 canonical workflow、SKILL、AGENTS、README、rewrite/narrative 模板、check_repo。
+
 ## [Unreleased] - 2026-12-19（品牌统一改名）
 
 ### 变更

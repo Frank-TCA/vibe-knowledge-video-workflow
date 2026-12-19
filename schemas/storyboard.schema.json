@@ -104,7 +104,9 @@
           "state_change",
           "visual_intensity",
           "shot_link",
-          "dramatization_ref"
+          "dramatization_ref",
+          "light_time",
+          "detail_notes"
         ],
         "properties": {
           "shot_id": {
@@ -440,6 +442,19 @@
           "dramatization_ref": {
             "type": "string",
             "description": "对应 02_story/dramatization_plan.json 的 beat_id"
+          },
+          "light_time": {
+            "type": "string",
+            "minLength": 4,
+            "description": "本镜时段/光源/色温/阴影方向变化（用光线变化讲时间）"
+          },
+          "detail_notes": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "type": "string"
+            },
+            "description": "至少3条主体/环境/微细节或时间痕迹"
           }
         },
         "additionalProperties": true
