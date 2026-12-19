@@ -76,7 +76,7 @@ def main():
                                     "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md",
                                     "Canvas 2D", "Canvas 2.5D", "canvas25d", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py",
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
-                                    "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes"],
+                                    "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision"],
         "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
                      "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                      "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
@@ -84,14 +84,14 @@ def main():
                      "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md",
                                     "Canvas 2D", "Canvas 2.5D", "canvas25d", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py",
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
-                                    "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes"],
+                                    "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision"],
         "README.md": ["叙事弧线", "七拍", "director_plan", "toolchain_plan", "HyperFrames", "Remotion",
                       "Three.js", "Blender", "downbeat_hit_ratio", "sample_first5", "depth_layers",
                       "memory_symbol", "9 项", "音效", "shot_link", "continuity_matrix", "分镜落盘回执",
                       "样片落盘回执", "review_receipt.md", "scene_cuts.json", "Canvas 2D", "WebGL", "WebGPU",
                       "render_trace.json", "anti_ppt_audit.json", "check_anti_ppt.py", "Canvas 2.5D", "canvas25d",
                       "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
-                      "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "MIT License"],
+                      "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision", "MIT License"],
     }
     for rel, words in checks.items():
         p = ROOT / rel

@@ -2,10 +2,10 @@
 
 > **v1.6 · 叙事驱动 / 电影感 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT / 340 仓参考库版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
 
-[![version](https://img.shields.io/badge/version-v1.7.0-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-v1.8.0-blue.svg)](#版本)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-本项目是一套可被 **DeepSeek Harness（DSH）** 直接加载的 Skill，也是可独立阅读、可验证的视频创作生产规范。它不是“模板合集”，而是把**叙事弧线、故事母题、导演镜头语言、声音设计、全量开源资产选型、确定性验收**串成一条可审计的生产线。
+本项目是一套可被 **DeepSeek Harness（DSH）** 直接加载的 Skill，也是可独立阅读、可验证的视频创作生产规范。它不是“模板合集”，而是把**叙事弧线、故事母题、导演镜头语言、声音设计、导演主导的参考资产判断（开源仅参考）、确定性验收**串成一条可审计的生产线。
 
 - **非官方项目**：与 Vibe知识大赏 主办方、抖音及任何被引用项目均无隶属关系。
 - **默认零付费**：默认纯代码 + 本机已装技能/素材 + CC0/已授权资源；付费 API、外部下载、未声明/自定义许可项目必须另行获得明确同意。
@@ -37,7 +37,7 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 | 已有 React 工程/组件库、复杂 UI/状态复用 | **Remotion（备选主时间线）** | 个人/小团队 MIT；**>3 人公司商业使用需授权**；无复用收益不选，不维护两个主时间线 |
 | 实时 3D/2.5D 空间、相机环绕/推近、景深、shader、粒子、3D 模型/数据、强立体 hero 镜头 | **Three.js（MIT）** | 嵌入 HyperFrames/Remotion 同一 HTML 时间线并显式时间驱动，或同参预渲；性能超限降级 2.5D / Blender 预渲 |
 | 离线高保真 hero 镜头：光线追踪/全局光、体积光/雾、玻璃金属布料、复杂几何、物理/流体/烟雾仿真 | **Blender（预渲素材）** | 预渲 PNG 序列或带 alpha ProRes/WebM 引入主时间线；不直接做样片主时间线；显式估算渲染时间；GPL 工程/脚本义务自查 |
-| 现成效果/资产 | **阶段 4 全量 340 仓 + 本机/registry + Look Kit** | 六维评分 + 许可资格 + proof；`engine_compatibility` 明确列可用引擎 |
+| 参考效果/资产（仅参考） | **340 参考池 + 本机/registry + Look Kit（按需检索）** | 开源资产仅参考；不强制全量/评分/采用；导演最终判断；许可资格；关键选择可做 proof；`engine_compatibility` 明确列可用引擎 |
 
 - **允许混合**：如 HyperFrames 主时间线 + Three.js 嵌入 S03/S04 + Blender 预渲 hero 镜头素材（如已安装且获批）。
 - **必须记录**：`master_engine`、`master_engine_why`、`master_license_status`、`local_probe`、`shot_routes[]`（`engine, integration_mode, purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine`）、`external_tools`、`proof_refs`、`decision_basis`、`fallback_plan`。
@@ -47,6 +47,17 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 - **原则**：工具为叙事/强立体/电影感/记忆点/爆款服务，不为用工具而用——简单 2D/图表不强行上 3D，重 3D/光影/仿真不硬用 2D 糊弄。
 
 ---
+
+## 最新调整：导演中心制（v1.8）
+
+> **执行工作流的 AI 导演对“如何创作”拥有最终判断权和决策权。** 所有开源项目、开源资产、参考清单、模板、评分维度、历史案例、工具/引擎推荐、star 与许可标注，**仅作为参考、素材与可行性证据**——不是必须采用、不是自动裁决、不是打分投票。
+
+- 导演围绕 **反 PPT 感、故事感、画面感、电影感、记忆点、爆款潜力** 自主判断：可选择、改造、组合、弃用任何开源资产，也可自研/本机/经批准商业方案；必要时可偏离评分、模板或默认建议，但须写明创作理由与取舍。
+- **不强制**：全量 340 仓检索、逐项六维评分、3–5 候选、安装/采用开源、`primary=eligible最高分`、固定 backup 数量、`scan_coverage.json`/`scoring.json` 必填。
+- 参考池（340 仓 + 本机 + registry + Look Kit）按需检索；`candidates/scoring/scan_coverage` 只是可选参考工具，不是门槛。
+- 最终选型记录写 `04_assets/selection/director_decision.md`（或 `chosen_assets.json.director_decision`）：最终方案/资产、采用或弃用理由、取舍、风险、许可/成本；关键/高风险选择可做 proof，非逐候选强制。
+- **不可越过**：用户确认关口、事实、许可/付费、安全与交付约定。未声明/未授权不入 `04_assets/`/成片；外部安装/下载/付费先获批。
+- 评分/推荐是决策辅助：阶段 0 导演综合判断后可推荐非最高分并说明理由；硬否决项是默认否决，导演若坚持须说明破格理由/取舍/风险并经用户确认（事实/许可/安全不可破格）。
 
 ## 最新调整：爆款改写方案强化故事感 / 画面感 / 电影感
 
@@ -58,9 +69,9 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 | **贴身特写 / 微距细节** | ≥1 个**贴着主体拍的特写/微距/insert**：材质纹理、裂纹、水珠、金属/沙粒/焊点、手部动作、光影颗粒等；与大远景形成尺度反差 |
 | **光线时间线** | 用**光线的变化讲时间**：`time_range`（黎明→正午→黄昏→夜）、光源、色温、阴影方向/长度、体积光/炉火/日光/机房灯等；至少每个幕/小场一次可见光变，不能全片同一套静态光晕 |
 | **细节密度** | 关键/hero 镜头至少 **3 类细节**：主体材质/结构、环境/背景、微细节/时间痕迹/光影尘埃；越丰富越好但服务叙事与可读性 |
-| **参考开源资产** | 每套方案至少引用 **3 项**，覆盖大远景/贴身细节/光时间，写项目名/VK 编号/用于哪拍/许可就绪。可从 P03/P05/P06/P14 与 340 清单检索，例：`reelmimic`、`mg-styles-15`、`awesome-opus-5-5-video-styles`、`Cinema DNA`（VK-320，仅参考）、`awesome-opus-5-5-video-prompts`（VK-322）、Blender（VK-311）、`gaussian-splat-to-blender-nodes`（VK-336）、`blender-geometry-nodes-collection`（VK-337）、`pmndrs/postprocessing`（VK-325） |
+| **参考开源资产（可选参考）** | 可选参考大远景/贴身细节/光时间资产（写项目名/VK/用途/许可）；**不要求数量、不要求采用/评分**；可用本机/自研/原创替代。示例：`reelmimic`、`mg-styles-15`、`Cinema DNA`（VK-320，仅参考）、`awesome-opus-5-5-video-prompts`（VK-322）、Blender（VK-311）、`pmndrs/postprocessing`（VK-325）等 |
 
-- 阶段0硬否决：**无大远景 / 无贴身特写或微距 / 无光线时间线 / 关键镜头细节<3项 / 未引用≥3项开源参考资产 → 画面感与电影感不合格，不得标推荐**。
+- 阶段0默认否决：无大远景 / 无贴身特写或微距 / 无光线时间线 / 关键镜头细节<3项 → 默认不推荐；导演若坚持须说明破格理由/取舍/风险并经用户确认；**开源参考资产不是门槛**（事实/许可/安全不可破格）。
 - 阶段3 `storyboard` 必填 **`light_time`** 与 **`detail_notes[]`**（每镜≥3条）；全片至少 1 个大远景/远景/全景 + 1 个特写/微距/近景；`check_storyboard.py` 校验；`render_trace.json` 的 `consumed_fields` 必须消费 `light_time/detail_notes`。
 - 视觉峰值/画面证据评分细分调整为：母题可动性 6 + 景别跨度/大远景与贴身特写/微距细节密度 7 + 视觉峰值/光时间线/电影感 7。
 
@@ -175,7 +186,7 @@ flowchart TD
   D --> G2["关口 2：9 项全部确认 → brief.md"]
   G2 --> E["③ 事实核查 + 故事导演设计 + 分镜<br/>beatgrid/downbeats · director_plan/rhythm_plan · shot-first storyboard · continuity_matrix<br/>shot_function/state_change/visual_intensity · 必做 animatic · hook A/B · Look Kit"]
   E --> G3["关口 3：分镜落盘回执 → 确认采用/修改（确认后才进阶段4/5/6）"]
-  G3 --> F["④ 影院级资产深挖与选型 + 工具链路由<br/>全量 340 仓+本机/registry → 六维评分 → primary/backups → proof"]
+  G3 --> F["④ 导演主导的参考资产与工具链路由<br/>开源仅参考；按需检索 340 池+本机/registry → 导演最终判断 → 必要 proof"]
   F --> H["⑤ 音频轨<br/>背景音乐/音效全量 · 口播按前 5 镜试配"]
   H --> I["⑥ 前 5 镜冷开场样片 A/B<br/>sample_first5.mp4 / sample_first5_B.mp4"]
   I --> G4["关口 4：样片落盘回执 → 选 A/B / 确认采用（直接进阶段8）"]
@@ -267,15 +278,14 @@ flowchart TD
 - `hook_variants.json`：钩子 A/B 各前 5 镜完整覆盖字段，均过校验
 - `look_kit.md` + **必做四段 animatic**（开场前 5 镜 / 首高潮 / 中段 5–8s / 收尾；不新增人工关口）
 
-### 阶段 4：影院级资产深挖与选型 + 多引擎路由
+### 阶段 4：导演主导的参考资产与工具链准备（开源仅参考）
 
-- **工具链路由**（v1.4扩展）：写 `toolchain_plan.json`；真实探测本机、按场景选 HyperFrames/Remotion/Three.js/Blender/fframes/kinetograph/VideoFlow 或混合；Three.js 路线可默认用 pmndrs/postprocessing；关键路线做 proof；接入/未装 fallback 见 v1.4 新增。
-- `needs.md` 先盘点 Look Kit 可复用组件；再对参考清单 **340 个规范仓库 + 本机素材 + HyperFrames registry** 同池全量检索，拆具体 `subcomponent`
-- `scan_coverage.json`：`scanned_total=340`、按分类扫描、初筛、深读、eligible、shortlisted、排除原因
-- **六维评分 100**：**电影感与立体感增益 30** / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本与性能 10；每维+总分附机制/示例证据
-- **许可/付费是资格门槛不计分**；未声明/自定义只作候选；付费或外部下载/安装先获批
-- 先过资格/引擎/确定性渲染/无眉脚/安全框/可读性等硬条件，`primary = eligible 最高分` + backups + fallback；不因 star 高或本机就绪自动胜出
-- 0.5–2s proof 验证**空间层次/镜头运动/光影质感/记忆符号表现/视觉峰值**，通过后才落入 `04_assets/` 并回写 `components`
+- **工具链路由**：写 `toolchain_plan.json`；真实探测本机，按场景选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow 或混合；关键路线做 proof；缺工具/付费/公司授权先获批，否则 fallback。
+- **参考池按需检索**：340 仓 + 本机 + registry + Look Kit 只是参考库；不强制全量/逐项评分/3–5 候选/安装/采用；可只用本机/自研/原创方案；`needs.md` 按需。
+- **导演最终决策**：开源资产、评分、star、本机就绪度、清单推荐都只是参考；不强制 `primary=eligible最高分`、不强制 backup 数量；写 `04_assets/selection/director_decision.md` 记录采用/弃用/自研理由与取舍。
+- **可选参考评估**：如需要，可用六维（电影感与立体感增益 30 / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本与性能 10）做顾问性比较；不要求每候选打分。
+- **许可/付费是资格门槛不计分**；未声明/自定义只作候选；付费或外部下载/安装先获批；未声明不入 `04_assets/`/成片。
+- 关键/高风险选择做 0.5–2s proof（空间层次/镜头运动/光影质感/记忆符号/视觉峰值）；非关键选择可由导演直接判断并记录理由；选中资产才落 `04_assets/` 并回写 `components`。
 
 ---
 
@@ -307,7 +317,7 @@ flowchart TD
 | 可读 / 画面 | 横屏正文≥40px、竖屏字幕≥60px；每屏≤2 行；对比度≥4.5:1；90% 动作安全框；**无页眉、无页脚常驻栏** |
 | 音频 | -14 LUFS / -1 dBTP；用户音乐 48kHz、样本数=确认时长×48000、剪裁处 1.0–2.0s 淡出、无爆音/超尾；SFX 与画面动作误差≤1 帧 |
 | 事实 / 许可 | 每个数字/断言有来源 URL/资料名+检索日期+原文摘录或降级定性；付费 API/外部下载/安装/未声明或自定义许可须事先同意；未声明许可不入 `04_assets/`/成片 |
-| 资产选型 | 每视觉组件角色 needs → 全量 340 仓 + 本机候选 → 六维评分 → primary/backup；primary 为 eligible 最高分；proof 已做且验证立体/电影/记忆符号效果 |
+| 资产选型（导演决策） | 开源资产仅参考，不强制全量/评分/采用；导演按故事感/画面感/电影感/爆款目标做最终判断并记录 `director_decision`；许可/付费/安全/事实红线不可越过；关键选择有 proof/证据（非逐候选） |
 | 复现 | 同帧两次渲染像素差 0；缓存复用镜头依赖哈希一致且 `changed_nodes.json` 可追溯 |
 
 **封面规则**：每版成片 2–3 张同风格候选，含 A/B 双主推各 1 张 + 至少 1 张备选；由改写文案+成片生成，主视觉复用成片记忆符号/母题；标题/封面风格/画幅/画质匹配对应成片；手机小图可读无裁切。
@@ -335,7 +345,7 @@ xumu-vibe-video-creation-workflow/
 │  ├─ narrative_arc.example.md  rewrite.example.md  retention_curve.example.md
 │  ├─ brief.example.md  look_kit.example.md  publish.example.md
 │  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  dramatization_plan.example.json  storyboard.example.json  storyboard.example.md  continuity_matrix.example.json  render_trace.example.json  anti_ppt_audit.example.json
-│  └─ selection/ (needs.example.md candidates/scoring/chosen_assets/scan_coverage .example.json)
+│  └─ selection/ (needs.example.md candidates/scoring/chosen_assets/scan_coverage .example.json — 均为可选参考示例)
 ├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_dramatization.py check_selection.py check_repo.py check_anti_ppt.py export_storyboard_md.py)
 └─ .github/ (ISSUE_TEMPLATE/ + PULL_REQUEST_TEMPLATE.md)
 ```
@@ -387,7 +397,7 @@ project-<slug>/
 ├─ 01_rewrite/ schemes.json narrative_arc.md retention_curve.md rewrite.md facts.md coverage.json
 ├─ 02_story/ visual_style.md director_plan.json toolchain_plan.json rhythm_plan.json storyboard.json hook_variants.json look_kit.md animatic/
 ├─ 03_preview/ round-01/…round-NN/（sample_first5.mp4、sample_first5_B.mp4、check.md、check_B.md、changed_nodes.json）
-├─ 04_assets/ selection/（needs/candidates/scoring/chosen_assets/scan_coverage/proof）+ assets 子目录
+├─ 04_assets/ selection/（needs（按需）/ director_decision.md / proof（按需）/ reference_notes（可选））+ assets 子目录
 ├─ 05_audio/ doc/beatgrid.json doc/downbeats.md bgm_source.* bgm.wav sfx.wav vo_sample.wav vo_sample_B.wav mix_sample.wav mix_sample_B.wav vo.wav final_mix.wav
 ├─ 06_video/ index.html compositions/ cache/manifest.json
 ├─ 07_qa/ frames/ review.md metrics.json video_feel_report.json production_report.md
@@ -418,8 +428,8 @@ project-<slug>/
 
 ## 版本
 
-- 当前版本：**v1.7.0**（2026-12-19）
-- 上一版本：v1.6.0（Canvas 2.5D / 故事演出层 / 反伪 PPT 审计；2026-12-19）；v1.4.0（分镜设计强度/连续性 + 音效确认 + 落盘回执；2026-12-18）；v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
+- 当前版本：**v1.8.0**（2026-12-19）
+- 上一版本：v1.7.0（电影感画面升级 / 品牌统一改名；2026-12-19）；v1.6.0（Canvas 2.5D / 故事演出层 / 反伪 PPT 审计；2026-12-19）；v1.4.0（分镜设计强度/连续性 + 音效确认 + 落盘回执；2026-12-18）；v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
 - 详细变更：[CHANGELOG.md](CHANGELOG.md)
 
 ## 贡献与许可

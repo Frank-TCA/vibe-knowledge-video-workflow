@@ -1,6 +1,6 @@
 ---
 name: xumu-vibe-video-creation-workflow
-description: 叙幕Vibe视频创作工作流（v1.6 叙事驱动 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT 版；9项需求含音效；分镜设计强度+shot_link+continuity_matrix+分镜落盘回执+关口3；样片落盘回执+关口4；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow 并写 toolchain_plan.json；接入 dsh-video-storyboard/claude-video-kit/FireRed-OpenStoryline/pmndrs/postprocessing/PySceneDetect/PaddleOCR 等）。用户给文案要做知识短片、知识动画、科普视频、叙幕Vibe 风格成片，或说“按 叙幕Vibe视频创作工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
+description: 叙幕Vibe视频创作工作流（v1.8 导演中心制 / 叙事驱动 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT 版；9项需求含音效；分镜设计强度+shot_link+continuity_matrix+分镜落盘回执+关口3；样片落盘回执+关口4；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow 并写 toolchain_plan.json；接入 dsh-video-storyboard/claude-video-kit/FireRed-OpenStoryline/pmndrs/postprocessing/PySceneDetect/PaddleOCR 等）。用户给文案要做知识短片、知识动画、科普视频、叙幕Vibe 风格成片，或说“按 叙幕Vibe视频创作工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
 ---
 
 # 叙幕Vibe视频创作工作流（v1.1 叙事驱动版）
@@ -41,7 +41,9 @@ description: 叙幕Vibe视频创作工作流（v1.6 叙事驱动 / 多引擎 / �
 
 17. **故事被演在画面里 / `dramatization_plan.json`（v1.6，硬规则）**：阶段3必须先写 `02_story/dramatization_plan.json` 再写 storyboard；`rule="show_dont_tell"`；每 beat 必填 actor/desire/obstacle/visible_action/reaction/consequence/before_state/after_state/proof/on_screen_text_role/shots[]/motif_transition/dramatization_type；抽象概念拟人化/物化为有目标阻力的系统；`visible_action` 不能写展示/说明/介绍/放大/滑入/淡入，`proof` 不能只是字幕旁白；**dramatized beat ratio（非 typography_only）≥70%**、连续 typography_only 失败、前3 beat 不得全为 typography_only；`scenes[]` 为 3–5 镜小场（setup→struggle→turn/payoff，micro_arc+question_answered，覆盖全部 beats/shots）；storyboard 每镜 `dramatization_ref=beat_id` 且与 beat.shots 一致，一镜只属一个 beat。**定义：关掉声音不看字幕也能看出“谁想要什么→遇到阻力→做了什么→发生什么后果”；屏幕文字只做关键词/数字/引语/字幕/标注/CTA，论证由动作/物体/空间事件承担；只换标题/数字/背景色、主体没有可见状态变化不算演出。** 校验 `scripts/check_dramatization.py`；阶段9 `muted_story_pass=true`、`dramatized_shot_ratio≥70%`、`headline_card_ratio_measured≤20%`、`max_visible_story_event_gap_s≤12s`。
 
-18. **电影感画面 / 大远景 + 贴身细节 + 光时间（v1.7）**：阶段0 每套爆款改写方案必须写明 **大远景/建立镜头≥1、贴身特写/微距细节≥1、光线时间线（time_range、光源、色温、阴影方向/长度变化，至少每个幕/小场一次可见光变）、关键镜头细节≥3类、参考开源资产≥3项（覆盖大远景/贴身细节/光时间，引用清单项目/VK；如 reelmimic/mg-styles-15/awesome-opus-5-5-video-styles/Cinema DNA/awesome-opus-5-5-video-prompts/Blender VK-311/gaussian-splat-to-blender-nodes VK-336/blender-geometry-nodes-collection VK-337/pmndrs/postprocessing VK-325）**；缺大远景/贴身特写/微距/光时间/细节密度→画面感与电影感不合格，不得标推荐。阶段3 storyboard 必填 `light_time`（至少2种随时间变化）与 `detail_notes[]`（每镜≥3条具体细节），全片至少1个大远景/远景/全景 + 1个特写/微距/近景；`check_storyboard.py` 校验；渲染 trace 必须消费 `light_time/detail_notes`。屏幕文字只做关键词/数字/引语，画面负责演故事与时间。**禁止全片静态光晕/大字中景卡片。**
+18. **电影感画面 / 大远景 + 贴身细节 + 光时间（v1.7）**：阶段0 每套爆款改写方案必须写明 **大远景/建立镜头≥1、贴身特写/微距细节≥1、光线时间线（time_range、光源、色温、阴影方向/长度变化，至少每个幕/小场一次可见光变）、关键镜头细节≥3类；**开源参考资产可选（不要求数量/采用/评分；可参考 reelmimic/mg-styles-15/Cinema DNA/awesome-opus-5-5-video-prompts/Blender VK-311/pmndrs/postprocessing VK-325 等；也可自研/本机）**；缺大远景/贴身特写/微距/光时间/细节密度→默认不推荐，导演可说明破格理由/取舍/风险并经用户确认（事实/许可/安全不可破格）。阶段3 storyboard 必填 `light_time`（至少2种随时间变化）与 `detail_notes[]`（每镜≥3条具体细节），全片至少1个大远景/远景/全景 + 1个特写/微距/近景；`check_storyboard.py` 校验；渲染 trace 必须消费 `light_time/detail_notes`。屏幕文字只做关键词/数字/引语，画面负责演故事与时间。**禁止全片静态光晕/大字中景卡片。**
+
+20. **导演中心制（v1.8，最高创作原则）**：**执行工作流的 AI 导演对“如何创作”拥有最终判断权和决策权**；所有开源项目/开源资产/参考清单/模板/评分/工具推荐/star/许可标注**仅作参考、素材与可行性证据**，不是必须采用、不是自动裁决、不是打分投票。导演围绕 **反 PPT 感、故事感、画面感、电影感、记忆点、爆款潜力** 自主选择、改造、组合、弃用开源资产，或自研/本机/经批准商业方案；可偏离评分、模板或默认建议，但必须写清创作理由/取舍；**用户确认关口、事实、许可/付费、安全与交付约定不可越过**。阶段4不强制全量340/逐项评分/采用/安装开源；不强制 `primary=eligible最高分`、不强制 backup 数量；用 `04_assets/selection/director_decision.md`（或 chosen_assets.json.director_decision）记录导演最终决策与理由。评分/六维评估/scan_coverage 是可选参考工具，不是门槛；不因 star/清单有/评分高替导演决定成片。
 
 ## 阶段 0 · 爆款改写方案（以叙事弧线为核心；先于一切确认；关口 0）
 
@@ -197,7 +199,7 @@ description: 叙幕Vibe视频创作工作流（v1.6 叙事驱动 / 多引擎 / �
   4. 用户要改→按反馈改分镜三件套与continuity_matrix/animatic（影响9项先回阶段2，必要时阶段1改稿），改完**重发分镜落盘回执→重新问关口3**直到确认采用。
   5. 阶段7修改导致分镜重写时同样更新→发新回执→问关口3→确认采用后才重出样片。未先发回执/未报绝对路径视为未交分镜，不得提问或生成样片。
 
-## 阶段 4 · 影院级资产 & 组件准备（全量开源资产深挖 + 叙事/立体/电影感/记忆点六维评分选优 + 工具链/引擎按场景路由；样片之前）
+## 阶段 4 · 导演主导的参考资产、组件与工具链准备（开源资产仅作参考；导演最终判断；样片之前）
 
 ### 7.1 工具链 / 引擎路由（必须，与资产选型同步做）
 不在开工时锁死单一引擎；根据**实际场景/每镜叙事任务 + 本机环境 + 许可/成本**选主时间线 + 每镜路由 + 预渲资产（工具服务故事/立体/电影感/记忆点，不为用工具而用；简单2D不强上3D，重3D/光影/模拟不硬用2D糊弄）：
@@ -206,7 +208,7 @@ description: 叙幕Vibe视频创作工作流（v1.6 叙事驱动 / 多引擎 / �
 - **Three.js（MIT）**：实时 WebGL 3D/2.5D 空间、可旋转相机/景深/透视、shader/后处理、粒子、3D 模型/数据、强立体 hero 镜头；嵌入 HyperFrames/Remotion 同一 HTML 时间线并显式时间驱动，或同参预渲成素材；控制性能/逐帧确定（显式时间、固定种子、无运行时随机/网络）；降级：2.5D SVG/GSAP 分层或 Blender 预渲。
 - **Blender（离线预渲素材，不直接做样片主时间线）**：复杂几何/雕刻、光线追踪/全局光、体积光/雾、玻璃金属布料、物理/流体/烟雾、复杂材质的 hero 镜头；预渲成 PNG 序列/带 alpha ProRes/WebM/MP4 引入主时间线；显式估算 CPU/GPU/重渲成本；GPL 工程/脚本义务与输出用法自查；缺 Blender/需安装/插件付费先取得同意；不划算/不达标降级 Three.js 或 2.5D。
 - **混合允许**：如 HyperFrames 主时间线 + Three.js 嵌入 3D 镜头 + Blender 预渲 hero 素材；一个主时间线最终合成，子渲素材标明 `start_sec/duration_sec`，帧率/分辨率/色彩/透明通道/重拍对齐一致。
-- **选型/开源资产**：`engine_compatibility` 明确列可运行的引擎（hyperframes/remotion/threejs/blender/gsap/canvas/svg 等）；按阶段4六维评分+资格门槛选 primary/backup；资产/引擎/look kit 可来自阶段4全量340仓+本机+registry；外部安装/下载/付费/未声明许可先获批。
+- **选型/开源资产（仅参考）**：`engine_compatibility` 明确列可运行引擎；开源资产/引擎/look kit 只是参考池（340 仓+本机+registry），不强制检索全量/逐项评分/采用/安装；导演围绕故事感/画面感/电影感/爆款目标最终决定，可自研或不用开源；外部安装/下载/付费/未声明许可先获批。
 - **真实环境探测**：检查本机已装工具/版本/路径/许可；不得声称未安装引擎可用；缺失工具先取得用户同意再装/购买，否则走可用 fallback。
 - **输出 `02_story/toolchain_plan.json`（必需）**：`master_engine, master_engine_why, master_license_status, local_probe, shot_routes[]（shot_id, engine, integration_mode native/embedded_three/pre_render_asset, purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine）, external_tools[], proof_refs[], decision_basis, fallback_plan`；并同步 `brief.md` 的付费/外装授权状态。
 - **proof**：每种拟用引擎/混合路线至少对目标镜头做 0.5–2s 低清 proof（Blender 可低采样/单帧短段；Three.js 嵌 HTML；Remotion 仅所需组件），验证立体层次/电影质感/记忆点/动作清晰且不破可读/安全框/重拍；不达标/成本超预期 → 换 fallback 更新评分/计划；通过后才大规模使用。
@@ -214,10 +216,9 @@ description: 叙幕Vibe视频创作工作流（v1.6 叙事驱动 / 多引擎 / �
 
 - **输入**：已确认文案/改写稿 + `narrative_arc.md`/`retention_curve.md` + `brief.md` **9项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物）+ `visual_style.md` + `director_plan.json` + `rhythm_plan.json` + 每镜 `narrative_purpose/shot_size/composition/subject_action/depth_layers/lighting/lens/motion_layers/visual_peak/memory_symbol_ref/transition_in/exit_transition` + `beatgrid.json/downbeats.md`。
 - **先列 `needs.md`**：从当前故事/文案与分镜抽组件角色 `need_id`（hero visual 主视觉、持续 ambient/粒子层、记忆符号变形、数据生长/图表、kinetic typography、2.5D视差/相机、主转场 shader、纹理/签名字体、前景遮挡/景深/体积光层等），逐条写：用于哪些 `shot_id`、要服务的**叙事拍+立体/电影/记忆点机制**（空间层次/镜头运动/视觉峰值/镜头衔接/符号形变）、硬约束（无眉脚/可读/安全框/落重拍/确定性逐帧渲染/时长）。**优先盘点 `02_story/look_kit.md` 可复用组件**（占候选，可直接评为 primary），缺的再做新挖掘 → `04_assets/selection/needs.md`。
-- **全量资产扫描（不只查常用库/星标 top）**：对开源参考清单规范化后的 **全量340个仓库**（16个归档能力域 P00–P15；用 `references/archive/projects.json`（`references/archive/projects.json`）的 category/tags/notes + 原清单逐条检索；P01/P02/P03/P04/P05/P06/P14 等所有能贡献视觉资产/组件的域全看，必要时也看 P00/P15 可复用组件思路）全部纳入初筛；本机素材、自建签名组件、HyperFrames registry 同池候选。每角色至少留3–5个合格候选（不足如实标注，不硬凑）→ `04_assets/selection/candidates.json`：`need_id, source(local/opensource), archive_id, repo_url, capability_tags, subcomponent（从仓库提炼的具体组件/效果，不必整仓采用）, license, license_status, stars(仅参考), dependencies/size, engine_compatibility, evidence/demo`。
-- **扫描覆盖台账 `scan_coverage.json`**：`scanned_total(=340), scanned_by_category, initial_hits, deep_reviewed, eligible, shortlisted, excluded_reasons`；未覆盖/未深读注明原因，禁止把“只搜了常用库”写成“全量已扫描”。
+- **开源参考池（仅参考，不强制全量/评分/采用）**：340 清单 + 本机 + registry + Look Kit 是导演的参考库；围绕故事/画面/电影感目标按需检索；不要求全量 340/3–5 候选/逐项打分/安装或采用；可只用本机/自研/原创方案。若保留参考记录，可写 `04_assets/selection/reference_notes.md`（可选）。
 - **深读拆解**：逐候选看 README/示例Demo/API源码入口/最近维护/依赖/LICENSE；从仓库拆出可复用具体资产/组件（效果逻辑、参数、着色器、模板、3D/字体/图标/纹理、动效语法、镜头方案），不整仓打包；普通UI卡片/静态模板/纯文字SKU 不因 star 高入选；AI 生成视频/提示词只作参考或经同意的补充镜头；付费/外部下载/未声明许可事先取得同意。
-- **电影感/立体感/记忆点六维评分（100分制，必做）**：
+- **导演参考评估（可选、顾问性；不是投票或自动裁决）**：若有助于比较，可用以下六维做参考；不要求每候选打分/填满表；导演可基于故事感/画面感/电影感/爆款目标选非最高分、弃用或自研，记录理由与取舍。
 
 | 维度 | 满分 | 看什么（必须附机制/示例证据） |
 |---|---:|---|
@@ -229,10 +230,10 @@ description: 叙幕Vibe视频创作工作流（v1.6 叙事驱动 / 多引擎 / �
 | 落地成本与性能 | 10 | 本机就绪/安装体积/依赖/渲染耗时/显存/改造量；越省分越高 |
 
 总分=各维合计；每维/总分/理由必附证据（示例/参数/demo）。**许可/付费为资格门槛不计分**：开放/明确/已授权可参评；未声明/自定义只作候选不入成片；付费/外部下载/安装先获批，未获批不得当 primary（标⏳待授权，选合格 backup）→ `04_assets/selection/scoring.json`（逐候选维度分+总分+理由+eligible+资格/风险）。
-- **选优规则**：先过滤硬条件（许可资格、引擎兼容性、确定性渲染、无眉脚、安全框、可读性、时长/算力）→ eligible 按总分降序；**第1名=primary，必须是 eligible 最高分**；另列1–2个 backup + 1个本机/代码 fallback（无合格者用 SVG/Canvas/GSAP 自建）。同分/分差≤2：电影感与立体感增益 > 叙事与镜头节奏适配 > 记忆点与回扣 > 落地成本低。**不因本机就绪或 star 高自动胜出**；开源候选明显提升电影感/立体感/记忆点且许可成本可接受就选它并记录许可批准 → `04_assets/selection/chosen_assets.json`：need_id→primary/backup/fallback、适用 shot_id、采纳 subcomponent、来源/版本(commit/tag)、许可授权状态、使用次数上限、替代方案；回写 `storyboard.json.components`。
+- **导演决策规则**：先过不可越过的硬条件（许可/付费资格、事实、安全、引擎可运行性、确定性、可读性/安全框、时长/算力）；满足后由**导演综合故事感/画面感/电影感/记忆点/爆款潜力做最终选择**；评分/star/本机就绪/清单推荐只是参考——可选最高分/非最高分/自研/本机/不用开源；不强制 `primary=最高分`、不强制 backup 数量；写 `04_assets/selection/director_decision.md`（或 chosen_assets.json.director_decision）记录最终决定/采用或弃用理由/许可/成本/风险/替代方案。*不因本机就绪或 star 高自动胜出**；开源候选明显提升电影感/立体感/记忆点且许可成本可接受就选它并记录许可批准 → `04_assets/selection/chosen_assets.json`：need_id→primary/backup/fallback、适用 shot_id、采纳 subcomponent、来源/版本(commit/tag)、许可授权状态、使用次数上限、替代方案；回写 `storyboard.json.components`。
 - **小样验证（内部，不新增人工关口）**：主选针对目标镜头做0.5–2s低清动态 proof 或2–3关键帧（`04_assets/selection/proof/`），核实确实增加**空间层次/镜头运动/光影质感/记忆符号表现或视觉峰值**且不破坏可读性/安全框/重拍对齐；重点看是否更立体、更有电影感、更少PPT感；不足换 backup 更新记录；通过后才落盘 `04_assets/` 并在 `components` 引用。**每条评分/选型可追溯到 archive_id + subcomponent + demo/示例证据，不黑盒“我觉得酷”**。
 - **落盘与红线**：只把选中组件/素材（字体/图标/纹理/图片/3D等）落 `04_assets/`，本地依赖就绪；**优先持续运动/可变形/可分层视差/有空间纵深与光影质感组件**；排除页眉页脚常驻栏/固定顶底信息条模板；下载外部素材/安装模型/付费/未声明或自定义许可前先取得明确同意；来源/许可记录 `00_input/授权与来源.md`、`brief.md`、`selection/chosen_assets.json`；未选中仓库不得安装/下载进工程。样片与全片同一套。
-- **变更重跑**：后续9项（尤其视觉风格/画幅/背景音乐/口播音色/音效）、导演组/样片意见调整（节奏/动效/镜头语法/运镜/转场/音效/记忆符号）或改稿导致视觉需求变化 → **重跑全量340仓扫描→六维评分→小样验证**，更新 `selection/`、`components` 与缓存依赖（chosen_assets版本/哈希）。
+- **变更重跑**：后续9项（尤其视觉风格/画幅/背景音乐/口播音色/音效）、导演组/样片意见调整（节奏/动效/镜头语法/运镜/转场/音效/记忆符号）或改稿导致视觉需求变化 → **由导演重新判断参考资产与工具链**（按需检索参考池，不强制全量/逐项评分/采用）；必要时做小样验证；更新 `director_decision`、`components` 与缓存依赖。
 
 ## 阶段 5 · 音频轨（背景音乐/音效全量 + 口播音色试配样片段；样片之前）
 
@@ -272,18 +273,18 @@ description: 叙幕Vibe视频创作工作流（v1.6 叙事驱动 / 多引擎 / �
 |---|---|
 | 钩子版本 A/B | 选A保持主分镜/主改写稿；选B合并B前5镜覆盖字段到 `rewrite.md`/`storyboard.json` 重验后使用B样片；再改钩子/前5镜重出A/B样片 |
 | 视频时长 | 低于改写稿承载下限：先取得删减/合并授权并回阶段1改 `rewrite.md` 确认；否则重排时间码→用户自带音乐重新剪裁并剪裁处淡出（重算beatgrid）→director_plan/rhythm_plan/分镜→阶段5音频轨→重出样片 |
-| 视觉风格 | `visual_style.md`→更新 `director_plan.cinematic_depth/visual_grammar`→阶段4 **重跑全量340仓+六维评分+proof**→分镜/资产更新→全部画面样片重出 |
+| 视觉风格 | `visual_style.md`→更新 `director_plan.cinematic_depth/visual_grammar`→阶段4 **导演重新判断参考资产/工具链；必要时 proof**→分镜/资产更新→全部画面样片重出 |
 | 画幅 | 重新排版样片与分镜（含阶段4组件/素材重排、竖屏安全区/构图重算） |
 | 画质/帧率 | 只影响渲染参数（样片按新参数重渲；60fps说明成本；高动态镜头重渲） |
 | 背景音乐 | 重选BGM（用户自带按确认时长剪裁+剪裁处淡出）→重新分析 `beatgrid.json/downbeats.md`→重做阶段5音频→重排全部变化点/转场/SFX→重出A/B样片（不得沿用旧拍点） |
 | 口播音色 | **若切换与已确认 `narrative_arc.md`/`rewrite.md` 相反的口播模式：先回阶段1按新模式重写 `rewrite.md`（口播稿/屏幕文案分工、停顿、句子长度）并重新确认；再到阶段2/此处重确认视频时长/口播音色/背景音乐**；仅换音色/语速/表演：重录 `vo_sample.wav`（B差异 `vo_sample_B.wav`）→重做阶段5音频→重出样片 |
 | 音效 | 重选音效包/方案：重新确认 `brief.md` 音效方案→更新 `director_plan.sound_design`（SFX事件/重拍触发）→重做阶段5 `sfx.wav`/样片混音→重出样片；新增CC0/开源生成/付费包先获批；仅换包内 cue 也须重验证主转场/峰值/动作/留白覆盖 |
 | 交付物 | 只影响最终交付包，不影响样片；仅改交付物时更新交付约定即可，确认样片后直接进入阶段8–11 |
-| **样片意见/导演调整**（剪辑节奏、动效、镜头语法、运镜、转场、音效、立体/电影感、记忆符号表现） | 阶段3重写受影响 `director_plan` 字段/`rhythm_plan.json`/`storyboard.json` 对应镜头（重新过镜头/立体/重拍/记忆符号校验）→选型受影响按阶段4重跑全量340仓+六维评分+proof→更新音频/缓存→**重出受影响前5镜样片**；若涉及故事/弧线见下一行 |
+| **样片意见/导演调整**（剪辑节奏、动效、镜头语法、运镜、转场、音效、立体/电影感、记忆符号表现） | 阶段3重写受影响 `director_plan` 字段/`rhythm_plan.json`/`storyboard.json` 对应镜头（重新过镜头/立体/重拍/记忆符号校验）→选型受影响按阶段4导演重新判断参考资产/工具链并做必要验证→更新音频/缓存→**重出受影响前5镜样片**；若涉及故事/弧线见下一行 |
 | **叙事弧线/故事母题/记忆符号/钩子**（看不懂、没冲突、记不住） | **回阶段1（必要时阶段0）重写 `narrative_arc.md`/`retention_curve.md`/`rewrite.md` 并重新确认改写稿**→重做 `director_plan`/分镜；如时长/口播模式/背景音乐受影响再重确认相应项→重出A/B样片 |
 | 交付物/文案句式微调不影响故事 | 对应句/镜改起→重做该镜与样片（若改文案回阶段1改 rewrite 并重新确认） |
 
-- **涉及视觉资产的变更**：视觉风格/画幅，或导演调整使画面资产（3D/着色器/纹理/镜头运动/记忆符号装置）需替换 → 按阶段4**重跑全量340仓扫描+六维评分+小样验证**，更新 `selection/chosen_assets.json` 与 `components`。
+- **涉及视觉资产的变更**：视觉风格/画幅，或导演调整使画面资产（3D/着色器/纹理/镜头运动/记忆符号装置）需替换 → 按阶段4**导演重新判断参考资产与工具链**（按需检索/验证，不强制全量/评分），更新 `selection/chosen_assets.json` 与 `components`。
 - **修订/确认规则**：只有用户提出修改时才按影响重做并**重出受影响前5镜样片**（钩子受影响A/B两版都重出，否则重出受影响版本）→先发《样片落盘回执》→再问【关口4】；**用户确认采用/满意后直接解锁阶段8–11，不再逐项复核9项**。逐轮存 `03_preview/round-01/…round-NN/`（新目录、不覆盖旧样片），每轮交确认时给当轮样片/自查表绝对落盘路径。
 - 未经【关口4】样片确认不得解锁全片渲染；“部分确认”不算通过；但**确认通过后不再设9项复核循环，直接进入阶段8**。
 
@@ -348,10 +349,10 @@ description: 叙幕Vibe视频创作工作流（v1.6 叙事驱动 / 多引擎 / �
 | 封面 | 每版成片2–3张对应封面候选（含A/B双主推各1张+至少1张备选）；由改写文案+成片生成，主视觉复用记忆符号/母题；风格/画幅/画质匹配；标题可读无裁切 |
 | 音频 | 无削波；-14 LUFS/-1 dBTP；SFX 与动作误差≤1帧；用户音乐剪裁到确认时长（样本数=确认时长×48000）、剪裁处1.0–2.0s淡出、|视频−音频时长|≤1帧且无爆音/超尾 |
 | 事实 | 每个数字/断言有来源URL/资料名+检索日期+原文摘录，或降级定性；无编造 |
-| 资产选型 | 每视觉组件角色有 needs→全量340仓+本机候选→六维评分→primary/backup；primary为eligible最高分（不按star/本机优先）；许可来源可追溯；未声明/未授权不入04_assets；proof已做且验证立体/电影/记忆符号效果 |
+| 资产选型（导演决策） | 开源资产仅作参考，不强制全量/评分/采用；导演按故事感/画面感/电影感/爆款目标最终判断并记录 `director_decision`（采用/弃用/自研理由）；许可/付费/安全/事实红线不可越过；未声明/未授权不入04_assets；关键选择有 proof/证据（非强制逐候选） |
 | 分镜设计强度 | 每镜 `shot_function`、`state_change`（X→Y可见变化）、`visual_intensity` 1–5、具体 `subject_action`；连续3镜 shot_function/visual_intensity 不得全同、不得全为setup/evidence；每3镜小段有升级/转折/峰值/留白；非文字主视觉+主动作+空间层次三者成立；禁止“标题+静态配图+字幕淡入”常态 | `storyboard` + 抽帧/审片 |
 | 镜头缝合/连续性 | 每对相邻镜 `shot_link` 链完整；每对至少1视觉/动作锚点+1声音/叙事锚点；`carried_anchor`/`sound_bridge`非空；每对 `link_strength≥3`、全片均≥4.0；连续3切点不同 primary_link、全片≥4种；峰值入点主链强度≥4；`continuity_matrix` pair_pass_ratio=100%；见6.2.1 | `continuity_matrix.json` + `storyboard.shot_link` + 抽帧/静音审 |
-| 电影感画面（大远景/贴身细节/光时间） | 阶段0方案有大远景建立 + 贴身特写/微距细节 + 光线时间线 + 关键镜头≥3类细节 + ≥3项参考开源资产；阶段3至少1大远景/远景/全景 + 1特写/微距/近景，`light_time`≥2种随时间变化，每镜 `detail_notes≥3`；渲染消费 `light_time/detail_notes`；无光变/静态光晕/只有中景文字卡 → 不合格 | `rewrite`/`storyboard.light_time/detail_notes/shot_size` + `check_storyboard.py` + 抽帧审片 |
+| 电影感画面（大远景/贴身细节/光时间） | 阶段0方案有大远景建立 + 贴身特写/微距细节 + 光线时间线 + 关键镜头≥3类细节；开源参考资产可选（不要求≥3/采用）；阶段3至少1大远景/远景/全景 + 1特写/微距/近景，`light_time`≥2种随时间变化，每镜 `detail_notes≥3`；渲染消费 `light_time/detail_notes`；无光变/静态光晕/只有中景文字卡 → 不合格 | `rewrite`/`storyboard.light_time/detail_notes/shot_size` + `check_storyboard.py` + 抽帧审片 |
 | 故事被演在画面里 | 阶段3先写 `dramatization_plan.json`（show_dont_tell；actor/desire/obstacle/visible_action/reaction/consequence/before→after/proof；dramatized beat ratio≥70%；连续 typography_only≤1；前3 beat 不全 typography_only；3–5镜小场覆盖；每镜 `dramatization_ref`）；阶段9 `muted_story_pass=true`、`dramatized_shot_ratio≥70%`、`headline_card_ratio_measured≤20%`、`max_visible_story_event_gap_s≤12s`；详见 6.2.-1/7.2 | `dramatization_plan.json` + `check_dramatization.py` + `dramatization_ref` + 静音复述/抽帧 |
 | 反伪 PPT / 实现一致性 | 阶段8 `render_trace.json` + 阶段9独立 `anti_ppt_audit.json`；`shot_function/state_change/shot_link/motion_plan/subject_action` 被渲染实际消费；`distinct_layout_count≥min(6,max(3,ceil(shot_count×0.2)))`、`max_template_share≤35%`、`max_same_layout_run≤2`、`pure_text_card_ratio_measured≤25%`、`background_only_motion_ratio≤35%`、`hero_motion_shot_ratio≥40%`、`boundary_visual_match_ratio≥70%`、`scene_cut_checked=true`、`self_assessed=false`、`downbeat_method`非by construction、`video_feel_score≥80`；详见 workflow 7.2 | `render_trace.json`+`anti_ppt_audit.json`+独立审片/切点/抽帧 |
 | 工具链/引擎路由 | 阶段4写 `toolchain_plan.json`：master_engine、shot_routes(engine/integration_mode/purpose/fallback)、local_probe、许可/授权、decision_basis；按场景选 HyperFrames/Remotion/Three.js/Blender 或混合（允许嵌入/预渲）；不为用工具而用；关键路线已 proof 且覆盖 hero/3D/仿真镜头；缺工具/付费/公司授权（Remotion >3人）先获批否则 fallback；混合路线帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本入缓存依赖，路线变更重出受影响样片；实际路线/fallback 入 `production_report.md` |
@@ -388,7 +389,7 @@ project-<slug>/
 ├─ 01_rewrite/ schemes.json  narrative_arc.md  retention_curve.md  rewrite.md  facts.md  coverage.json
 ├─ 02_story/ visual_style.md  dramatization_plan.json  director_plan.json  toolchain_plan.json  rhythm_plan.json  storyboard.json  storyboard.md  continuity_matrix.json  hook_variants.json  look_kit.md  animatic/（必做四段低清预演 + animatic_report.md）
 ├─ 03_preview/ round-01/…round-NN/（sample_first5.mp4、sample_first5_B.mp4、check.md、check_B.md、确认项快照、changed_nodes.json）
-├─ 04_assets/ selection/（needs.md candidates.json scoring.json chosen_assets.json scan_coverage.json proof/） + icons/ fonts/ textures/ images/ bgm/ sfx/ vo/
+├─ 04_assets/ selection/（needs.md（按需） director_decision.md proof/（按需） reference_notes.md（可选）） + icons/ fonts/ textures/ images/ bgm/ sfx/ vo/
 ├─ 05_audio/ doc/beatgrid.json  doc/downbeats.md  bgm_source.*  bgm.wav  sfx.wav  vo_sample.wav  mix_sample.wav  vo_sample_B.wav  mix_sample_B.wav  vo.wav  final_mix.wav
 ├─ 06_video/ index.html  compositions/scene-*.html  cache/manifest.json
 ├─ 07_qa/ frames/ review.md  metrics.json  video_feel_report.json  production_report.md  review_receipt.md  scene_cuts.json  ocr_readability.json  render_trace.json  anti_ppt_audit.json
