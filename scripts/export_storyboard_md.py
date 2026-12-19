@@ -136,6 +136,8 @@ def export_md(storyboard, source_name="storyboard.json"):
         out.append("  - 主体动作：%s ｜ 背景运动：%s\n" % (fmt(s.get("subject_action")), fmt(s.get("bg_motion"))))
         out.append("  - 观众先看哪里：%s ｜ 焦点：%s ｜ 文字角色：%s\n" % (fmt(s.get("gaze_target")), fmt(s.get("focus")), fmt(s.get("text_role"))))
         out.append("  - 镜头运动：%s ｜ 焦段：%s ｜ 光影：%s\n" % (fmt(s.get("camera_move")), fmt(s.get("lens")), fmt(s.get("lighting"))))
+        out.append("  - 光线时间：%s\n" % fmt(s.get("light_time")))
+        out.append("  - 细节清单：%s\n" % fmt(s.get("detail_notes")))
         out.append("  - 空间层次（depth_layers）：%s\n" % fmt(s.get("depth_layers")))
         out.append("- **动效编排**\n")
         out.append("  - 动词：%s\n" % fmt(s.get("motion_verbs")))
