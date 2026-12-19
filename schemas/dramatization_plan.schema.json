@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/xumu-vibe-video-workflow/schemas/dramatization_plan.schema.json",
+  "$id": "https://example.org/xumu-vibe-video-creation-workflow/schemas/dramatization_plan.schema.json",
   "title": "Dramatization Plan（故事被演在画面里的戏剧动作计划）",
   "type": "object",
   "required": ["schema_version", "story_premise", "protagonist", "stakes", "rule", "beats", "scenes"],

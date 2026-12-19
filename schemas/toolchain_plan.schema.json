@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/xumu-vibe-video-workflow/schemas/toolchain_plan.schema.json",
+  "$id": "https://example.org/xumu-vibe-video-creation-workflow/schemas/toolchain_plan.schema.json",
   "title": "Toolchain Plan（阶段 4 按场景选择引擎/工具链与每镜路由）",
   "type": "object",
   "required": [

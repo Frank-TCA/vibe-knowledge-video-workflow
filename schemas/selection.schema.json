@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/xumu-vibe-video-workflow/schemas/selection.schema.json",
+  "$id": "https://example.org/xumu-vibe-video-creation-workflow/schemas/selection.schema.json",
   "title": "Stage-4 Selection Scoring（组件选型六维评分记录）",
   "type": "object",
   "required": ["need_id", "scoring_scale", "dimension_max", "candidates", "primary_id"],

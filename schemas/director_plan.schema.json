@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/xumu-vibe-video-workflow/schemas/director_plan.schema.json",
+  "$id": "https://example.org/xumu-vibe-video-creation-workflow/schemas/director_plan.schema.json",
   "title": "Director Plan（阶段 3 故事导演组自动决策）",
   "type": "object",
   "required": [

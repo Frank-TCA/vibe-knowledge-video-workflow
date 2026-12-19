@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.6.0**。
 
+## [Unreleased] - 2026-12-19（品牌统一改名：叙幕Vibe视频创作工作流）
+
+### 变更
+
+- 工作流中文名统一为 **「叙幕Vibe视频创作工作流」**；英文标识/Skill/仓库 slug 改为 **`xumu-vibe-video-creation-workflow`**。
+- 根目录规范文档改为 `叙幕Vibe视频创作工作流.md`；Skill 名称、GitHub 仓库名与本地目录、README、CITATION、AGENTS 指引、schema `$id`、脚本与参考清单链接全部同步。
+- 原「Vibe知识大赏」作为赛事/话题/发布规范及参考清单专名保留。
+
 ## [Unreleased] - 2026-12-19（电影感画面升级）
 
 ### 新增
@@ -16,8 +24,8 @@
 
 ### 变更
 
-- 工作流统一更名为 **「叙幕Vibe视频工作流」**（英文标识 `xumu-vibe-video-workflow`）。
-- 根目录规范文档改为 `叙幕Vibe视频工作流.md`；Skill 名称、GitHub 仓库名与本地目录、README、CITATION、AGENTS 指引、schema `$id` 与工具脚本路径同步更新。
+- 工作流统一更名为 **「叙幕Vibe视频创作工作流」**（英文标识 `xumu-vibe-video-creation-workflow`）。
+- 根目录规范文档改为 `叙幕Vibe视频创作工作流.md`；Skill 名称、GitHub 仓库名与本地目录、README、CITATION、AGENTS 指引、schema `$id` 与工具脚本路径同步更新。
 - 原「Vibe知识大赏」作为赛事/话题/发布规范及《Vibe知识大赏视频创作开源项目参考清单》的专名保留，不改变发布标题前缀与 #vibe知识大赏 话题约定。
 
 ## [v1.6.0] - 2026-12-19
