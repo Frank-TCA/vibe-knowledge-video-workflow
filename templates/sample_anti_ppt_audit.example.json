@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "project": "example",
+  "assessed_at": "2026-12-19",
+  "self_assessed": false,
+  "independent_method": "independent reviewer: 24-frame contact sheet + every boundary frame pair + ffmpeg scene-cut / frame-diff check; no access to generation prompts while scoring",
+  "shot_count": 5,
+  "distinct_layout_count": 5,
+  "max_template_share": 0.2,
+  "max_same_layout_run": 1,
+  "pure_text_card_ratio_measured": 0.0,
+  "background_only_motion_ratio": 0.0,
+  "hero_motion_shot_ratio": 0.8,
+  "boundary_visual_match_ratio": 1.0,
+  "depth_layers_measured_avg": 4.0,
+  "scene_cut_checked": true,
+  "downbeat_method": "independent frame-diff + ffmpeg scene detection; each detected cut matched to storyboard change_events (tolerance 1 frame)",
+  "video_feel_score": 86,
+  "verdict": "pass",
+  "notes": "示例数据（sample scope）：用于演示阶段6/关口4样片级反伪PPT审计格式；真实项目必须由独立审片与真实检测产生，不能复制示例数值。",
+  "dramatized_shot_ratio": 1.0,
+  "headline_card_ratio_measured": 0.0,
+  "max_visible_story_event_gap_s": 4.0,
+  "muted_story_pass": true,
+  "scope": "sample",
+  "storyboard_hash": "691648a3526ca4521dbac7c8639833e64ad7ff2573b5c29f0e0af484a60c9462",
+  "render_trace_hash": "f11ba885663432ea0271f3e75d03e234cbc8d1d727440793e657bd9752e32cc2",
+  "scene_cuts_file": "07_qa/scene_cuts.json",
+  "scene_cuts_hash": "00d45c9b7d2bac12ebf40a29436c7315bb3e8aa3c4877a8ebee93b362b973635",
+  "independent_review": {
+    "reviewer_id": "reviewer-2",
+    "reviewer_role": "independent_editor",
+    "blind_to_author": true,
+    "method": "24-frame contact sheet + every boundary frame pair + independent ffmpeg scene-cut/frame-diff; reviewer did not read generation prompts before scoring",
+    "artifact_path": "07_qa/independent_review.md"
+  },
+  "muted_review": {
+    "mode": "muted",
+    "retell": "静音观看后可复述：晶体裂开→三栏数据→三层机制→聚合结论→印记回扣。",
+    "understanding_passed": true,
+    "artifact_path": "07_qa/muted_retell.md"
+  }
+}

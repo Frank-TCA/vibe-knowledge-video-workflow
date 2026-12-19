@@ -31,12 +31,13 @@ REQUIRED = [
     "templates/beatgrid.example.json", "templates/director_plan.example.json",
     "templates/toolchain_plan.example.json", "templates/storyboard.example.json",
     "templates/storyboard.example.md", "templates/continuity_matrix.example.json", "templates/dramatization_plan.example.json", "templates/reference_scan_stage0.example.json", "templates/experiments.example.json",
+    "templates/story_actions.example.json", "templates/toolchain_preflight.example.json", "templates/sample_anti_ppt_audit.example.json", "templates/sample_render_trace.example.json", "templates/scene_cuts.example.json",
     "templates/render_trace.example.json", "templates/anti_ppt_audit.example.json",
     "templates/selection/needs.example.md", "templates/selection/candidates.example.json",
     "templates/selection/scoring.example.json", "templates/selection/chosen_assets.example.json",
     "templates/selection/scan_coverage.example.json",
     "scripts/check_beatgrid.py", "scripts/check_director_plan.py", "scripts/check_toolchain_plan.py",
-    "scripts/check_storyboard.py", "scripts/check_storyboard_md.py", "scripts/check_dramatization.py", "scripts/check_reference_scan.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py", "scripts/check_anti_ppt.py",
+    "scripts/check_storyboard.py", "scripts/check_storyboard_md.py", "scripts/check_dramatization.py", "scripts/check_reference_scan.py", "scripts/check_story_actions.py", "scripts/check_toolchain_preflight.py", "scripts/check_project_bundle.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py", "scripts/check_anti_ppt.py",
 ]
 
 
@@ -77,7 +78,8 @@ def main():
                                     "Canvas 2D", "Canvas 2.5D", "canvas25d", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py",
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                                     "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py"],
+                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py",
+                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0"],
         "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
                      "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                      "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
@@ -86,7 +88,8 @@ def main():
                                     "Canvas 2D", "Canvas 2.5D", "canvas25d", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py",
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                                     "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py"],
+                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py",
+                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0"],
         "README.md": ["叙事弧线", "七拍", "director_plan", "toolchain_plan", "HyperFrames", "Remotion",
                       "Three.js", "Blender", "downbeat_hit_ratio", "sample_first5", "depth_layers",
                       "memory_symbol", "9 项", "音效", "shot_link", "continuity_matrix", "分镜落盘回执",
@@ -94,7 +97,8 @@ def main():
                       "render_trace.json", "anti_ppt_audit.json", "check_anti_ppt.py", "Canvas 2.5D", "canvas25d",
                       "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                       "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                      "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py", "MIT License"],
+                      "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py", "story_actions.json",
+                      "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "MIT License"],
     }
     for rel, words in checks.items():
         p = ROOT / rel
@@ -124,14 +128,26 @@ def main():
     else:
         errors.append("missing templates/storyboard.example.md")
 
-    # 3c. Markdown table format check for the readable storyboard example (v1.9.1)
+    # 3c. Validator smoke tests on bundled examples (v2.0.0)
     try:
         import subprocess
-        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_storyboard_md.py"), str(ROOT / "templates" / "storyboard.example.md")], capture_output=True, text=True)
-        if r.returncode != 0:
-            errors.append("templates/storyboard.example.md failed Markdown table format check: " + (r.stderr or r.stdout).strip()[:300])
+        T = str(ROOT / "templates")
+        tests = [
+            ("check_storyboard_md", ["scripts/check_storyboard_md.py", T + "/storyboard.example.md"]),
+            ("check_story_actions", ["scripts/check_story_actions.py", T + "/story_actions.example.json"]),
+            ("check_reference_scan(stage0)", ["scripts/check_reference_scan.py", T + "/reference_scan_stage0.example.json"]),
+            ("check_reference_scan(stage4)", ["scripts/check_reference_scan.py", T + "/selection/scan_coverage.example.json"]),
+            ("check_toolchain_preflight", ["scripts/check_toolchain_preflight.py", T + "/toolchain_preflight.example.json", "--storyboard", T + "/storyboard.example.json"]),
+            ("check_dramatization", ["scripts/check_dramatization.py", T + "/dramatization_plan.example.json", "--storyboard", T + "/storyboard.example.json"]),
+            ("check_anti_ppt(full)", ["scripts/check_anti_ppt.py", T + "/anti_ppt_audit.example.json", "--trace", T + "/render_trace.example.json", "--storyboard", T + "/storyboard.example.json", "--dramatization", T + "/dramatization_plan.example.json"]),
+            ("check_anti_ppt(sample)", ["scripts/check_anti_ppt.py", T + "/sample_anti_ppt_audit.example.json", "--trace", T + "/sample_render_trace.example.json", "--storyboard", T + "/storyboard.example.json", "--dramatization", T + "/dramatization_plan.example.json"]),
+        ]
+        for label, args in tests:
+            r = subprocess.run([sys.executable, str(ROOT / args[0])] + args[1:], capture_output=True, text=True)
+            if r.returncode != 0:
+                errors.append("validator smoke test %s failed: %s" % (label, (r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else "rc=%d" % r.returncode))
     except Exception as exc:
-        errors.append("cannot run check_storyboard_md.py: %s" % exc)
+        errors.append("cannot run validator smoke tests: %s" % exc)
 
     # 4. README sanity
     readme = ROOT / "README.md"

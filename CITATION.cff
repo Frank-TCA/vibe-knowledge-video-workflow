@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "如果本工作流对你的创作或研究有帮助，请引用本仓库。"
 title: "叙幕Vibe视频创作工作流"
 type: software
-version: "1.9.1"
+version: "2.0.0"
 date-released: "2026-12-19"
 authors:
   - name: "Frank"

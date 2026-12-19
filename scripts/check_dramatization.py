@@ -18,7 +18,8 @@ from collections import Counter
 BEAT_FUNCTIONS = {"hook", "setup", "escalate", "evidence", "turn", "payoff", "breathe", "callback"}
 TEXT_ROLES = {"keyword", "number", "quote", "subtitle", "label", "cta"}
 DRAM_TYPES = {"physical_action", "object_transformation", "character_action", "spatial_journey", "experiment_demo", "data_physicalization", "metaphor_metamorphosis", "typography_only"}
-BANNED_ACTIONS = {"展示", "说明", "介绍", "呈现", "展示信息", "放大", "滑入", "淡入", "出现文字", "介绍概念"}
+BANNED_ACTIONS = {"展示", "说明", "介绍", "呈现", "展示信息", "放大", "滑入", "淡入", "出现文字", "介绍概念", "讲解", "演示", "说出", "提到", "标题出现", "文字出现", "信息展示", "概念呈现"}
+BANNED_PREFIXES = ("展示", "说明", "介绍", "讲解", "演示", "标题出现", "文字出现", "画面出现文字", "用字幕")
 
 
 def nonempty(v, n=1):
@@ -64,12 +65,12 @@ def validate(plan, storyboard=None):
         types.append(dt)
         va = b.get("visible_action", "")
         if isinstance(va, str):
-            if va.strip() in BANNED_ACTIONS or va.strip().startswith("展示") or va.strip().startswith("说明"):
+            if va.strip() in BANNED_ACTIONS or any(va.strip().startswith(x) for x in BANNED_PREFIXES):
                 errs.append("%s: visible_action must be a visible action/transformation, not generic 展示/说明/放大: %r" % (tag, va))
         if nonempty(b.get("before_state")) and nonempty(b.get("after_state")) and b["before_state"].strip() == b["after_state"].strip():
             errs.append("%s: before_state and after_state must differ" % tag)
         proof = b.get("proof", "")
-        if isinstance(proof, str) and proof.strip() in ("字幕", "旁白", "文字说明", "标题"):
+        if isinstance(proof, str) and proof.strip() in ("字幕", "旁白", "文字说明", "标题", "口播", "关键词", "图表说明"):
             errs.append("%s: proof must be a visible image/action, not only 字幕/旁白" % tag)
         shots = b.get("shots")
         if not isinstance(shots, list) or not shots or any(not nonempty(x) for x in shots):
@@ -101,12 +102,25 @@ def validate(plan, storyboard=None):
             for k in ("scene_id", "beat_ids", "shots", "micro_arc", "question_answered"):
                 if k not in sc:
                     errs.append("%s: missing %s" % (tag, k))
+            for k, n in (("micro_arc", 6), ("question_answered", 3)):
+                if not nonempty(sc.get(k), n):
+                    errs.append("%s: %s must be a meaningful non-empty string" % (tag, k))
             bids = sc.get("beat_ids") if isinstance(sc.get("beat_ids"), list) else []
+            if not bids:
+                errs.append("%s: beat_ids must be a non-empty array" % tag)
             for bid in bids:
                 if bid not in beat_by_id:
                     errs.append("%s: unknown beat_id %r" % (tag, bid))
                 seen_beats.add(bid)
-            for sid in sc.get("shots", []) if isinstance(sc.get("shots"), list) else []:
+            sc_shots = sc.get("shots") if isinstance(sc.get("shots"), list) else []
+            # 3–5 shot micro-scene; the final closing scene may use 2 shots.
+            is_last = (i == len(scenes) - 1)
+            lo = 2 if is_last else 3
+            if len(sc_shots) < lo or len(sc_shots) > 5:
+                errs.append("%s: scene has %d shots; requires %s–5 shots (micro-scene%s)" % (tag, len(sc_shots), "2" if is_last else "3", " / closing scene may use 2" if is_last else ""))
+            for sid in sc_shots:
+                if sid in seen_scene_shots:
+                    errs.append("%s: shot %s is assigned to multiple scenes" % (tag, sid))
                 seen_scene_shots.add(sid)
                 if sid not in all_shots:
                     errs.append("%s: shot %s not mapped to any beat" % (tag, sid))

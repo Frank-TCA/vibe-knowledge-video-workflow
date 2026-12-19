@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "project": "example",
   "assessed_at": "2026-12-19",
   "self_assessed": false,
@@ -10,7 +10,7 @@
   "max_same_layout_run": 1,
   "pure_text_card_ratio_measured": 0.0,
   "background_only_motion_ratio": 0.0,
-  "hero_motion_shot_ratio": 0.6,
+  "hero_motion_shot_ratio": 0.8,
   "boundary_visual_match_ratio": 1.0,
   "depth_layers_measured_avg": 4.0,
   "scene_cut_checked": true,
@@ -21,5 +21,23 @@
   "dramatized_shot_ratio": 1.0,
   "headline_card_ratio_measured": 0.0,
   "max_visible_story_event_gap_s": 4.0,
-  "muted_story_pass": true
+  "muted_story_pass": true,
+  "scope": "full",
+  "storyboard_hash": "691648a3526ca4521dbac7c8639833e64ad7ff2573b5c29f0e0af484a60c9462",
+  "render_trace_hash": "e3f017308cebf5f13f56df74b292582f4115994dceace88e395eb7782179d71d",
+  "scene_cuts_file": "07_qa/scene_cuts.json",
+  "scene_cuts_hash": "00d45c9b7d2bac12ebf40a29436c7315bb3e8aa3c4877a8ebee93b362b973635",
+  "independent_review": {
+    "reviewer_id": "reviewer-2",
+    "reviewer_role": "independent_editor",
+    "blind_to_author": true,
+    "method": "24-frame contact sheet + every boundary frame pair + independent ffmpeg scene-cut/frame-diff; reviewer did not read generation prompts before scoring",
+    "artifact_path": "07_qa/independent_review.md"
+  },
+  "muted_review": {
+    "mode": "muted",
+    "retell": "静音观看后可复述：晶体裂开→三栏数据→三层机制→聚合结论→印记回扣。",
+    "understanding_passed": true,
+    "artifact_path": "07_qa/muted_retell.md"
+  }
 }

@@ -1,0 +1,41 @@
+{
+  "schema_version": "2.0",
+  "project": "example",
+  "stage": "stage0-1",
+  "story_premise": "知识晶体从完整外壳裂开，碎片显形为三栏证据，最后聚合成可带走的印记。",
+  "protagonist": "被封装的知识晶体",
+  "memory_symbol": {
+    "name": "可带走的晶核印记",
+    "initial": "完整外壳包住的暗晶核",
+    "transmutation": "裂开→碎片重排→聚合发光",
+    "return_state": "嵌在结尾金句旁的晶核印记"
+  },
+  "audience_promise": "看懂一个被外壳遮住的知识，最后能复述一句结论并记住一个印记。",
+  "beats": [
+    {"beat_index": 1, "beat_id": "B01", "beat_function": "hook", "actor": "完整知识晶体", "desire": "让内部的证据被看见", "obstacle": "外壳封闭、内部无光", "visible_action": "晶体中央出现裂纹，三块碎片沿裂纹向外翻出", "reaction": "碎片互相推开并漏出金色光粒", "consequence": "外壳破开，证据露到外层空间", "before_state": "完整无光晶体", "after_state": "裂成三块、内部发光", "proof": "可见裂纹、翻出的碎片、漏出的光粒", "visual_type": "object_transformation", "screen_text_role": "keyword"},
+    {"beat_index": 2, "beat_id": "B02", "beat_function": "setup", "actor": "三块碎片", "desire": "重组为可读的结构", "obstacle": "碎片分散且没有支撑", "visible_action": "三块碎片分别下落、吸附到三根透明立柱顶端", "reaction": "立柱从柱顶向下逐段点亮", "consequence": "形成三栏可比较的高度", "before_state": "分散碎片", "after_state": "三根点亮的数据柱", "proof": "碎片运动轨迹、柱体点亮顺序", "visual_type": "data_physicalization", "screen_text_role": "number"},
+    {"beat_index": 3, "beat_id": "B03", "beat_function": "turn", "actor": "三根数据柱", "desire": "露出表面数字背后的机制", "obstacle": "柱体表面只有高度、看不到内部", "visible_action": "柱体外壳旋转剖开，露出三层不同颜色的内部剖面", "reaction": "每层剖面露出时，周围对应标签才亮起", "consequence": "观众看到高度来自三层结构而非单一数字", "before_state": "封闭数据柱", "after_state": "三层剖开结构", "proof": "旋转剖开的剖面、三层分层材质", "visual_type": "object_transformation", "screen_text_role": "keyword"},
+    {"beat_index": 4, "beat_id": "B04", "beat_function": "escalate", "actor": "三层剖面", "desire": "证明缺少任一层都会出问题", "obstacle": "三层看起来各自成立", "visible_action": "中间层被抽走后，整个柱体左右摇晃并出现裂缝", "reaction": "上层向下塌陷，底部光带熄灭", "consequence": "整体的高度与稳定同时消失", "before_state": "三层稳定结构", "after_state": "抽层后开裂倾斜", "proof": "抽离动作、倾斜、裂缝与熄灭光带", "visual_type": "physical_action", "screen_text_role": "label"},
+    {"beat_index": 5, "beat_id": "B05", "beat_function": "evidence", "actor": "倾斜的柱体碎片", "desire": "找出真正承重的那一层", "obstacle": "碎片遮住了受力点", "visible_action": "镜头推近到裂缝，碎片被磁力搬开露出中间层的连接节点", "reaction": "节点受力时发出脉动光", "consequence": "受力点被看见，证据落在画面内", "before_state": "裂缝被碎片遮挡", "after_state": "连接节点暴露并脉动", "proof": "微距裂缝、搬开碎片、节点脉动", "visual_type": "object_transformation", "screen_text_role": "keyword"},
+    {"beat_index": 6, "beat_id": "B06", "beat_function": "payoff", "actor": "三层结构", "desire": "聚合成可记住的结论", "obstacle": "证据仍向三个方向散开", "visible_action": "三层结构向中央卷拢、压缩成一颗高亮晶核", "reaction": "晶核外放一圈冲击波并定格", "consequence": "形成可截图的核心结论与晶核", "before_state": "展开的三层结构", "after_state": "聚合的发光晶核", "proof": "卷拢轨迹、压缩形变、冲击波定格", "visual_type": "metaphor_metamorphosis", "screen_text_role": "number"},
+    {"beat_index": 7, "beat_id": "B07", "beat_function": "callback", "actor": "发光晶核", "desire": "留下可带走的印记", "obstacle": "结尾容易散成口号", "visible_action": "晶核嵌入一张卡片的中心凹槽，外圈金线沿着凹槽闭合", "reaction": "卡片轻轻合上，印记留在画面右下安全区", "consequence": "结尾金句与开头的晶体闭环", "before_state": "悬浮发光晶核", "after_state": "嵌在卡片上的闭合印记", "proof": "嵌入动作、金线闭合、卡片落定", "visual_type": "object_transformation", "screen_text_role": "cta"}
+  ],
+  "director_decision": {
+    "reference_scan_file": "00_brief/reference_scan_stage0.json",
+    "decision": "reference_after_full_scan_self_create",
+    "basis": "全量 340 参考后选择借鉴：用全息透明材质 + 微距裂纹 + 三段光时间；不直接采用任何开源仓库资产，全部用自研 Canvas/Three.js 实现。",
+    "adopted_or_rejected": [
+      {"ref": "VK-320", "decision": "reference_only", "why": "Cinema DNA 仅作镜头/光影灵感，许可未声明，不复制不安装"},
+      {"ref": "VK-325", "decision": "reference_only", "why": "postprocessing 景深处理作为参考；本片先用 Canvas 2.5D 自研分层景深"}
+    ]
+  },
+  "story_quality_flags": {
+    "story_acted_not_told": true,
+    "every_beat_has_visible_action": true,
+    "every_beat_has_state_change": true,
+    "every_beat_has_visible_proof": true,
+    "every_beat_has_consequence": true,
+    "has_story_question_and_answer": true,
+    "has_memory_symbol_three_states": true
+  }
+}

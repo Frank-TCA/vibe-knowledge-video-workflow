@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0",
+  "project": "example",
+  "method": "frame_diff+context_cut",
+  "cuts": [
+    {
+      "from_shot": "S01",
+      "to_shot": "S02",
+      "cut_time": 2.0,
+      "frame_diff": 0.42,
+      "detected": true
+    },
+    {
+      "from_shot": "S02",
+      "to_shot": "S03",
+      "cut_time": 4.0,
+      "frame_diff": 0.38,
+      "detected": true
+    },
+    {
+      "from_shot": "S03",
+      "to_shot": "S04",
+      "cut_time": 6.0,
+      "frame_diff": 0.51,
+      "detected": true
+    },
+    {
+      "from_shot": "S04",
+      "to_shot": "S05",
+      "cut_time": 8.0,
+      "frame_diff": 0.47,
+      "detected": true
+    }
+  ]
+}

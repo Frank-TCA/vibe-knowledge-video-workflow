@@ -1,4 +1,4 @@
-# 叙幕Vibe视频创作工作流（v1.8 · 导演中心制 · 叙事驱动 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT 版）
+# 叙幕Vibe视频创作工作流（v2.0.0 · 导演中心制 / 全量参考 / 故事演出 / 实现一致性硬审计 / 反伪 PPT 版）
 
 > 目标：用户给一段文案 → 先出**以叙事弧线为核心的爆款改写方案**、选定方案并把文案改成**值得被记住的故事** → 视频需求确认 **9 项** → 故事导演设计 + 分镜 + 资产/音频 → **前 5 镜冷开场样片 A/B** → 样片确认（确认后直接进入全片渲染）→ 审片 → 交付 → 发布后复盘。
 >
@@ -14,6 +14,66 @@
 > 7. **多引擎工具链按场景选择（v1.2）**：不在开工时锁死单一引擎。阶段 4 根据每镜的叙事任务、立体/电影感需求、本机工具、许可与成本，在 **HyperFrames（HTML/SVG/GSAP 时间线、动字/图表/2D/2.5D）、Remotion（React 组件复用/复杂 UI）、Three.js（实时 WebGL 3D/2.5D 空间/着色器/相机）、Blender（离线光线追踪/体积光/物理模拟 hero 镜头）** 等之间选择或**混合**（如 HyperFrames 主时间线 + Three.js 嵌入 + Blender 预渲 hero 镜头），写入 `02_story/toolchain_plan.json` 并做对应 proof；工具为叙事/立体/电影感/记忆点服务，不为用工具而用。外部安装/下载/付费/公司许可先取得同意，未就绪走记录的 fallback。
 >
 > 资料清单：本工作流配套的 340 个开源仓库归档（清单 v2.0：VK-001–VK-340，含 34 个 2026-12-18 深度补充；`references/archive/projects.json`）是**导演的参考池**；**阶段0与阶段4必须全量检索与参考（340 全部条目）**；但只作参考，**不要求逐项打分/采用/安装，不作为自动选型或推荐依据**；外部项目许可见 `references/archive/README.md`。默认纯代码 + 本机已装 + CC0/已授权，付费/外部下载/未声明许可须事先取得明确同意。
+
+---
+
+## 〇、v2.0.0 强制升级（实现一致性 / 故事演出 / 反伪 PPT 的硬门槛；与前文冲突处以本节为准）
+
+> 本版是对 v1.9.1 全流程自检后的修复：解决“校验器只证明字段齐全、不能证明成片无 PPT 感/故事真的被演出来”的自证漏洞。
+
+### 0.A 新增/强制的命令与产物
+
+| 阶段 | 必须产物/命令 | 校验器 |
+|---|---|---|
+| 0–1 | **`01_rewrite/story_actions.json`**：七拍每一拍在写文案阶段就结构化出 `actor/desire/obstacle/visible_action/reaction/consequence/before_state→after_state/proof/visual_type/screen_text_role` + `director_decision`（参考扫描依据/采用-优化-自研决定）；通过后才可交改写稿/关口1 | `scripts/check_story_actions.py` |
+| 0 | `00_brief/reference_scan_stage0.json`：全量 340 检索；`reference_hits≥3` 的 VK/名称必须真实存在于归档；每套方案 `per_scheme_refs` 引用必须来自 hits；未完成→方案不合格 | `scripts/check_reference_scan.py` |
+| 3 | **`02_story/toolchain_preflight.json`**：在关口3确认分镜之前做本机/引擎可行性预检，逐镜 `planned_engine/integration_mode/feasibility/risk/fallback_engine`；任何 `proof_needed/blocked/medium/high risk` → `gate3_mode=provisional` 且 `return_to_gate3_if_downgraded=true` | `scripts/check_toolchain_preflight.py --storyboard ...` |
+| 3 | 分镜/演出/可读版：`storyboard.json`、`storyboard.md`（表格格式）、`dramatization_plan.json`（每小场3–5镜，收尾小场可2镜；每beat有可见动作/状态改变/因果）、`story_actions.json`、`toolchain_preflight.json` | `check_storyboard.py`、`check_dramatization.py`、`check_storyboard_md.py`、`check_story_actions.py`、`check_toolchain_preflight.py` |
+| 3 | **关口3前运行**：`python scripts/check_project_bundle.py <project_dir> --stage 3`；未通过不得发《分镜落盘回执》、不得问关口3 | `scripts/check_project_bundle.py` |
+| 4 | `04_assets/selection/scan_coverage.json`：全量 340 + `reference_hits≥3`（VK 校验）+ `director_decision_file` + `reference_basis`；`director_decision.md`（最终采用/优化/自研/弃用/参考依据） | `check_reference_scan.py`、`check_project_bundle.py --stage 4` |
+| 6 | **样片级反伪 PPT 审计（关口4前必做）**：`07_qa/sample_render_trace.json` + `07_qa/sample_anti_ppt_audit.json`（`scope=sample`）；按 v2.0.0 阈值与证据/哈希/独立审片字段审计；未过不得问关口4 | `check_anti_ppt.py ...`、`check_project_bundle.py --stage 6` |
+| 8–9 | 全片 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`（`scope=full`）+ `07_qa/scene_cuts.json` + `07_qa/video_feel_report.json`；全片证据文件必须真实存在、hash 必须匹配；**最终分数只认 `anti_ppt_audit.video_feel_score`**（`video_feel_report` 仅过程稿，且必须一致/可复核） | `check_anti_ppt.py --storyboard ... --dramatization ... --video-feel ... --project-root ...`、`check_project_bundle.py --stage 9` |
+
+### 0.B `render_trace.json` / `anti_ppt_audit.json` v2.0.0 新增硬字段
+
+- `render_trace.scope`：`sample` / `full`，必须与 audit scope 一致
+- `render_trace.storyboard_hash`：**真实 sha256(storyboard.json)**（不是占位）
+- `render_trace.instrumentation`：`{mode, evidence_files[]}`；`mode` 必须写渲染器实际插桩/日志方式；`evidence_files` 必须在 `--project-root` 下存在
+- 逐镜 `renderer_files[]`、`proof_refs[]`、`boundary_link.frames[]` 非空；`--project-root` 下必须真实存在
+- 逐镜 `consumed_fields`（原布尔）之外新增 **`consumed_evidence`** 对象：对 `shot_function / state_change / shot_link / motion_plan / subject_action / dramatization_ref / light_time / detail_notes` 每一项给出“哪个代码/日志消费了它”的非空真实证据
+- 逐镜 `engine_route` 必须在已知引擎集合内；`depth_layers_real ≥3`；`visible_story_event` 不能是“字幕/文字/标题/旁白/口播/纯文字”开头或只复述字幕
+- `anti_ppt_audit` 必须含：
+  - `scope`（sample/full）、`storyboard_hash`（真实）、`render_trace_hash`（真实 sha256(trace)）
+  - `scene_cuts_file` + `scene_cuts_hash`（真实 sha256(scene_cuts.json)）
+  - `independent_review`：`reviewer_id / reviewer_role（不能是 author/self）/ blind_to_author=true / method / artifact_path`（真实证据文件）
+  - `muted_review`：`mode=muted / retell（≥8字） / understanding_passed=true / artifact_path`（真实静音复述证据）
+  - `downbeat_method` 不得是 by construction/自报；`self_assessed=false`；`verdict=pass`
+- **交叉校验**：trace 每镜 `dramatization_ref` 必须在 `dramatization_plan.beats` 中存在，该 shot_id 必须列在对应 beat.shots；trace 与 storyboard 的 `dramatization_ref` 必须一致；不通过则 FAIL
+
+### 0.C v2.0.0 反伪 PPT 阈值（全部比 v1.9 收紧）
+
+| 指标 | v2.0.0 阈值 |
+|---|---:|
+| `distinct_layout_count` | ≥ `min(8, max(4, ceil(shot_count×0.25)))` |
+| `max_template_share` | ≤ 25% |
+| `max_same_layout_run` | ≤ 2 |
+| `pure_text_card_ratio_measured` | ≤ 15% |
+| `headline_card_ratio_measured` | ≤ 12% |
+| `background_only_motion_ratio` | ≤ 20% |
+| `hero_motion_shot_ratio` | ≥ 60% |
+| `boundary_visual_match_ratio` | ≥ 85% |
+| `depth_layers_measured_avg` | ≥ 3.0（且每镜 `depth_layers_real≥3`） |
+| `dramatized_shot_ratio` | ≥ 75% |
+| `max_visible_story_event_gap_s` | ≤ 10s |
+| `video_feel_score` | ≥ 85（唯一终审分数来源=`anti_ppt_audit`；video_feel_report 必须一致） |
+
+### 0.D 运行时强制与回退规则
+
+- 任何关口/回执前必须运行 **`python scripts/check_project_bundle.py <项目目录> --stage 3|4|6|9`**；未通过不得发对应《回执》、不得向用户提问采用/确认、不得解锁下一阶段。
+- 阶段6样片级审计在关口4之前完成；样片审计 FAIL → 回阶段3/4/6修改后重出样片，不得以“用户已确认/先做完全片再说”跳过。
+- 阶段3 `gate3_mode=provisional` 时，用户关口3确认是“基于可行性预检的暂定采用”；阶段4 proof 不达标或引擎/资产 fallback 导致画面表达降级 → **必须回阶段3重新确认分镜**，不得静默换成文字卡。
+- 不在同一会话/同一 AI 内伪造独立审片：`independent_review` 的 reviewer 必须是独立审片者/独立子会话，证据文件落盘；若本机没有独立审片者，必须如实标注未完成并请用户/人工审片，不得填 `self_assessed=false` 冒充独立。
+- 所有评分/阈值是导演自检与硬审计的**质量下限**；导演可基于整体效果提出破格，但破格不得伪造证据/hash/独立审片，且必须获得用户确认；事实、许可/付费、安全、用户关口不可破。
 
 ---
 
@@ -481,7 +541,7 @@
 - `shot_function / state_change / shot_link / motion_plan / subject_action / dramatization_ref / light_time / detail_notes` **必须被实际渲染实现消费**；`visible_story_event` 必须写明本镜实际可见的故事事件，不是文字摘要；如果渲染器只读 `copy_lines/duration/start`，或这些字段只用于写报告，审计直接 FAIL。不得用“已按分镜执行”的口头声明代替实现。
 - 模板/布局审计：`template_id/layout_id` 逐镜可查；`distinct_layout_count ≥ min(6, max(3, ceil(shot_count×0.2)))`；`max_template_share ≤ 35%`；`max_same_layout_run ≤ 2`。同一模板/布局铺满全片、只换文字/数字，不算分镜设计。
 - `07_qa/anti_ppt_audit.json`（必需、独立审计）字段：`self_assessed`（必须 false 才能 pass）、`independent_method`、`shot_count`、`distinct_layout_count`、`max_template_share`、`max_same_layout_run`、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、`depth_layers_measured_avg`、`scene_cut_checked`、`downbeat_method`、`video_feel_score`、`verdict`、`dramatized_shot_ratio`、`headline_card_ratio_measured`、`max_visible_story_event_gap_s`、`muted_story_pass`。
-- 阈值（任一不达标 → 审计 FAIL，回阶段3/4/8 修实现/分镜/引擎）：`pure_text_card_ratio_measured ≤ 0.25`；`background_only_motion_ratio ≤ 0.35`；`hero_motion_shot_ratio ≥ 0.40`；`boundary_visual_match_ratio ≥ 0.70`；`dramatized_shot_ratio ≥ 0.70`；`headline_card_ratio_measured ≤ 0.20`；`max_visible_story_event_gap_s ≤ 12`；`muted_story_pass=true`；`scene_cut_checked=true`；`downbeat_method` 不得只写 `by construction`；`self_assessed=false`；`video_feel_score≥80`。
+- 阈值（任一不达标 → 审计 FAIL，回阶段3/4/8 修实现/分镜/引擎）：`pure_text_card_ratio_measured ≤ 0.25`；`background_only_motion_ratio ≤ 0.35`；`hero_motion_shot_ratio ≥ 0.40`；`boundary_visual_match_ratio ≥ 0.70`；`dramatized_shot_ratio ≥ 0.70`；`headline_card_ratio_measured ≤ 0.20`；`max_visible_story_event_gap_s ≤ 12`；`muted_story_pass=true`；`scene_cut_checked=true`；`downbeat_method` 不得只写 `by construction`；`self_assessed=false`；`video_feel_score≥85`。
 **B. 口径（反作弊）**
 - `depth_layers` 只算真实空间/视差/遮挡/景深/体积光/尺度层次；**CSS radial glow、渐变、粒子底噪、文字投影/光晕不算深度层**；`depth_layers_measured_avg` 按实际可测层数；hero 镜头必须有真实透视/相机运动/遮挡/景深或可测 2.5D 分层运动。
 - `motion_layers` 只算独立可见运动层；**文字淡入/缩放/位移/弹入不算主体状态变化**；背景循环粒子/光晕/扫描线不算 hero 运动；`background_only_motion_ratio` = 只有背景/文字动、主体没有可见状态变化的镜头占比。
@@ -758,8 +818,8 @@
 | **分镜设计强度 / 可读版** | 每镜 `shot_function`、`state_change`（必须 X→Y 可见状态变化）、`visual_intensity` 1–5、具体 `subject_action`；连续 3 镜 shot_function/visual_intensity 不得全同；连续 3 镜不得全为 setup/evidence；每 3 镜小段有升级/转折/峰值/留白；非文字主视觉+主动作+空间层次三者成立，禁止“标题+静态配图+字幕淡入”常态；**必须同时交 `storyboard.md`（由 storyboard.json 派生、用户可读），JSON 修改后重新生成，md/json 版本一致，关口3 回执同时报两者绝对路径** | `storyboard.shot_function/state_change/visual_intensity` + 抽帧/审片 |
 | **镜头缝合 / 连续性** | 每对相邻镜有 `shot_link` 且 `to_shot` 链完整；每对至少 1 视觉/动作锚点 + 1 声音/叙事锚点；`carried_anchor`/`sound_bridge` 非空；每对 `link_strength≥3`、全片平均≥4.0；连续 3 切点不得同 primary_link；全片≥4 种 primary_link；每个 `visual_peak` 入点用视觉/动作主链且强度≥4；`continuity_matrix.json` pair_pass_ratio=100%；完整规则见 6.2.1 | `continuity_matrix.json` + storyboard `shot_link` + 抽帧/静音审 |
 | **电影感画面（大远景/贴身细节/光时间）** | 阶段0每套方案有大远景建立 + 贴身特写/微距细节 + 光线时间线 + 关键镜头≥3类细节 + ≥3项开源参考资产；阶段3 storyboard 至少1个大远景/远景/全景 + 至少1个特写/微距/近景，`light_time` 至少2种且随时间变化，每镜 `detail_notes≥3`；渲染必须消费 `light_time`/`detail_notes`；无光变/只有静态光晕或只有中景文字卡 → 不得推荐/不得过关 | `rewrite`/`storyboard.light_time/detail_notes/shot_size` + `check_storyboard.py` + 抽帧审片 |
-| **故事被演在画面里** | 阶段3必须先写 `02_story/dramatization_plan.json`（`rule=show_dont_tell`；每 beat 有 actor/desire/obstacle/visible_action/reaction/consequence/before→after/proof；dramatized beat ratio≥70%；连续 typography_only≤1；前3 beat 不全为 typography_only；3–5镜小场覆盖全部 beats/shots；每镜 `dramatization_ref` 对应 beat）；`muted_story_pass=true`、`dramatized_shot_ratio≥70%`、`headline_card_ratio_measured≤20%`、`max_visible_story_event_gap_s≤12s`；详见 6.2.-1/7.2 | `dramatization_plan.json` + storyboard `dramatization_ref` + `check_dramatization.py` + `check_storyboard_md.py` 通过 + 静音复述/抽帧 |
-| **反伪 PPT / 实现一致性** | 阶段8输出 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`；`shot_function/state_change/shot_link/motion_plan/subject_action` 被实际渲染消费（不是只写 JSON）；`distinct_layout_count≥min(6,max(3,ceil(shot_count×0.2)))`、`max_template_share≤35%`、`max_same_layout_run≤2`；`pure_text_card_ratio_measured≤25%`、`background_only_motion_ratio≤35%`、`hero_motion_shot_ratio≥40%`、`boundary_visual_match_ratio≥70%`、`scene_cut_checked=true`、`downbeat_method` 非 `by construction`、`self_assessed=false`、`video_feel_score≥80`；详见 7.2 | `render_trace.json`+`anti_ppt_audit.json`+独立审片/切点/抽帧 |
+| **故事被演在画面里** | 阶段3必须先写 `02_story/dramatization_plan.json`（`rule=show_dont_tell`；每 beat 有 actor/desire/obstacle/visible_action/reaction/consequence/before→after/proof；dramatized beat ratio≥70%；连续 typography_only≤1；前3 beat 不全为 typography_only；3–5镜小场覆盖全部 beats/shots；每镜 `dramatization_ref` 对应 beat）；`muted_story_pass=true`、`dramatized_shot_ratio≥75%`、`headline_card_ratio_measured≤12%`、`max_visible_story_event_gap_s≤10s`；详见 6.2.-1/7.2 | `dramatization_plan.json` + storyboard `dramatization_ref` + `check_dramatization.py` + `check_storyboard_md.py` 通过 + 静音复述/抽帧 |
+| **反伪 PPT / 实现一致性** | 阶段8输出 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`；`shot_function/state_change/shot_link/motion_plan/subject_action` 被实际渲染消费（不是只写 JSON）；`distinct_layout_count≥min(8,max(4,ceil(shot_count×0.25)))`、`max_template_share≤25%`、`max_same_layout_run≤2`；`pure_text_card_ratio_measured≤15%`、`background_only_motion_ratio≤20%`、`hero_motion_shot_ratio≥60%`、`boundary_visual_match_ratio≥85%`、`scene_cut_checked=true`、`downbeat_method` 非 `by construction`、`self_assessed=false`、`video_feel_score≥85`；详见 7.2 | `render_trace.json`+`anti_ppt_audit.json`+独立审片/切点/抽帧 |
 | **工具链 / 引擎路由** | 阶段4 必须写 `toolchain_plan.json`：master_engine、每镜 shot_routes（engine/integration_mode/purpose/fallback）、local_probe、许可/授权批准、decision_basis；按实际场景选择 HyperFrames/Remotion/Three.js/Blender 或其混合（允许嵌入/预渲），不强制单一引擎、不为用工具而用；关键路线已做 proof 且至少覆盖最复杂 hero/3D/仿真镜头；缺工具/付费/公司授权（尤其 Remotion >3人公司）须先获批，否则走 fallback；混合路线统一帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本进入缓存依赖，路线变更重出受影响样片；实际路线/fallback 记录进 `production_report.md` | `toolchain_plan.json` + `production_report.md` + 抽帧/渲染记录 |
 | 发布 | 主片 + 竖屏 + 封面 + 标题（以“Vibe知识大赏”开头）+ 话题 #vibe知识大赏 @抖音科技 |
 

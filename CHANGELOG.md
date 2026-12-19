@@ -2,6 +2,23 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.7.0**。
 
+## [v2.0.0] - 2026-12-19
+
+**实现一致性硬审计 + 故事演出前置 + 运行时 bundle 强制：从自填 JSON 合规升级到真实证据/哈希/交叉校验。**
+
+### 修复自检问题
+
+- **故事演出前置（阶段0–1）**：新增 `01_rewrite/story_actions.json`（七拍每拍 actor/desire/obstacle/visible_action/reaction/consequence/before→after/proof/visual_type/screen_text_role + director_decision）与 `scripts/check_story_actions.py`，不再等到阶段3才补演出结构。
+- **全量参考质量校验**：`check_reference_scan.py` 校验 `reference_hits` 的 VK id/name 真实存在于归档、`per_scheme_refs` 必须来自 hits；阶段4 `scan_coverage.json` 新增 `reference_hits≥3` + `director_decision_file` + `reference_basis`。
+- **分镜前技术可行性预检**：新增 `02_story/toolchain_preflight.json` + `scripts/check_toolchain_preflight.py`；任何 proof_needed/blocked/medium/high risk → gate3_mode=provisional，且 fallback/降级改变画面表达必须回关口3。
+- **dramatization 校验增强**：scenes 每场 3–5 镜（收尾小场可2镜）、禁止跨场重复 shot、可见动作/证据禁用词扩展。
+- **样片级反伪 PPT 审计前置**：阶段6关口4前必须交 `07_qa/sample_render_trace.json` + `07_qa/sample_anti_ppt_audit.json`（scope=sample）并通过 `check_anti_ppt.py`；不再是全片渲染后才审计。
+- **render_trace v2**：真实 `storyboard_hash`、`instrumentation{mode,evidence_files}`、每镜 `consumed_evidence`、非空 renderer_files/proof_refs/boundary_link.frames、已知 engine_route、每镜 depth_layers_real≥3；与 storyboard/dramatization 交叉校验 dramatization_ref/shot_id/visible_story_event。
+- **anti_ppt_audit v2**：真实 `storyboard_hash`、`render_trace_hash`、`scene_cuts_file/hash`；`independent_review` 与 `muted_review` 结构化证据；`--project-root` 下所有证据文件必须存在、hash 必须匹配；`--video-feel` 统一分数与报告（只认 audit.video_feel_score）。
+- **阈值收紧（P2）**：distinct_layout_count≥min(8,max(4,ceil(shot_count×0.25)))、max_template_share≤25%、pure_text_card≤15%、headline_card≤12%、background_only≤20%、hero_motion≥60%、boundary_match≥85%、depth_layers_measured_avg≥3.0、dramatized_shot_ratio≥75%、max_visible_story_event_gap_s≤10s、video_feel_score≥85。
+- **运行时 bundle 强制**：新增 `scripts/check_project_bundle.py <project> --stage 3|4|6|9`，关口/回执前必须通过；未通过不得发回执/问采用/解锁下一阶段；并核对 storyboard.md 覆盖全部 shot_id。
+- 新增模板：`story_actions.example.json`、`toolchain_preflight.example.json`、`sample_anti_ppt_audit.example.json`、`sample_render_trace.example.json`、`scene_cuts.example.json`；`check_repo.py` 接入新校验器与示例测试；README/SKILL/AGENTS/canonical workflow 同步。
+
 ## [v1.9.1] - 2026-12-19
 
 **storyboard.md 格式硬校验：杜绝 Markdown 表格被空行切断。**

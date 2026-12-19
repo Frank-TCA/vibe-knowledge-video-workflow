@@ -47,5 +47,28 @@
   "excluded_reasons": {
     "C03": "license unverified（未声明）— 仅候选，不入成片"
   },
-  "coverage_note": "示例数据演示台账格式；实际项目须由全量 340 仓检索日志/脚本生成，不得把只查常用库写成全量已扫描。"
+  "coverage_note": "全量 340 仓检索/参考台账；不是只看常用库。reference_hits 仅记录被参考的项目，不要求采用/安装/评分。",
+  "reference_hits": [
+    {
+      "id": "VK-320",
+      "name": "dacnay816y62-hub/cinema-dna-21x9x3",
+      "reference_type": "inspiration",
+      "used_for": "大远景/光影/镜头语言参考（仅参考，不采用）"
+    },
+    {
+      "id": "VK-322",
+      "name": "X-RayLuan/awesome-opus-5-5-video-prompts",
+      "reference_type": "reference_only",
+      "used_for": "大远景/光时间提示词灵感"
+    },
+    {
+      "id": "VK-325",
+      "name": "pmndrs/postprocessing",
+      "reference_type": "candidate_to_adapt",
+      "used_for": "景深/质感后期参考，是否采用由导演决定"
+    }
+  ],
+  "director_decision_file": "04_assets/selection/director_decision.md",
+  "reference_basis": "全量 340 检索后，参考 Cinema DNA 的宽银幕/光影、awesome prompts 的光时间结构、postprocessing 的景深思路；最终由导演决定自研 Canvas 2.5D 实现，不强制采用任何仓库。",
+  "stage": "stage4"
 }

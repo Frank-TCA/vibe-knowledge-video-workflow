@@ -2,7 +2,7 @@
 
 > **v1.6 · 叙事驱动 / 电影感 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT / 340 仓参考库版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
 
-[![version](https://img.shields.io/badge/version-v1.9.1-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-v2.0.0-blue.svg)](#版本)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 本项目是一套可被 **DeepSeek Harness（DSH）** 直接加载的 Skill，也是可独立阅读、可验证的视频创作生产规范。它不是“模板合集”，而是把**叙事弧线、故事母题、导演镜头语言、声音设计、导演主导的参考资产判断（开源仅参考）、确定性验收**串成一条可审计的生产线。
@@ -47,6 +47,56 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 - **原则**：工具为叙事/强立体/电影感/记忆点/爆款服务，不为用工具而用——简单 2D/图表不强行上 3D，重 3D/光影/仿真不硬用 2D 糊弄。
 
 ---
+
+## 最新调整：v2.0.0 实现一致性硬审计 + 故事演出前置
+
+这一版直接修复上一轮自检列出的 P0/P1/P2 问题：**从“自填 JSON 合规”升级为“真实文件/哈希/插桩证据/交叉校验/运行时 bundle 强制”**。
+
+### 新增硬门槛
+
+| 阶段 | 新产物 | 强制校验 |
+|---|---|---|
+| 0–1 | `01_rewrite/story_actions.json`（七拍每拍 actor/desire/obstacle/visible_action/reaction/consequence/before→after/proof/visual_type/screen_text_role + director_decision） | `scripts/check_story_actions.py` |
+| 0 | `reference_scan_stage0.json` 的 VK/name 必须真实存在于归档，per_scheme_refs 必须来自 reference_hits | `scripts/check_reference_scan.py` |
+| 3 | `02_story/toolchain_preflight.json`（逐镜技术可行性预检；proof_needed/blocked/medium/high risk → `gate3_mode=provisional` + `return_to_gate3_if_downgraded=true`） | `scripts/check_toolchain_preflight.py --storyboard ...` |
+| 4 | `scan_coverage.json` 必须含 `reference_hits≥3`（VK 校验）+ `director_decision_file` + `reference_basis` | `scripts/check_reference_scan.py` |
+| 6（关口4前） | **样片级反伪 PPT 审计**：`07_qa/sample_render_trace.json` + `07_qa/sample_anti_ppt_audit.json`（scope=sample） | `scripts/check_anti_ppt.py` |
+| 8–9 | `render_trace.json` v2 证据（真实 `storyboard_hash`、`instrumentation{mode,evidence_files}`、逐镜 `consumed_evidence`、真实 renderer/proof/frames）；`anti_ppt_audit.json` 必须有真实 hash、`scene_cuts`、`independent_review`、`muted_review` | `check_anti_ppt.py ... --dramatization ... --video-feel ... --project-root ...` |
+
+### 运行时唯一入口
+
+每个关口/回执前必须运行：
+
+```bash
+python scripts/check_project_bundle.py <project_dir> --stage 3   # 关口3前（分镜锁定）
+python scripts/check_project_bundle.py <project_dir> --stage 4   # 阶段4全量参考/导演决策
+python scripts/check_project_bundle.py <project_dir> --stage 6   # 关口4前（样片级审计）
+python scripts/check_project_bundle.py <project_dir> --stage 9   # 关口5前（全片审计）
+```
+
+未通过不得发对应回执、不得提问采用/确认、不得解锁下一阶段。
+
+### v2.0.0 阈值收紧
+
+- `distinct_layout_count ≥ min(8, max(4, ceil(shot_count×0.25)))`
+- `max_template_share ≤25%`
+- `max_same_layout_run ≤2`
+- `pure_text_card_ratio_measured ≤15%`
+- `headline_card_ratio_measured ≤12%`
+- `background_only_motion_ratio ≤20%`
+- `hero_motion_shot_ratio ≥60%`
+- `boundary_visual_match_ratio ≥85%`
+- `depth_layers_measured_avg ≥3.0`（每镜 `depth_layers_real≥3`）
+- `dramatized_shot_ratio ≥75%`
+- `max_visible_story_event_gap_s ≤10s`
+- `video_feel_score ≥85`（唯一终审分数来源 = `anti_ppt_audit.video_feel_score`；`video_feel_report` 必须一致）
+
+### 其他
+
+- `dramatization_plan.scenes`：每场 3–5 镜（收尾小场可 2 镜），校验器现在强制；`visible_action` 禁用词扩展，禁止“字幕/口播”充当 proof。
+- `storyboard.md` 仍强制表格连续无空行；`check_project_bundle.py` 还会核对 md 是否覆盖 storyboard.json 的全部 shot_id（防过期/漏镜）。
+- 独立审片：`independent_review` 必须真实独立审片者/独立子会话并落盘证据；不得同一 AI 自评冒充 `self_assessed=false`；无法独立审片须如实标注，不得伪造。
+- 示例：`templates/story_actions.example.json`、`templates/toolchain_preflight.example.json`、`templates/sample_anti_ppt_audit.example.json`、`templates/sample_render_trace.example.json`、`templates/scene_cuts.example.json`。
 
 ## 最新调整：storyboard.md 格式硬校验（v1.9.1）
 
@@ -301,7 +351,7 @@ flowchart TD
 - `director_plan.json`（导演组自动决策，见上）
 - `rhythm_plan.json`：acts / shot_length_targets / energy_curve / visual_peaks / transition_plan / `change_budget[]` / `quiet_downbeats[]`（**每 20–30s 至少 1 个留白重拍**；前 5 镜尽量合计 ≥8.6s）
 - shot-first `storyboard.json`：每镜回答 **六问**（叙事目的 / 观众先看哪里 / 主体动作 / 镜头如何运动+焦段 / 声音如何强化 / 如何接下一镜）；必填 `narrative_purpose, gaze_target, subject_action, depth_layers, lighting, lens, camera_move, narrative_link_to_next, retention_task, memory_point_refs, memory_symbol_ref, change_events ...`
-- **硬校验**：连续 3 镜同景别/同构图失败；全片≥3 种景别/构图；连续固定机位/静态≤1 镜；纯文字卡≤25%（高密≤35%须注明）、连续≤2 镜；每镜运动层≥2、`depth_layers≥3`；`memory_symbol` 至少 3 镜（开头/中段/结尾）；每 30s≥1 hero 镜头；连续平光/无景深/无运动层≤2 镜；每个变化事件=某个 `downbeats[k].time_sec`（±1 帧，100%）
+- **硬校验**：连续 3 镜同景别/同构图失败；全片≥3 种景别/构图；连续固定机位/静态≤1 镜；纯文字卡≤15%（需更多文字须改图形化知识装置并获用户确认）、连续≤2 镜；每镜运动层≥2、`depth_layers≥3`；`memory_symbol` 至少 3 镜（开头/中段/结尾）；每 30s≥1 hero 镜头；连续平光/无景深/无运动层≤2 镜；每个变化事件=某个 `downbeats[k].time_sec`（±1 帧，100%）
 - `hook_variants.json`：钩子 A/B 各前 5 镜完整覆盖字段，均过校验
 - `look_kit.md` + **必做四段 animatic**（开场前 5 镜 / 首高潮 / 中段 5–8s / 收尾；不新增人工关口）
 
@@ -456,8 +506,8 @@ project-<slug>/
 
 ## 版本
 
-- 当前版本：**v1.9.1**（2026-12-19）
-- 上一版本：v1.9.0（全量检索参考硬要求 + 导演最终决定；2026-12-19）；v1.8.0（导演中心制；2026-12-19）；v1.7.0（电影感画面升级 / 品牌统一改名；2026-12-19）；v1.6.0（Canvas 2.5D / 故事演出层 / 反伪 PPT 审计；2026-12-19）；v1.4.0（分镜设计强度/连续性 + 音效确认 + 落盘回执；2026-12-18）；v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
+- 当前版本：**v2.0.0**（2026-12-19）
+- 上一版本：v1.9.1（storyboard.md 格式硬校验；2026-12-19）；v1.9.0（全量检索参考硬要求 + 导演最终决定；2026-12-19）；v1.8.0（导演中心制；2026-12-19）；v1.7.0（电影感画面升级 / 品牌统一改名；2026-12-19）；v1.6.0（Canvas 2.5D / 故事演出层 / 反伪 PPT 审计；2026-12-19）；v1.4.0（分镜设计强度/连续性 + 音效确认 + 落盘回执；2026-12-18）；v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
 - 详细变更：[CHANGELOG.md](CHANGELOG.md)
 
 ## 贡献与许可

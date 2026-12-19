@@ -1,0 +1,268 @@
+{
+  "schema_version": "2.0",
+  "project": "example",
+  "storyboard": "02_story/storyboard.json",
+  "storyboard_hash": "691648a3526ca4521dbac7c8639833e64ad7ff2573b5c29f0e0af484a60c9462",
+  "generated_by": "06_video build script (example)",
+  "shots": [
+    {
+      "shot_id": "S01",
+      "template_id": "tpl_crystal_crack",
+      "layout_id": "layout_center_crystal",
+      "engine_route": "canvas2d",
+      "renderer_files": [
+        "06_video/compositions/S01.html"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 2,
+      "background_motion_layers": 1,
+      "depth_layers_real": 4,
+      "text_area_ratio": 0.16,
+      "boundary_link": {
+        "to_shot": "S02",
+        "primary": "shape_match",
+        "frames": [
+          "07_qa/frames/S01_2.000.png",
+          "07_qa/frames/S02_0.000.png"
+        ],
+        "evidence": "裂开的三块碎片形状/位置在 S02 三根柱中延续"
+      },
+      "proof_refs": [
+        "proof/S01_2s.mp4"
+      ],
+      "dramatization_ref": "B01",
+      "visible_story_event": "完整晶体在中心裂开，三块碎片旋转弹出并外溢粒子",
+      "scope": "sample",
+      "consumed_evidence": {
+        "shot_function": "06_video/render_S01.js reads storyboard.shot_function and applies it to shot S01 (runtime log line 1)",
+        "state_change": "06_video/render_S01.js reads storyboard.state_change and applies it to shot S01 (runtime log line 1)",
+        "shot_link": "06_video/render_S01.js reads storyboard.shot_link and applies it to shot S01 (runtime log line 1)",
+        "motion_plan": "06_video/render_S01.js reads storyboard.motion_plan and applies it to shot S01 (runtime log line 1)",
+        "subject_action": "06_video/render_S01.js reads storyboard.subject_action and applies it to shot S01 (runtime log line 1)",
+        "dramatization_ref": "06_video/render_S01.js reads storyboard.dramatization_ref and applies it to shot S01 (runtime log line 1)",
+        "light_time": "06_video/render_S01.js reads storyboard.light_time and applies it to shot S01 (runtime log line 1)",
+        "detail_notes": "06_video/render_S01.js reads storyboard.detail_notes and applies it to shot S01 (runtime log line 1)"
+      }
+    },
+    {
+      "shot_id": "S02",
+      "template_id": "tpl_data_columns",
+      "layout_id": "layout_left_third_columns",
+      "engine_route": "canvas2d",
+      "renderer_files": [
+        "06_video/compositions/S02.html"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 2,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.14,
+      "boundary_link": {
+        "to_shot": "S03",
+        "primary": "motion_match",
+        "frames": [
+          "07_qa/frames/S02_2.000.png",
+          "07_qa/frames/S03_0.000.png"
+        ],
+        "evidence": "柱体向上生长，切入 S03 的三层结构并沿同方向展开"
+      },
+      "proof_refs": [
+        "proof/S02_2s.mp4"
+      ],
+      "dramatization_ref": "B02",
+      "visible_story_event": "三块碎片吸附成三根数据柱并向上生长，数字随柱高滚动",
+      "scope": "sample",
+      "consumed_evidence": {
+        "shot_function": "06_video/render_S02.js reads storyboard.shot_function and applies it to shot S02 (runtime log line 2)",
+        "state_change": "06_video/render_S02.js reads storyboard.state_change and applies it to shot S02 (runtime log line 2)",
+        "shot_link": "06_video/render_S02.js reads storyboard.shot_link and applies it to shot S02 (runtime log line 2)",
+        "motion_plan": "06_video/render_S02.js reads storyboard.motion_plan and applies it to shot S02 (runtime log line 2)",
+        "subject_action": "06_video/render_S02.js reads storyboard.subject_action and applies it to shot S02 (runtime log line 2)",
+        "dramatization_ref": "06_video/render_S02.js reads storyboard.dramatization_ref and applies it to shot S02 (runtime log line 2)",
+        "light_time": "06_video/render_S02.js reads storyboard.light_time and applies it to shot S02 (runtime log line 2)",
+        "detail_notes": "06_video/render_S02.js reads storyboard.detail_notes and applies it to shot S02 (runtime log line 2)"
+      }
+    },
+    {
+      "shot_id": "S03",
+      "template_id": "tpl_three_layers",
+      "layout_id": "layout_diagonal_layers",
+      "engine_route": "webgl",
+      "renderer_files": [
+        "06_video/compositions/S03.html"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 2,
+      "background_motion_layers": 1,
+      "depth_layers_real": 4,
+      "text_area_ratio": 0.12,
+      "boundary_link": {
+        "to_shot": "S04",
+        "primary": "action_match",
+        "frames": [
+          "07_qa/frames/S03_2.000.png",
+          "07_qa/frames/S04_0.000.png"
+        ],
+        "evidence": "拆解动作收束到中心光点，S04 从同一光点开始聚合"
+      },
+      "proof_refs": [
+        "proof/S03_2s.mp4"
+      ],
+      "dramatization_ref": "B03",
+      "visible_story_event": "三根数据柱拆解成三层结构，逐层点亮露出内部机制",
+      "scope": "sample",
+      "consumed_evidence": {
+        "shot_function": "06_video/render_S03.js reads storyboard.shot_function and applies it to shot S03 (runtime log line 3)",
+        "state_change": "06_video/render_S03.js reads storyboard.state_change and applies it to shot S03 (runtime log line 3)",
+        "shot_link": "06_video/render_S03.js reads storyboard.shot_link and applies it to shot S03 (runtime log line 3)",
+        "motion_plan": "06_video/render_S03.js reads storyboard.motion_plan and applies it to shot S03 (runtime log line 3)",
+        "subject_action": "06_video/render_S03.js reads storyboard.subject_action and applies it to shot S03 (runtime log line 3)",
+        "dramatization_ref": "06_video/render_S03.js reads storyboard.dramatization_ref and applies it to shot S03 (runtime log line 3)",
+        "light_time": "06_video/render_S03.js reads storyboard.light_time and applies it to shot S03 (runtime log line 3)",
+        "detail_notes": "06_video/render_S03.js reads storyboard.detail_notes and applies it to shot S03 (runtime log line 3)"
+      }
+    },
+    {
+      "shot_id": "S04",
+      "template_id": "tpl_converge_core",
+      "layout_id": "layout_center_core_pulse",
+      "engine_route": "webgl",
+      "renderer_files": [
+        "06_video/compositions/S04.html"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 3,
+      "background_motion_layers": 1,
+      "depth_layers_real": 5,
+      "text_area_ratio": 0.1,
+      "boundary_link": {
+        "to_shot": "S05",
+        "primary": "object_match",
+        "frames": [
+          "07_qa/frames/S04_2.000.png",
+          "07_qa/frames/S05_0.000.png"
+        ],
+        "evidence": "爆出的高亮光点变为 S05 的闭合签名印记"
+      },
+      "proof_refs": [
+        "proof/S04_2s.mp4"
+      ],
+      "dramatization_ref": "B04",
+      "visible_story_event": "三层结构向中心聚合，爆成高亮光点与关键数字",
+      "scope": "sample",
+      "consumed_evidence": {
+        "shot_function": "06_video/render_S04.js reads storyboard.shot_function and applies it to shot S04 (runtime log line 4)",
+        "state_change": "06_video/render_S04.js reads storyboard.state_change and applies it to shot S04 (runtime log line 4)",
+        "shot_link": "06_video/render_S04.js reads storyboard.shot_link and applies it to shot S04 (runtime log line 4)",
+        "motion_plan": "06_video/render_S04.js reads storyboard.motion_plan and applies it to shot S04 (runtime log line 4)",
+        "subject_action": "06_video/render_S04.js reads storyboard.subject_action and applies it to shot S04 (runtime log line 4)",
+        "dramatization_ref": "06_video/render_S04.js reads storyboard.dramatization_ref and applies it to shot S04 (runtime log line 4)",
+        "light_time": "06_video/render_S04.js reads storyboard.light_time and applies it to shot S04 (runtime log line 4)",
+        "detail_notes": "06_video/render_S04.js reads storyboard.detail_notes and applies it to shot S04 (runtime log line 4)"
+      }
+    },
+    {
+      "shot_id": "S05",
+      "template_id": "tpl_signature_seal",
+      "layout_id": "layout_center_seal",
+      "engine_route": "canvas2d",
+      "renderer_files": [
+        "06_video/compositions/S05.html"
+      ],
+      "consumed_fields": {
+        "shot_function": true,
+        "state_change": true,
+        "shot_link": true,
+        "motion_plan": true,
+        "subject_action": true,
+        "depth_layers": true,
+        "dramatization_ref": true,
+        "light_time": true,
+        "detail_notes": true
+      },
+      "subject_motion_layers": 1,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.18,
+      "boundary_link": {
+        "to_shot": null,
+        "primary": "none",
+        "frames": [],
+        "evidence": "片尾收束"
+      },
+      "proof_refs": [
+        "proof/S05_2s.mp4"
+      ],
+      "dramatization_ref": "B05",
+      "visible_story_event": "高亮光点闭合为签名印记，落下回扣金句与 CTA",
+      "scope": "sample",
+      "consumed_evidence": {
+        "shot_function": "06_video/render_S05.js reads storyboard.shot_function and applies it to shot S05 (runtime log line 5)",
+        "state_change": "06_video/render_S05.js reads storyboard.state_change and applies it to shot S05 (runtime log line 5)",
+        "shot_link": "06_video/render_S05.js reads storyboard.shot_link and applies it to shot S05 (runtime log line 5)",
+        "motion_plan": "06_video/render_S05.js reads storyboard.motion_plan and applies it to shot S05 (runtime log line 5)",
+        "subject_action": "06_video/render_S05.js reads storyboard.subject_action and applies it to shot S05 (runtime log line 5)",
+        "dramatization_ref": "06_video/render_S05.js reads storyboard.dramatization_ref and applies it to shot S05 (runtime log line 5)",
+        "light_time": "06_video/render_S05.js reads storyboard.light_time and applies it to shot S05 (runtime log line 5)",
+        "detail_notes": "06_video/render_S05.js reads storyboard.detail_notes and applies it to shot S05 (runtime log line 5)"
+      }
+    }
+  ],
+  "scope": "sample",
+  "instrumentation": {
+    "mode": "code_instrumented_runtime_log",
+    "evidence_files": [
+      "07_qa/renderer_instrumentation.log"
+    ],
+    "fields": [
+      "shot_function",
+      "state_change",
+      "shot_link",
+      "motion_plan",
+      "subject_action",
+      "dramatization_ref",
+      "light_time",
+      "detail_notes"
+    ]
+  }
+}
