@@ -1,6 +1,6 @@
 # 第三方项目与商标声明
 
-本仓库（`vibe-knowledge-video-workflow`）采用 MIT License，详见 `LICENSE`。
+本仓库（`xumu-vibe-video-workflow`）采用 MIT License，详见 `LICENSE`。
 
 ## 0. 外部方法论参考（非代码/非素材）
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository sanity checks for vibe-knowledge-video-workflow.
+"""Repository sanity checks for xumu-vibe-video-workflow.
 
 Stdlib only. Verifies expected file set, project archive counts, key topics in
 the docs, and JSON syntax for schemas/templates. It does not replace

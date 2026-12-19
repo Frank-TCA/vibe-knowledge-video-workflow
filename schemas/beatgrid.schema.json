@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/beatgrid.schema.json",
+  "$id": "https://example.org/xumu-vibe-video-workflow/schemas/beatgrid.schema.json",
   "title": "Beatgrid（配乐节拍网格与全部重拍时间表）",
   "type": "object",
   "required": ["bpm", "time_signature", "beats_per_bar", "bar_length_sec", "beats", "downbeats"],

@@ -1,4 +1,4 @@
-# Vibe知识大赏 · 爆款视频创作工作流
+# 叙幕Vibe视频工作流
 
 > **v1.6 · 叙事驱动 / 电影感 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT / 340 仓参考库版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
 
@@ -302,7 +302,7 @@ flowchart TD
 ## 仓库结构
 
 ```text
-vibe-knowledge-video-workflow/
+xumu-vibe-video-workflow/
 ├─ README.md                          # 本文件
 ├─ SKILL.md                           # DSH 可加载 Skill（v1.1）
 ├─ LICENSE / CHANGELOG.md / CONTRIBUTING.md / CODE_OF_CONDUCT.md / SECURITY.md / CITATION.cff
@@ -336,15 +336,15 @@ vibe-knowledge-video-workflow/
 ### 安装 Skill
 
 ```bash
-git clone https://github.com/Frank-TCA/vibe-knowledge-video-workflow ~/.dsh/skills/vibe-knowledge-video-workflow
-# 或把本仓库目录放到 ~/.dsh/skills/vibe-knowledge-video-workflow
+git clone https://github.com/Frank-TCA/xumu-vibe-video-workflow ~/.dsh/skills/xumu-vibe-video-workflow
+# 或把本仓库目录放到 ~/.dsh/skills/xumu-vibe-video-workflow
 ```
 
-Windows：`%USERPROFILE%\.dsh\skills\vibe-knowledge-video-workflow\`。
+Windows：`%USERPROFILE%\.dsh\skills\xumu-vibe-video-workflow\`。
 
 ### 触发
 
-> 用 Vibe知识大赏 工作流，把这段文案做成一条知识短片：`<文案>`。先给我以叙事弧线为核心的爆款改写方案，不要先问视频需求。
+> 用 叙幕Vibe视频工作流，把这段文案做成一条知识短片：`<文案>`。先给我以叙事弧线为核心的爆款改写方案，不要先问视频需求。
 
 ### 模板与校验
 

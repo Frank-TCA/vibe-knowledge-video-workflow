@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/continuity_matrix.schema.json",
+  "$id": "https://example.org/xumu-vibe-video-workflow/schemas/continuity_matrix.schema.json",
   "title": "Continuity Matrix（相邻镜头缝合/连续性矩阵）",
   "type": "object",
   "required": [

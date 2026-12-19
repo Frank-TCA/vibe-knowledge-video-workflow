@@ -1,13 +1,13 @@
 ---
-name: vibe-knowledge-video-workflow
-description: Vibe知识大赏 知识短片/知识视频创作的全流程工作流（v1.6 叙事驱动 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT 版；9项需求含音效；分镜设计强度+shot_link+continuity_matrix+分镜落盘回执+关口3；样片落盘回执+关口4；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow 并写 toolchain_plan.json；接入 dsh-video-storyboard/claude-video-kit/FireRed-OpenStoryline/pmndrs/postprocessing/PySceneDetect/PaddleOCR 等）。用户给文案要做知识短片、知识动画、科普视频、Vibe知识大赏 风格成片，或说“按 Vibe知识大赏 工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
+name: xumu-vibe-video-workflow
+description: 叙幕Vibe视频工作流（v1.6 叙事驱动 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT 版；9项需求含音效；分镜设计强度+shot_link+continuity_matrix+分镜落盘回执+关口3；样片落盘回执+关口4；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow 并写 toolchain_plan.json；接入 dsh-video-storyboard/claude-video-kit/FireRed-OpenStoryline/pmndrs/postprocessing/PySceneDetect/PaddleOCR 等）。用户给文案要做知识短片、知识动画、科普视频、叙幕Vibe 风格成片，或说“按 叙幕Vibe视频工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
 ---
 
-# Vibe知识大赏 · 爆款视频创作工作流（v1.1 叙事驱动版）
+# 叙幕Vibe视频工作流（v1.1 叙事驱动版）
 
 ## 何时用
 
-用户要制作 Vibe知识大赏 风格知识短片（或说“做一条知识视频/知识动画/科普短片”），或给出一段文案要求按 Vibe知识大赏 工作流创作时，加载本技能。
+用户要制作 叙幕Vibe 风格知识短片（或说“做一条知识视频/知识动画/科普短片”），或给出一段文案要求按 叙幕Vibe视频工作流创作时，加载本技能。
 
 配套资料（`references/`，另有工作区原件）：
 - `references/workflow.md` —— 完整工作流规范（逐维度细则、提示词模板、硬验收门槛、导演自动决策字段）

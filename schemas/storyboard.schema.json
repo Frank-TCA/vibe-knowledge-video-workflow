@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/storyboard.schema.json",
+  "$id": "https://example.org/xumu-vibe-video-workflow/schemas/storyboard.schema.json",
   "title": "Storyboard shot-first（v1.4：分镜设计强度 + 镜头缝合 + 立体/电影/叙事）",
   "type": "object",
   "required": [
