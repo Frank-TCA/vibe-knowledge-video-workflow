@@ -1,6 +1,6 @@
 ---
 name: xumu-vibe-video-creation-workflow
-description: 叙幕Vibe视频创作工作流（v2.2.0 导演中心制 / 全量参考 / 实现一致性硬审计 / 无人值守连续执行 / 叙事驱动 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT 版；9项需求含音效；分镜设计强度+shot_link+continuity_matrix+分镜落盘回执+关口3；样片落盘回执+关口4；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow 并写 toolchain_plan.json；接入 dsh-video-storyboard/claude-video-kit/FireRed-OpenStoryline/pmndrs/postprocessing/PySceneDetect/PaddleOCR 等）。用户给文案要做知识短片、知识动画、科普视频、叙幕Vibe 风格成片，或说“按 叙幕Vibe视频创作工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
+description: 叙幕Vibe视频创作工作流（v2.2.1 导演中心制 / 全量参考 / 实现一致性硬审计 / 连续执行保留人工关口 / 叙事驱动 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT 版；9项需求含音效；分镜设计强度+shot_link+continuity_matrix+分镜落盘回执+关口3；样片落盘回执+关口4；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow 并写 toolchain_plan.json；接入 dsh-video-storyboard/claude-video-kit/FireRed-OpenStoryline/pmndrs/postprocessing/PySceneDetect/PaddleOCR 等）。用户给文案要做知识短片、知识动画、科普视频、叙幕Vibe 风格成片，或说“按 叙幕Vibe视频创作工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
 ---
 
 # 叙幕Vibe视频创作工作流（v1.1 叙事驱动版）
@@ -58,13 +58,13 @@ description: 叙幕Vibe视频创作工作流（v2.2.0 导演中心制 / 全量�
 - 用户选定「不要音效」后：`brief.md` 记 `音效=不要音效（SFX none）`；`director_plan.sound_design` 写 `enabled=false / sfx_events=[] / sfx_layer=[]`，不编排 whoosh/riser/hit/foley/air；`storyboard` 每镜 `sfx_layer=[]`、`sfx=[]`、`sound_bridge` 可用 BGM 重拍/口播停顿/静默张力；Look Kit 签名音效本片跳过。
 - 阶段5 不生成 `sfx.wav`，混音只用 `bgm.wav`（有口播再加 `vo`），`mix_sample.wav`/`final_mix.wav` 同；阶段6/8/9 不要求“带声效转场”、`SFX命中≥90%`、`主转场whoosh/riser`、视觉峰 hit/foley，改查 BGM/口播重拍对齐、画面运动/剪辑强调与响度（-14 LUFS/-1 dBTP）；不要音效时不得为了“过检”偷偷生成 SFX。
 
-24. **阶段2 `brief.md` 确认后无人值守连续执行（v2.2.0，最高流程规则，覆盖前文停等关口）**：
-- **触发**：用户确认阶段2 `brief.md` 后，立即写 `00_brief/run_state.json`（`brief_confirmed=true, auto_continue=true, current_stage, target_stage=10, stop_only_on=[explicit_user_instruction,true_blocker]`；模板 `templates/run_state.example.json`）并持续更新。
-- **绝不中断**：阶段3→阶段10 自动连续执行到底；**不得停下来等用户确认/采用/修改/继续，不得以“请回复是否继续/请确认”结束回复，不得把阶段产物只写一半就收尾**。进度回执（分镜/样片/审计）只是通知，发完立即继续。
-- **内部关口3/4/5 不再是用户关口**：自动运行 `check_project_bundle.py <project> --stage 3|4|6|9`；PASS→自动继续；FAIL→自动修复/重做/重出（每节点最多3轮）后继续；样片 A/B 自动审计选择（优先 A；B 也 PASS 且客观分更高则选 B，写 `07_qa/auto_select.md`）→自动进阶段8；样片/全片 PASS 自动交付，不询问确认。
-- **真实阻断（唯一例外，允许停/问一次）**：需付费/购买/授权/外部下载/安装且无已授权 fallback；缺用户独占源素材/录音/发布数据；事实/安全/法律/平台合规无法自行决定；用户改了已确认 brief 的关键项须新确认。除此之外不得停；能 fallback 就继续并在报告说明。
-- **用户主动指令优先**：用户说“暂停/停止/先做到X/修改X”立即遵从；无此类指令时不得中断。阶段0–2（方案/改写/9项+brief确认）仍为必要协作；阶段11发布后复盘在数据可用时执行，不阻塞交付。
-- **禁止假完成**：阶段3必须产出全部文件并通过 `--stage 3`（不可只写 storyboard.json 就停）；brief 确认后不得保留“待用户确认/未进入阶段3”的旧状态。
+24. **阶段2 `brief.md` 确认后连续执行 + 保留人工关口（v2.2.1，纠正 v2.2.0；覆盖前文冲突）**：
+- **关口0/1/2/3/4/5 全部保留**：关口3（分镜采用/修改）、关口4（A/B样片采用/修改）、关口5（成片预览确认）**仍必须向用户发回执并提问、等待用户确认；不得改成内部自检节点，不得自动放行**。
+- **「不要断/不要退出任务」含义（阶段3→阶段10 自动推进，到正式关口停下等用户确认，阶段中途不得退出）**：阶段2 brief 确认后立即写 `00_brief/run_state.json`（`brief_confirmed=true, auto_continue=true, current_stage="3", target_stage=10, pending_gate="gate3", stop_only_on=["user_gate_confirmation","explicit_user_instruction","true_blocker"]`）；**自动连续完成当前阶段全部产物，不得只写一半/缺少 storyboard.md 等文件就结束，不得在阶段中途退出任务**。阶段3完整并通过 `check_project_bundle.py --stage 3` 后发《分镜落盘回执》+【关口3】是否采用/修改，等用户回复；用户确认后立即自动做阶段4→6完整样片+样片级审计→发回执+【关口4】A/B采用或修改；用户确认后立即自动做阶段8→9全片+全片审计→发终审+【关口5】成片预览确认；用户确认后自动交付/阶段10。用户确认后**不得再问“要不要继续”**，直接进下一阶段。
+- 禁止：阶段未完成就退出；未跑 bundle PASS 就报完成；未发回执/未问正式关口就停；用户确认关口后停住再问“继续”；把关口改内部自检；把 brief 确认后停在“待确认”旧状态。
+- 允许停：仅 (a) 正式关口已发回执并明确提问，等待用户确认；(b) 用户明确说暂停/停止/先做到X/修改X；(c) 真实阻断（需付费/购买/授权/外部下载/安装且无授权fallback；缺用户独占素材/录音/发布数据；事实/安全/法律/平台合规无法自行决定；用户改已确认brief关键项须新确认）。其余不得中断。
+- `gate3_mode=provisional`：阶段4 proof 失败/fallback 降低画面表达 → 自动修/重做后**回关口3重新请用户确认**，不得静默改文字卡或跳过确认。
+- 阶段7仅按用户主动修改/关口意见重做受影响部分→重出受影响样片→重发回执→重问对应关口；阶段11用可用发布数据复盘，不阻塞阶段10交付。
 
 ## 阶段 0 · 爆款改写方案（以叙事弧线为核心；先于一切确认；关口 0）
 
