@@ -36,7 +36,7 @@ REQUIRED = [
     "templates/selection/scoring.example.json", "templates/selection/chosen_assets.example.json",
     "templates/selection/scan_coverage.example.json",
     "scripts/check_beatgrid.py", "scripts/check_director_plan.py", "scripts/check_toolchain_plan.py",
-    "scripts/check_storyboard.py", "scripts/check_dramatization.py", "scripts/check_reference_scan.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py", "scripts/check_anti_ppt.py",
+    "scripts/check_storyboard.py", "scripts/check_storyboard_md.py", "scripts/check_dramatization.py", "scripts/check_reference_scan.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py", "scripts/check_anti_ppt.py",
 ]
 
 
@@ -77,7 +77,7 @@ def main():
                                     "Canvas 2D", "Canvas 2.5D", "canvas25d", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py",
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                                     "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索"],
+                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py"],
         "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
                      "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                      "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
@@ -86,7 +86,7 @@ def main():
                                     "Canvas 2D", "Canvas 2.5D", "canvas25d", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py",
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                                     "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索"],
+                                    "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py"],
         "README.md": ["叙事弧线", "七拍", "director_plan", "toolchain_plan", "HyperFrames", "Remotion",
                       "Three.js", "Blender", "downbeat_hit_ratio", "sample_first5", "depth_layers",
                       "memory_symbol", "9 项", "音效", "shot_link", "continuity_matrix", "分镜落盘回执",
@@ -94,7 +94,7 @@ def main():
                       "render_trace.json", "anti_ppt_audit.json", "check_anti_ppt.py", "Canvas 2.5D", "canvas25d",
                       "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                       "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
-                      "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "MIT License"],
+                      "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py", "MIT License"],
     }
     for rel, words in checks.items():
         p = ROOT / rel
@@ -123,6 +123,15 @@ def main():
                 errors.append("templates/storyboard.example.md missing readable section: " + needle)
     else:
         errors.append("missing templates/storyboard.example.md")
+
+    # 3c. Markdown table format check for the readable storyboard example (v1.9.1)
+    try:
+        import subprocess
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_storyboard_md.py"), str(ROOT / "templates" / "storyboard.example.md")], capture_output=True, text=True)
+        if r.returncode != 0:
+            errors.append("templates/storyboard.example.md failed Markdown table format check: " + (r.stderr or r.stdout).strip()[:300])
+    except Exception as exc:
+        errors.append("cannot run check_storyboard_md.py: %s" % exc)
 
     # 4. README sanity
     readme = ROOT / "README.md"

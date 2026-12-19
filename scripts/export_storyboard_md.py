@@ -212,6 +212,20 @@ def main():
     if args.output:
         Path(args.output).write_text(md, encoding="utf-8")
         print("OK: wrote %s (%d chars, %d shots)" % (args.output, len(md), len(sb.get("shots", []))))
+        # v1.9.1: self-check Markdown tables so generated md can never silently contain broken GFM tables.
+        try:
+            from check_storyboard_md import validate as validate_md
+            errs, warns, tables = validate_md(md)
+            for w in warns:
+                print("WARN: " + w)
+            if errs:
+                for e in errs:
+                    print("ERROR: " + e, file=sys.stderr)
+                print("FAILED: generated storyboard.md has Markdown table format errors", file=sys.stderr)
+                return 1
+            print("OK: Markdown format check passed (%d tables)" % tables)
+        except ImportError:
+            print("WARN: check_storyboard_md.py not found; run it separately", file=sys.stderr)
     else:
         print(md)
     return 0

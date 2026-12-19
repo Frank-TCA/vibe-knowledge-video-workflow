@@ -2,6 +2,18 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.7.0**。
 
+## [v1.9.1] - 2026-12-19
+
+**storyboard.md 格式硬校验：杜绝 Markdown 表格被空行切断。**
+
+### 修复
+
+- 修复 `视频项目/project-huawei-xu-xumu-v2/_tools/export_storyboard_md.py` 的行尾多余 `\n`：此前表头分隔行与每个数据行后都产生空行，GFM 表格在空行处终止，导致总表不能渲染；修复后 10 列、40 行连续无空行，校验通过。
+- 新增 `scripts/check_storyboard_md.py`：校验所有 Markdown 表格表头/分隔/数据行连续、行间不得空行、列数一致、无 stray `|` 行；至少存在总表。
+- `scripts/export_storyboard_md.py` 写出后自动调用该格式校验，失败即报错。
+- 阶段3硬规则：`storyboard.md` 生成后必须通过 `check_storyboard_md.py`，未通过不得进入关口3/不得生成样片；自定义导出脚本也必须通过；推荐直接用仓库 `export_storyboard_md.py`。
+- `check_repo.py` 自动校验示例 `storyboard.example.md` 的 Markdown 表格格式；README/SKILL/AGENTS/canonical workflow 同步；版本 v1.9.1。
+
 ## [v1.9.0] - 2026-12-19
 
 **导演中心制修订：全量开源资产检索与参考是硬要求，最终采用/优化/自研由导演决定。**

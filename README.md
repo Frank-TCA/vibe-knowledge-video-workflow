@@ -2,7 +2,7 @@
 
 > **v1.6 · 叙事驱动 / 电影感 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT / 340 仓参考库版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
 
-[![version](https://img.shields.io/badge/version-v1.9.0-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-v1.9.1-blue.svg)](#版本)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 本项目是一套可被 **DeepSeek Harness（DSH）** 直接加载的 Skill，也是可独立阅读、可验证的视频创作生产规范。它不是“模板合集”，而是把**叙事弧线、故事母题、导演镜头语言、声音设计、导演主导的参考资产判断（开源仅参考）、确定性验收**串成一条可审计的生产线。
@@ -47,6 +47,24 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 - **原则**：工具为叙事/强立体/电影感/记忆点/爆款服务，不为用工具而用——简单 2D/图表不强行上 3D，重 3D/光影/仿真不硬用 2D 糊弄。
 
 ---
+
+## 最新调整：storyboard.md 格式硬校验（v1.9.1）
+
+- 阶段3生成 `02_story/storyboard.md` 后必须运行并通过：
+
+```bash
+python scripts/check_storyboard_md.py project/02_story/storyboard.md
+```
+
+- 校验器检查所有 Markdown 表格：
+  - 表头 + 分隔行 + 数据行连续；
+  - **行与行之间不得有空行**（空行会终止 GFM 表格）；
+  - 每行列数与表头一致；
+  - 不允许被空行切断的 stray `|` 数据行；
+  - 至少存在总表。
+- 自定义导出脚本（如项目自己的 `_tools/export_storyboard_md.py`）也必须通过；**推荐直接使用仓库 `scripts/export_storyboard_md.py`**。
+- `export_storyboard_md.py` 写出后会自动调用格式校验；校验失败不得进入关口3、不得生成样片。
+- 本次已修复 `视频项目/project-huawei-xu-xumu-v2/_tools/export_storyboard_md.py` 的“每行多一个换行导致表格被空行切断”问题；修复后 `storyboard.md` 总表 10 列、40 行连续无空行，校验通过。
 
 ## 最新调整：全量检索与参考是硬要求，最终判断权归导演（v1.9）
 
@@ -355,7 +373,7 @@ xumu-vibe-video-creation-workflow/
 │  ├─ brief.example.md  look_kit.example.md  publish.example.md
 │  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  dramatization_plan.example.json  storyboard.example.json  storyboard.example.md  continuity_matrix.example.json  render_trace.example.json  anti_ppt_audit.example.json
 │  └─ selection/ (needs.example.md candidates/scoring/chosen_assets/scan_coverage .example.json — 均为可选参考示例)
-├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_dramatization.py check_selection.py check_repo.py check_anti_ppt.py export_storyboard_md.py)
+├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_storyboard_md.py check_dramatization.py check_selection.py check_repo.py check_anti_ppt.py export_storyboard_md.py)
 └─ .github/ (ISSUE_TEMPLATE/ + PULL_REQUEST_TEMPLATE.md)
 ```
 
@@ -391,6 +409,7 @@ python scripts/check_toolchain_plan.py templates/toolchain_plan.example.json --s
 python scripts/check_dramatization.py templates/dramatization_plan.example.json --storyboard templates/storyboard.example.json
 python scripts/check_storyboard.py templates/storyboard.example.json --beatgrid templates/beatgrid.example.json
 python scripts/export_storyboard_md.py templates/storyboard.example.json -o templates/storyboard.example.md
+python scripts/check_storyboard_md.py templates/storyboard.example.md
 python scripts/check_anti_ppt.py templates/anti_ppt_audit.example.json --trace templates/render_trace.example.json --storyboard templates/storyboard.example.json
 python scripts/check_selection.py templates/selection/scoring.example.json
 ```
@@ -437,8 +456,8 @@ project-<slug>/
 
 ## 版本
 
-- 当前版本：**v1.9.0**（2026-12-19）
-- 上一版本：v1.8.0（导演中心制；2026-12-19）；v1.7.0（电影感画面升级 / 品牌统一改名；2026-12-19）；v1.6.0（Canvas 2.5D / 故事演出层 / 反伪 PPT 审计；2026-12-19）；v1.4.0（分镜设计强度/连续性 + 音效确认 + 落盘回执；2026-12-18）；v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
+- 当前版本：**v1.9.1**（2026-12-19）
+- 上一版本：v1.9.0（全量检索参考硬要求 + 导演最终决定；2026-12-19）；v1.8.0（导演中心制；2026-12-19）；v1.7.0（电影感画面升级 / 品牌统一改名；2026-12-19）；v1.6.0（Canvas 2.5D / 故事演出层 / 反伪 PPT 审计；2026-12-19）；v1.4.0（分镜设计强度/连续性 + 音效确认 + 落盘回执；2026-12-18）；v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
 - 详细变更：[CHANGELOG.md](CHANGELOG.md)
 
 ## 贡献与许可
