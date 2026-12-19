@@ -25,6 +25,9 @@
         "remotion",
         "threejs",
         "blender",
+        "canvas2d",
+        "webgl",
+        "webgpu",
         "fframes",
         "kinetograph",
         "videoflow",
@@ -70,6 +73,9 @@
               "remotion",
               "threejs",
               "blender",
+              "canvas2d",
+              "webgl",
+              "webgpu",
               "fframes",
               "kinetograph",
               "videoflow",
@@ -82,6 +88,9 @@
           "integration_mode": {
             "enum": [
               "native",
+              "embedded_canvas",
+              "embedded_webgl",
+              "embedded_webgpu",
               "embedded_three",
               "pre_render_asset",
               "subcomposition",
@@ -109,6 +118,17 @@
           },
           "fallback_engine": {
             "type": "string"
+          },
+          "visual_role": {
+            "enum": [
+              "hero",
+              "space",
+              "data",
+              "typography",
+              "overlay",
+              "environment",
+              "other"
+            ]
           }
         },
         "additionalProperties": true

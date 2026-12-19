@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "project": "example",
+  "storyboard": "02_story/storyboard.json",
+  "storyboard_hash": "example-not-a-real-hash",
+  "generated_by": "06_video build script (example)",
+  "shots": [
+    {
+      "shot_id": "S01",
+      "template_id": "tpl_crystal_crack",
+      "layout_id": "layout_center_crystal",
+      "engine_route": "canvas2d",
+      "renderer_files": ["06_video/compositions/S01.html"],
+      "consumed_fields": {"shot_function": true, "state_change": true, "shot_link": true, "motion_plan": true, "subject_action": true, "depth_layers": true},
+      "subject_motion_layers": 2,
+      "background_motion_layers": 1,
+      "depth_layers_real": 4,
+      "text_area_ratio": 0.16,
+      "boundary_link": {"to_shot": "S02", "primary": "shape_match", "frames": ["07_qa/frames/S01_2.000.png", "07_qa/frames/S02_0.000.png"], "evidence": "裂开的三块碎片形状/位置在 S02 三根柱中延续"},
+      "proof_refs": ["proof/S01_2s.mp4"]
+    },
+    {
+      "shot_id": "S02",
+      "template_id": "tpl_data_columns",
+      "layout_id": "layout_left_third_columns",
+      "engine_route": "canvas2d",
+      "renderer_files": ["06_video/compositions/S02.html"],
+      "consumed_fields": {"shot_function": true, "state_change": true, "shot_link": true, "motion_plan": true, "subject_action": true, "depth_layers": true},
+      "subject_motion_layers": 2,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.14,
+      "boundary_link": {"to_shot": "S03", "primary": "motion_match", "frames": ["07_qa/frames/S02_2.000.png", "07_qa/frames/S03_0.000.png"], "evidence": "柱体向上生长，切入 S03 的三层结构并沿同方向展开"},
+      "proof_refs": ["proof/S02_2s.mp4"]
+    },
+    {
+      "shot_id": "S03",
+      "template_id": "tpl_three_layers",
+      "layout_id": "layout_diagonal_layers",
+      "engine_route": "webgl",
+      "renderer_files": ["06_video/compositions/S03.html"],
+      "consumed_fields": {"shot_function": true, "state_change": true, "shot_link": true, "motion_plan": true, "subject_action": true, "depth_layers": true},
+      "subject_motion_layers": 2,
+      "background_motion_layers": 1,
+      "depth_layers_real": 4,
+      "text_area_ratio": 0.12,
+      "boundary_link": {"to_shot": "S04", "primary": "action_match", "frames": ["07_qa/frames/S03_2.000.png", "07_qa/frames/S04_0.000.png"], "evidence": "拆解动作收束到中心光点，S04 从同一光点开始聚合"},
+      "proof_refs": ["proof/S03_2s.mp4"]
+    },
+    {
+      "shot_id": "S04",
+      "template_id": "tpl_converge_core",
+      "layout_id": "layout_center_core_pulse",
+      "engine_route": "webgl",
+      "renderer_files": ["06_video/compositions/S04.html"],
+      "consumed_fields": {"shot_function": true, "state_change": true, "shot_link": true, "motion_plan": true, "subject_action": true, "depth_layers": true},
+      "subject_motion_layers": 3,
+      "background_motion_layers": 1,
+      "depth_layers_real": 5,
+      "text_area_ratio": 0.1,
+      "boundary_link": {"to_shot": "S05", "primary": "object_match", "frames": ["07_qa/frames/S04_2.000.png", "07_qa/frames/S05_0.000.png"], "evidence": "爆出的高亮光点变为 S05 的闭合签名印记"},
+      "proof_refs": ["proof/S04_2s.mp4"]
+    },
+    {
+      "shot_id": "S05",
+      "template_id": "tpl_signature_seal",
+      "layout_id": "layout_center_seal",
+      "engine_route": "canvas2d",
+      "renderer_files": ["06_video/compositions/S05.html"],
+      "consumed_fields": {"shot_function": true, "state_change": true, "shot_link": true, "motion_plan": true, "subject_action": true, "depth_layers": true},
+      "subject_motion_layers": 1,
+      "background_motion_layers": 1,
+      "depth_layers_real": 3,
+      "text_area_ratio": 0.18,
+      "boundary_link": {"to_shot": null, "primary": "none", "frames": [], "evidence": "片尾收束"},
+      "proof_refs": ["proof/S05_2s.mp4"]
+    }
+  ]
+}

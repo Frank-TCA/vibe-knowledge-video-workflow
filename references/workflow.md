@@ -41,7 +41,7 @@
   │        ▲【关口 2：9 项全部确认】
   ├─③ 事实核查 + 故事导演设计 + 分镜 ──→ director_plan.json / rhythm_plan.json / storyboard.json / hook_variants.json / look_kit.md / 必做 animatic
   │        ▲【关口 3：分镜落盘回执 → 提问采用/修改；确认采用后才进入阶段 4/5/6 样片生产】
-  ├─④ 全量资产深挖与选型 + 工具链路由 ──→ toolchain_plan.json（按镜选 HyperFrames/Remotion/Three.js/Blender/混合 + fallback）+ selection/（needs→candidates→scoring→chosen_assets→scan_coverage→proof）+ 04_assets
+  ├─④ 全量资产深挖与选型 + 工具链路由 ──→ toolchain_plan.json（按镜选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/WebGL/WebGPU/fframes/kinetograph/VideoFlow/混合 + fallback）+ selection/（needs→candidates→scoring→chosen_assets→scan_coverage→proof）+ 04_assets
   ├─⑤ 音频轨 ──→ beatgrid.json + downbeats.md + bgm.wav + sfx.wav + vo_sample.wav/mix_sample.wav（B 版对应 _B）
   ├─⑥ 前 5 镜冷开场样片 A/B ──→ sample_first5.mp4 / sample_first5_B.mp4 + check.md / check_B.md
   │        ▲【关口 4：A/B 钩子选择 + 样片确认；确认后直接进入阶段 8】
@@ -421,20 +421,45 @@
 | 已有 React 工程/组件库、复杂 UI 状态、可复用 React 数据组件或团队已标准化 React | **Remotion** | React 组件复用与复杂交互式 UI 带来的收益 > 学习/授权成本；主时间线或子 composition | **许可注意**：个人/小团队 MIT 许可，>3 人公司商业使用需预算/取得公司授权后再选；与 HyperFrames 同为 HTML/JS 体系，但不要为“多引擎”混用两个主时间线；不必要不选 |
 | 实时 WebGL 3D/2.5D 空间、可旋转相机、景深/透视、粒子/着色器、3D 模型/数据可视化、强立体 hero 镜头、交互式空间 | **Three.js** | 需要真实透视、相机环绕/推拉、世界空间层次、shader/后处理；或抽象概念需要“能走进去”的空间 | MIT；建议嵌入 HyperFrames/Remotion 同一 HTML 时间线（canvas + 显式时间驱动），或同参数预渲成素材；必须控制性能/逐帧确定（无运行时随机/网络）；降级：2.5D SVG/GSAP 分层视差或 Blender 预渲 |
 | 离线高保真 3D hero 镜头：复杂几何/雕刻、光线追踪/全局光照、体积光/雾、玻璃/金属/布料、物理/流体/烟雾模拟、复杂材质/角色 | **Blender（bpy/脚本或手动工程）** | 2D/实时 WebGL 达不到电影质感，或一个高价值 hero 镜头值得投入离线渲染；不是每镜都用 | GPL（脚本/工程按其 GPL 义务；输出视频/图像通常不要求 GPL，具体用法自查）；**预渲染**为 PNG 序列/带 alpha 的 ProRes/WebM/MP4，作为 HyperFrames/Remotion 的素材，不直接做样片主时间线；显式估算 CPU/GPU 渲染时长与重渲成本；不满足预期时降级 Three.js/2.5D；缺 Blender/需安装/插件付费先取得同意 |
-| 现成开源效果/组件/项目 | **阶段4全量340仓 + 本机/registry/Look Kit** | 需要现成转场、动效、图表、3D、shader、字体或素材，并经过六维评分与 proof | 按 `selection/` 选型；`engine_compatibility` 不再只写 HyperFrames，须列清可运行于 `hyperframes / remotion / threejs / blender / fframes / kinetograph / videoflow / gsap / canvas / svg` 中哪些；动态库需外部安装/付费先同意；静态/UI 卡片不因 star 高入选 |
+| 纯 2D 程序化绘制/数据可视化/粒子/生成式纹理/2.5D 视差、无需 WebGL 3D 的镜头 | **Canvas 2D（`canvas2d`）** | 需要逐帧可控的 Canvas 2D 绘制：数据图表、流程/网络/粒子、2D 形变、遮罩、程序化纹理、2.5D 分层；可作为 `master_engine` 或嵌入 HyperFrames 的 `embedded_canvas`；**必须画出主体状态变化/空间运动，不得只做背景光晕** | 浏览器/无头 Chrome 原生 Canvas 2D，无外部依赖；逐帧确定性、固定种子；2D 不是真 3D；若需真实透视/景深/强立体，升级 WebGL/Three.js 或 Blender 预渲 |
+| 真实 WebGL 2D/3D、着色器、粒子/实例化、强立体/电影感 hero 镜头（非 Three.js 也可） | **WebGL（`webgl`）** | 需要真实透视、景深/遮挡/光线、shader、ray-march、粒子/实例化、后处理，且希望不引入 Three.js 时；可作 `master_engine` 或作为 `embedded_webgl` 嵌入主时间线；与 `threejs` 区分：Three.js 是 WebGL 上层框架，`webgl` 为原生/轻量 WebGL 路线 | WebGL 本身开放标准；自写 shader/库按其许可；需真实探测无头 Chrome/GPU 可用性；固定时间/种子、无运行时随机；性能不足降级 Three.js 轻量/2.5D 或 Blender 预渲 |
+| 下一代 GPU 计算/高密度粒子/超大实例（仅本机已验证时） | **WebGPU（`webgpu`）** | 仅在无头浏览器/渲染器实测支持 WebGPU 且确有性能/效果收益时；不默认启用 | 兼容性/驱动风险高；不可用→fallback WebGL/Canvas2D/预渲；需记录探测结果与版本 |
+| 现成开源效果/组件/项目 | **阶段4全量340仓 + 本机/registry/Look Kit** | 需要现成转场、动效、图表、3D、shader、字体或素材，并经过六维评分与 proof | 按 `selection/` 选型；`engine_compatibility` 不再只写 HyperFrames，须列清可运行于 `hyperframes / remotion / threejs / blender / canvas2d / webgl / webgpu / fframes / kinetograph / videoflow / gsap / canvas / svg` 中哪些；动态库需外部安装/付费先同意；静态/UI 卡片不因 star 高入选 |
 | 备选高性能代码视频引擎（可选） | **fframes（VK-312, MIT） / kinetograph（VK-313, Apache-2.0） / VideoFlow（VK-314, Apache-2.0）** | 本机已装/团队愿意试验，且目标场景是高速程序化渲染/Agent 批产/Web 可移植时；须与 H/R 同场对比（storyboard 复现、重拍对齐、确定性、可读、性能） | `toolchain_plan.master_engine/shot_routes` 可标 `fframes / kinetograph / videoflow`；每种必须做 0.5–2s proof；不达标或未安装/未获批则 fallback HyperFrames/Remotion；不因 fresh/star 直接当选 |
 | 电影感后期（Three.js 路线） | **pmndrs/postprocessing（VK-325, Zlib）** | 选择 Three.js 做 hero/3D 镜头时作为默认后期候选：Bloom、景深、SSAO、色差、噪声、调色；先 proof 画面质感与性能 | 加进 `director_plan.cinematic_depth`/Three.js 子路线；性能超限降级轻量 shader/2.5D；不是独立主引擎 |
 | 可选 AI 补充生成（仅经同意） | **Wan2.2（VK-323, Apache-2.0）/ LTX-2（VK-324, Apache-2.0）** | 仅当用户明确要求/批准、且本地算力与下载成本可接受时，用于补充镜头/AI 素材；不作为默认/必需路径 | 记录在 `external_tools`/`brief.md` 的付费与授权；未批准不得下载/运行/使用；不达标或成本超限 fallback 代码/2.5D/Blender |
-| 其他（GSAP/SVG/Canvas、Motion Canvas、Manim、AI 生图/生视频） | 补充工具 | 具体镜头确有优势；AI 生成只作经同意的补充镜头 | 同样过许可/成本/确定性/渲染时间审查；不让补充工具抢主叙事 |
+| 其他（GSAP/SVG、Motion Canvas、Manim、AI 生图/生视频） | 补充工具 | 具体镜头确有优势；AI 生成只作经同意的补充镜头 | 同样过许可/成本/确定性/渲染时间审查；不让补充工具抢主叙事 |
 
 **决策步骤（每片做一次，分镜/资产变动时重做）**：
 1. 读 `narrative_arc.md`/`director_plan.json`/`storyboard.json` 每镜 `narrative_purpose` + `cinematic_depth` + `memory_symbol` + 视觉峰值；列出每镜“必须靠什么实现”（2D 数据/动字、2.5D 空间、实时 3D、离线电影 hero、React 模板等）。
-2. **真实环境探测**：检查本机已装工具与版本/路径（HyperFrames、Remotion 依赖、Three.js 包、Blender、ffmpeg 等）和可用性/许可（尤其 Remotion 公司授权、Blender 是否安装）；不要声称可用未安装的引擎。**缺失工具的安装/下载/付费/授权先向用户取得明确同意**；未获批/未就绪必须走可用 fallback，不得阻塞也不得假装能渲。
-3. 选 `master_engine`（主时间线通常二选一：HyperFrames（默认）或 Remotion（React 复用且授权允许）；不建双主时间线）+ `shot_routes[]`（每镜的 engine、integration_mode、purpose、fallback）。
-4. 允许**混合**：如 S03/S04 的 3D 高峰用 **Three.js 嵌入 HyperFrames** 或 **Blender 预渲 alpha 素材进 HyperFrames**；其余字幕/图表/转场走 HyperFrames；若全片已有强 React 资产则整体 Remotion，3D 镜头仍可嵌 Three.js/Blender 素材。**一个主时间线最终合成，所有子渲输出带精确 `start/duration` 与帧率/分辨率/色彩一致**。
-5. 写 **`02_story/toolchain_plan.json`**（必需）：`master_engine`、`master_engine_why`、`master_license_status`、`local_probe`（各工具是否就绪/版本/路径）、`shot_routes[]`（`shot_id, engine, integration_mode(native/embedded_three/pre_render_asset), purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine`）、`external_tools[]`（名称/版本/用途/许可/用户是否批准）、`proof_refs[]`、`decision_basis`（故事/立体/电影感/记忆符号/性能/成本/许可/团队复用）、`fallback_plan`。同步在 `brief.md` 记录所用付费/外装授权状态。
+2. **真实环境探测**：检查本机已装工具与版本/路径（HyperFrames、Remotion 依赖、Three.js 包、Blender、Canvas 2D/无头 Chrome、WebGL/WebGPU 支持、ffmpeg 等）和可用性/许可（尤其 Remotion 公司授权、Blender 是否安装）；不要声称可用未安装的引擎。**缺失工具的安装/下载/付费/授权先向用户取得明确同意**；未获批/未就绪必须走可用 fallback，不得阻塞也不得假装能渲。
+3. 选 `master_engine`（主时间线通常 HyperFrames（默认）或 Remotion（React 复用且授权允许）；纯程序化 2D/WebGL 片可用 `canvas2d`/`webgl` 作主引擎；不建双主时间线）+ `shot_routes[]`（每镜的 engine、integration_mode、purpose、fallback）。
+4. 允许**混合**：如 S03/S04 的 3D 高峰用 **Three.js / WebGL 嵌入 HyperFrames** 或 **Blender 预渲 alpha 素材进 HyperFrames**；数据/粒子/生成式 2D 高峰可用 **Canvas 2D 嵌入（embedded_canvas）**；其余字幕/图表/转场走 HyperFrames；若全片已有强 React 资产则整体 Remotion，3D 镜头仍可嵌 Three.js/Blender 素材。**一个主时间线最终合成，所有子渲输出带精确 `start/duration` 与帧率/分辨率/色彩一致**。
+5. 写 **`02_story/toolchain_plan.json`**（必需）：`master_engine`、`master_engine_why`、`master_license_status`、`local_probe`（各工具是否就绪/版本/路径）、`shot_routes[]`（`shot_id, engine, integration_mode(native/embedded_canvas/embedded_webgl/embedded_webgpu/embedded_three/pre_render_asset), purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine`）、`external_tools[]`（名称/版本/用途/许可/用户是否批准）、`proof_refs[]`、`decision_basis`（故事/立体/电影感/记忆符号/性能/成本/许可/团队复用）、`fallback_plan`。同步在 `brief.md` 记录所用付费/外装授权状态。
 6. **小样 proof**：对每种拟用引擎/混合路线至少做一个目标镜头的 0.5–2s 低清 proof（Blender 可先用低采样单帧/短段；Three.js 嵌 HTML；Remotion 仅所需组件），验证它确实提升**立体层次/电影质感/记忆点/动作清晰度**、与重拍对齐、可读性/安全框不被破坏；效果不足或成本超预期→换 fallback 并更新评分/计划；proof 通过后才大规模使用。
 7. **样片/全片缓存**：`manifest.json` 依赖哈希加入 `engine`/工具版本/渲染路线/子渲参数；引擎路线或工具版本变更 → 失效受影响镜头，重出样片（至少受影响 hero 镜头所在样片范围）。
+
+### 7.2 反伪 PPT / 实现一致性审计（v1.5 新增，硬规则）
+
+> 触发背景：分镜 JSON 写得很完整、指标也“全绿”，但实际成片仍是同一套大字模板 + 光晕/粒子。**写在 JSON 里的字段不等于成片实现；自评分不等于通过；`by construction` 的指标不等于独立验证。**
+
+**A. 实现一致性（render trace，必需）**
+- 阶段8渲染脚本/工程必须输出 `07_qa/render_trace.json`，逐镜记录：`shot_id, template_id, layout_id, engine_route, renderer_files[], consumed_fields{shot_function,state_change,subject_action,visual_intensity,motion_plan,shot_link,depth_layers,...}（true/false + 代码/参数位置）, subject_motion_layers, background_motion_layers, depth_layers_real, text_area_ratio, boundary_link{primary, frames[], evidence}, proof_refs`。
+- `shot_function / state_change / shot_link / motion_plan / subject_action` **必须被实际渲染实现消费**；如果渲染器只读 `copy_lines/duration/start`，或这些字段只用于写报告，审计直接 FAIL。不得用“已按分镜执行”的口头声明代替实现。
+- 模板/布局审计：`template_id/layout_id` 逐镜可查；`distinct_layout_count ≥ min(6, max(3, ceil(shot_count×0.2)))`；`max_template_share ≤ 35%`；`max_same_layout_run ≤ 2`。同一模板/布局铺满全片、只换文字/数字，不算分镜设计。
+- `07_qa/anti_ppt_audit.json`（必需、独立审计）字段：`self_assessed`（必须 false 才能 pass）、`independent_method`、`shot_count`、`distinct_layout_count`、`max_template_share`、`max_same_layout_run`、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、`depth_layers_measured_avg`、`scene_cut_checked`、`downbeat_method`、`video_feel_score`、`verdict`。
+- 阈值（任一不达标 → 审计 FAIL，回阶段3/4/8 修实现/分镜/引擎）：`pure_text_card_ratio_measured ≤ 0.25`；`background_only_motion_ratio ≤ 0.35`；`hero_motion_shot_ratio ≥ 0.40`；`boundary_visual_match_ratio ≥ 0.70`；`scene_cut_checked=true`；`downbeat_method` 不得只写 `by construction`；`self_assessed=false`；`video_feel_score≥80`。
+**B. 口径（反作弊）**
+- `depth_layers` 只算真实空间/视差/遮挡/景深/体积光/尺度层次；**CSS radial glow、渐变、粒子底噪、文字投影/光晕不算深度层**；`depth_layers_measured_avg` 按实际可测层数；hero 镜头必须有真实透视/相机运动/遮挡/景深或可测 2.5D 分层运动。
+- `motion_layers` 只算独立可见运动层；**文字淡入/缩放/位移/弹入不算主体状态变化**；背景循环粒子/光晕/扫描线不算 hero 运动；`background_only_motion_ratio` = 只有背景/文字动、主体没有可见状态变化的镜头占比。
+- `pure_text_card`：画面主体是文字（即使加了标签/粒子/光晕/背景板），且没有独立的非文字视觉主体动作 → 计入；不能因为“加了 tag/背景”就判 0。
+- `shot_link`/连续性：`link_strength` 自评只是设计值，不是渲染证据；以边界帧/相邻镜头实看/实测为准；`carried_anchor` 必须在画面上可指认，`boundary_visual_match_ratio` 由独立审片（抽边界帧+静音看）填写；未在渲染中实现 → FAIL。
+- `video_feel_report` 的 `self_assessed` 必须 false；`downbeat_hit_ratio` 需独立切点检测（PySceneDetect/ffmpeg scene detect/逐帧差）或注明人工逐切点实测方法与证据，不能只写 `by construction`；未跑检测不能宣称已实测。
+**C. 引擎路线**
+- 若目标包含强立体/强电影感：hero/峰值镜头必须使用 **WebGL / Three.js / Blender 或真实 Canvas 2D 2.5D 视差/遮挡** 等能产生真实空间运动的路线；全片只用 HyperFrames native CSS/SVG 文字模板 + 光晕不算满足电影感目标。可继续用 HyperFrames 做主时间线，但必须嵌入 WebGL/Three.js/Canvas 2D 或预渲 hero，或明确降级目标并让用户确认。
+- `toolchain_plan.json` 每条 route 的 `purpose` 写明视觉角色（hero/space/data/typography/overlay）与实际效果；`engine` 可用 `hyperframes / remotion / threejs / blender / canvas2d / webgl / webgpu / fframes / kinetograph / videoflow / gsap / canvas / svg / other`（旧 `canvas` 兼容，推荐明确写 `canvas2d`/`webgl`）。
+**D. 关口**
+- 校验脚本：`scripts/check_anti_ppt.py --trace ... --storyboard ...`（检查阈值/独立性与渲染消费字段）；阶段8渲染前生成 `render_trace.json` 与 `anti_ppt_audit.json` 草案；阶段9独立审计通过才可关口5（成片预览）；`video_feel_report.json`/`production_report.md` 必须引用两者；失败→回阶段3改分镜/阶段4换引擎或实现/阶段8重渲，不得只改报告数字。
 
 - **先列需求（needs）**：从当前故事/文案与分镜抽出组件角色 `need_id`（例：hero visual 主视觉、持续 ambient/粒子层、记忆符号变形、数据生长/图表、kinetic typography、2.5D 视差/相机、主转场 shader、纹理/签名字体、前景遮挡/景深/体积光层等），逐条写：用于哪些 `shot_id`、要服务的**叙事拍 + 立体/电影/记忆点机制**（空间层次/镜头运动/视觉峰值/镜头衔接/符号形变）、硬约束（无眉脚/可读/安全框/落重拍/确定性逐帧渲染/时长）。**优先盘点 `02_story/look_kit.md` 的可复用组件**（Look Kit 组件占候选并可直接评为 primary），缺的再做新挖掘；落盘 `04_assets/selection/needs.md`。
 - **全量资产扫描（不是只查常用库/星标 top）**：把 `Vibe知识大赏视频创作开源项目参考清单` 规范化后的 **全量 340 个仓库**（16 个归档能力域 P00–P15；用配套归档 `references/archive/projects.json` 的 category/tags/notes + 原清单逐条做能力检索；所有可能产出视觉资产/组件的域 P01/P02/P03/P04/P05/P06/P14 全看，必要时也用 P00/P15 的可复用组件思路）**全量纳入初筛**；本机素材、自建签名组件与 HyperFrames registry 作为同池候选一并评分。每个角色至少留 3–5 个合格候选；不足则如实标注、不硬凑。写 `04_assets/selection/candidates.json`：`need_id`、`source`（local/opensource）、`archive_id`、repo URL、`capability_tags`、**`subcomponent`（从仓库提炼的具体组件/效果，不要求整仓采用）**、license、license_status、stars（仅参考）、dependencies/size、engine_compatibility、evidence/demo 链接。
@@ -521,7 +546,9 @@
 - **镜头级缓存与失效清单**：每个镜头在 `06_video/cache/manifest.json` 登记依赖哈希——`rewrite_ref` 句文本哈希、`visual_style` 版本、所用组件/素材版本、音频片段与 `beatgrid.json` 版本；依赖变化才失效该镜。每轮输出 `03_preview/round-NN/changed_nodes.json`：`{变更项, 失效镜头列表, 重渲镜头列表, 复用缓存镜头列表, 原因哈希}`；只重渲失效镜头，未变镜头复用缓存；**样片与全片共享渲染缓存**；复用镜头必须依赖哈希一致，交付前抽查。
 - **电影感/立体感/记忆点自动统计（`07_qa/video_feel_report.json`）**：用 `storyboard.json` + `director_plan.json` + `rhythm_plan.json` + `beatgrid.json` + `sfx` 事件表 + 成片帧差/场景检测（ffmpeg 帧间差 / OpenCV）+ 抽帧计算：`shot_count / avg_shot_len / shot_len_std / longest_shot`、`shot_size_dist`、`max_consecutive_same_size/_composition`、`motion_covered_shot_ratio`、`motion_layers_avg`、`static_run_max`、`pure_text_ratio`、`visual_peak_intervals`、`peak_energy_alignment`、`transition_type_count`、`transition_sfx_coverage`、`sfx_action_sync_ratio`、`bpm`、`downbeat_count`、`change_events_total`、`downbeat_hit_count`、`downbeat_hit_ratio`（目标 100%）、`depth_layers_avg`、`depth_cue_shot_ratio`、`hero_shot_count`、`flat_light_run_max`、`memory_symbol_appearances`、`narrative_beats_covered`、`voice_mode_rule_pass`、`video_feel_score`（口径见硬门槛）；未达门槛不得进入交付。
 - **引擎/工具链（按 `toolchain_plan.json` 实际执行，不再无条件 HyperFrames）**：
-  - `master_engine`：通常 HyperFrames（Apache-2.0；HTML/CSS/SVG/Canvas/GSAP、逐帧确定性）或 Remotion（React 模板/组件复用；**>3 人公司商业使用需授权**）；不同时维护两个主时间线。
+  - `master_engine`：通常 HyperFrames（Apache-2.0；HTML/CSS/SVG/GSAP、逐帧确定性）或 Remotion（React 模板/组件复用；**>3 人公司商业使用需授权**）；纯程序化 2D/WebGL 片可用 `canvas2d`/`webgl` 作主引擎；不同时维护两个主时间线。
+  - `Canvas 2D`：按镜嵌入（`embedded_canvas`）或独立主引擎，必须画出主体变化/视差/空间，不是仅背景粒子。
+  - `WebGL`（原生/轻量 WebGL）与 `WebGPU`（仅实测支持时）：真实透视/着色器/实例化 hero 镜头；不把 WebGL 仅用于发光背景；`Three.js` 路线仍单独标记 `threejs`。
   - `Three.js`：按镜嵌入主时间线 canvas 或同参预渲；显式时间驱动、固定种子、无运行时随机/联网；性能超限时降级 2.5D/预渲。
   - `Blender`：离线预渲 hero 镜头（PNG 序列/带 alpha ProRes/WebM），作为主时间线资产引入；记录 blender 版本、采样/渲染耗时、是否重渲；缺工具/需安装先取得同意；未就绪走 fallback。
   - 所有混合路线：统一帧率/分辨率/色彩空间/时长与 `downbeats` 对齐；子渲素材 `start_sec/duration_sec` 写入 orchestration；任何引擎/工具版本/路线变更使受影响镜头缓存失效。
@@ -529,6 +556,7 @@
 - **每镜一个子 composition**，所有元素带 `class="clip" data-start data-duration`；动画只走 GSAP transform/opacity/color；禁止 `Date.now()`、无种子随机、定时器、无限循环，保证同一帧重渲像素一致；**画面不渲染页眉/页脚常驻栏**。
 - **使用已备好的输入**：阶段 4 的 `toolchain_plan.json` 与组件/素材清单、阶段 5 的 `bgm.wav`/`sfx.wav` + 本阶段补全的 `vo.wav`/`final_mix.wav` 与 `beatgrid.json`、阶段 3 的 `storyboard.json`；按 `downbeats[]` 重拍表排所有离散画面变化：切镜第一帧、文字入场、数字跳动、转场中点、主视觉事件起点、SFX 起点，全部落重拍、误差 ≤1 帧；非重拍只允许延续已有运动。
 - **渲染前审查回执 `07_qa/review_receipt.md`（参考 VK-308 claude-video-kit 的 review receipt 结构）**：渲染前必须列出——已锁定的 9 项、`brief.md` 版本、`storyboard`/`continuity_matrix` 版本、前 5 镜样片锁定版本、`director_plan`/`toolchain_plan` 路线与 fallback、口播/无口播模式与音效/音乐方案、未解决项（必须为空才可渲染）；由 QA 确定性检查与本轮用户确认记录生成，改动后重新签收。
+- **反伪 PPT / 实现一致性审计（v1.5，7.2）**：渲染前/后输出 `07_qa/render_trace.json`（逐镜模板/布局/引擎路线/实际消费的分镜字段/真实深度层/主体 vs 背景运动/边界帧衔接证据）；阶段9独立输出 `07_qa/anti_ppt_audit.json` 并过阈值。不得把 CSS 光晕/渐变/粒子/文字投影计作 depth_layers；不得把文字入场/背景循环计作主体状态变化；不得把 `link_strength` 自评分当渲染连续性证据；`self_assessed=true` 或 `downbeat_method=by construction` 不能 pass。
 - **真实切点检测（可选开源 QA；推荐已安装时使用）**：用 **PySceneDetect（VK-326）** 对成片抽镜检测真实切点/转场，输出 `07_qa/scene_cuts.json`（`detected_cut_times`、`mapped_shot_ids`、`beat_mismatch`），与 `storyboard.change_events`/`downbeats` 对照；可选 **TransNetV2（VK-327）/ OmniShotCut（VK-328）** 做二次复核；未安装时用 ffmpeg scene detect/抽帧替代，不得伪造或强制安装；`scene_cuts.json` 进入审片证据。
 - **渲染**：先 `check` 零错误 → Studio 预览 → 无头逐帧渲染 → ffmpeg 合成音轨并做响度归一（成片 -14 LUFS / 真峰 ≤ -1 dBTP）。
 
@@ -545,6 +573,7 @@
 - **真实切点复核（阶段8 `scene_cuts.json`）**：核对检测到的每个真实切点/转场在 `downbeats[]` 上（≤1帧）；检测到未被 storyboard 计划的多余切镜/跳切或漏切 → 回阶段3修分镜/衔接/渲染，不靠肉眼放过。PySceneDetect 默认，TransNetV2/OmniShotCut 可选；未安装时用 ffmpeg 抽帧/逐帧审片替代。
 - **OCR 可读性复核（可选开源 QA）**：已安装/获同意时用 **PaddleOCR（VK-330）**（主）或 **Tesseract（VK-329）**（轻量）识别成片字幕/图表文字，输出 `07_qa/ocr_readability.json`：漏字、文字溢出/裁切、边缘安全区、与 `copy_lines` 不一致、关键数字错误等；OCR 不替代人工看片；未安装/中文/花字识别不稳时用人工抽帧复核，不允许以 OCR 误识别当结论。
 - **样本/竞品拆解（可选）**：需要从参考片提取镜头/文本证据时，可在已安装 `dsh-video-storyboard`（VK-307）的 DSH 环境中输出带时间码的分镜图/transcript/音频包络，存 `07_qa/ref_storyboards/`；未安装用 PySceneDetect/ffmpeg 抽帧 + WhisperX + 人工分镜表替代，且不得将参考片素材未经许可直接拼入成片。
+- **反伪 PPT / 实现一致性审计（阶段9，7.2）**：逐项核对 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`（独立审片，非自评）：模板/布局多样性、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、独立 `scene_cut_checked`、`downbeat_method`；任一项不达标或 `self_assessed=true` → 回阶段3/4/8 修实现，不得进入成片预览/交付。
 - 成片预览确认后才出发布版。
 
 ### 阶段 10 · 交付包
@@ -695,6 +724,7 @@
 | 口播 / 无口播模式 | 有口播：每句≤18–25 汉字、一意一句、术语有通俗解释、每 10–15s 新悬念/证据/转折、关键句前后 0.3–0.8s 停顿、字幕只留关键词/关键数字/结论（≤2 行）、画面不逐字配图、不机械念稿；无口播：一镜一信息、改写句 100% 上屏且≥2.2s/句、主副字幕/关键词/知识装置层级、音乐/音效/画面证据承担叙事、无图片轮播/无文字堆砌/无无动作静镜 |
 | **分镜设计强度 / 可读版** | 每镜 `shot_function`、`state_change`（必须 X→Y 可见状态变化）、`visual_intensity` 1–5、具体 `subject_action`；连续 3 镜 shot_function/visual_intensity 不得全同；连续 3 镜不得全为 setup/evidence；每 3 镜小段有升级/转折/峰值/留白；非文字主视觉+主动作+空间层次三者成立，禁止“标题+静态配图+字幕淡入”常态；**必须同时交 `storyboard.md`（由 storyboard.json 派生、用户可读），JSON 修改后重新生成，md/json 版本一致，关口3 回执同时报两者绝对路径** | `storyboard.shot_function/state_change/visual_intensity` + 抽帧/审片 |
 | **镜头缝合 / 连续性** | 每对相邻镜有 `shot_link` 且 `to_shot` 链完整；每对至少 1 视觉/动作锚点 + 1 声音/叙事锚点；`carried_anchor`/`sound_bridge` 非空；每对 `link_strength≥3`、全片平均≥4.0；连续 3 切点不得同 primary_link；全片≥4 种 primary_link；每个 `visual_peak` 入点用视觉/动作主链且强度≥4；`continuity_matrix.json` pair_pass_ratio=100%；完整规则见 6.2.1 | `continuity_matrix.json` + storyboard `shot_link` + 抽帧/静音审 |
+| **反伪 PPT / 实现一致性** | 阶段8输出 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`；`shot_function/state_change/shot_link/motion_plan/subject_action` 被实际渲染消费（不是只写 JSON）；`distinct_layout_count≥min(6,max(3,ceil(shot_count×0.2)))`、`max_template_share≤35%`、`max_same_layout_run≤2`；`pure_text_card_ratio_measured≤25%`、`background_only_motion_ratio≤35%`、`hero_motion_shot_ratio≥40%`、`boundary_visual_match_ratio≥70%`、`scene_cut_checked=true`、`downbeat_method` 非 `by construction`、`self_assessed=false`、`video_feel_score≥80`；详见 7.2 | `render_trace.json`+`anti_ppt_audit.json`+独立审片/切点/抽帧 |
 | **工具链 / 引擎路由** | 阶段4 必须写 `toolchain_plan.json`：master_engine、每镜 shot_routes（engine/integration_mode/purpose/fallback）、local_probe、许可/授权批准、decision_basis；按实际场景选择 HyperFrames/Remotion/Three.js/Blender 或其混合（允许嵌入/预渲），不强制单一引擎、不为用工具而用；关键路线已做 proof 且至少覆盖最复杂 hero/3D/仿真镜头；缺工具/付费/公司授权（尤其 Remotion >3人公司）须先获批，否则走 fallback；混合路线统一帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本进入缓存依赖，路线变更重出受影响样片；实际路线/fallback 记录进 `production_report.md` | `toolchain_plan.json` + `production_report.md` + 抽帧/渲染记录 |
 | 发布 | 主片 + 竖屏 + 封面 + 标题（以“Vibe知识大赏”开头）+ 话题 #vibe知识大赏 @抖音科技 |
 
@@ -798,7 +828,7 @@ project-<slug>/
    - 9 项选完后汇总 `brief.md`，你回「确认」后开始分镜。
 4. **故事导演设计 → 全量资产深挖 → 音频 → 前 5 镜 A/B 样片 → 样片确认（直接进入全片）**：
    - 阶段 3：`facts.md` 字段化；`beatgrid`/`downbeats.md`；把 `narrative_arc.md` 翻成 `02_story/director_plan.json`（七拍落点、张力、记忆符号≥3次、剪辑节奏/动效/镜头语法/运镜/转场、立体/电影感、`sound_design`按第8项已选音效方案编排、口播双模式纪律）；`rhythm_plan.json`（每 10–15s 新悬念/证据/转折或奖励，每 20–30s≥1 留白重拍，前 5 镜尽量≥8.6s）；`storyboard.json`（每镜六问 + `narrative_purpose/gaze_target/subject_action/camera_move/lens/lighting/depth_layers≥3/memory_symbol_ref/change_events/shot_function/state_change/visual_intensity/shot_link` 等）**+ 由它生成的 `storyboard.md` 可读版**；`hook_variants.json` A/B；`look_kit.md`；**必做 animatic 四段低清预演**（不设新人工关口）。
-   - 阶段 4（**工具链路由**）：按 7.1 先探测本机已装工具/版本与许可成本，按每镜实际场景选择主时间线+每镜引擎/混合路线（HyperFrames/Remotion/Three.js/Blender 等），写 `toolchain_plan.json` 并对关键路线做 proof；缺工具/付费/公司授权先取得同意，否则走 fallback。再按文案+故事+9 项需求列 `needs.md`，优先复用 Look Kit，再对 **全量 340 仓 + 本机/registry** 同池检索、拆具体组件、按**电影感与立体感增益 30 / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本 10** 六维评分；许可/付费先过资格门槛；eligible 最高分为 primary + backups + fallback，并做小样 proof；写 `selection/`（含 `scan_coverage.json`）；只把选中资产落 `04_assets/`。优先强化空间纵深、光影质感、镜头运动、记忆符号与叙事证据的资产；静态卡片不做整镜画面。
+   - 阶段 4（**工具链路由**）：按 7.1 先探测本机已装工具/版本与许可成本，按每镜实际场景选择主时间线+每镜引擎/混合路线（HyperFrames/Remotion/Three.js/Blender/Canvas 2D/WebGL/WebGPU 等），写 `toolchain_plan.json` 并对关键路线做 proof；缺工具/付费/公司授权先取得同意，否则走 fallback。再按文案+故事+9 项需求列 `needs.md`，优先复用 Look Kit，再对 **全量 340 仓 + 本机/registry** 同池检索、拆具体组件、按**电影感与立体感增益 30 / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本 10** 六维评分；许可/付费先过资格门槛；eligible 最高分为 primary + backups + fallback，并做小样 proof；写 `selection/`（含 `scan_coverage.json`）；只把选中资产落 `04_assets/`。优先强化空间纵深、光影质感、镜头运动、记忆符号与叙事证据的资产；静态卡片不做整镜画面。
    - 阶段 5：`bgm.wav`/`sfx.wav` 全量；有口播时先按前 5 镜总时长试配 `vo_sample.wav`/`mix_sample.wav`（B 版差异时 `vo_sample_B.wav`/`mix_sample_B.wav`）；锁定后阶段 8 补全 `vo.wav`/`final_mix.wav`。
    - 阶段 6：出 **A/B 双版前 5 镜样片**（`sample_first5.mp4` / `sample_first5_B.mp4` + `check.md` / `check_B.md`），时长=各版前 5 镜 duration 之和（**不固定 10 秒**）；前 5 镜须走完七拍弧线前三拍且留 open loop；**两版均需 pass 重拍 100%、镜头语法、立体/电影感、记忆符号、反幻灯片**；交样片必须报两版绝对路径+可点击链接；未报视为未交样片。
    - 阶段 7（仅按需）：**不再逐项复核9项**。你确认样片采用某版后直接进入阶段8；只有你提出修改时才按变更映射重做并重出受影响样片（新 `round-NN`）→ 重新发落盘回执 → 关口4再确认；故事/弧线问题回阶段0/1重写确认。

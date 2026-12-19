@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.0.0**。
 
+## [Unreleased] - 2026-12-19（多引擎 + 反伪 PPT 审计）
+
+### 新增
+
+- **多引擎路由加入 Canvas 2D / WebGL / WebGPU**：`schemas/toolchain_plan.schema.json` 与 `scripts/check_toolchain_plan.py` 允许 `canvas2d`、`webgl`、`webgpu` 作 `master_engine` 或 `shot_routes.engine`；`integration_mode` 新增 `embedded_canvas`、`embedded_webgl`、`embedded_webgpu`；新增可选 `visual_role`（hero/space/data/typography/overlay/environment/other）。明确 Canvas 2D 要画主体变化/真实 2.5D 视差，WebGL 用于真实透视/着色器/实例化/强立体 hero，不得只做光晕背景。
+- **反伪 PPT / 实现一致性审计（workflow 7.2）**：新增 `templates/render_trace.example.json`、`templates/anti_ppt_audit.example.json`、`scripts/check_anti_ppt.py`。阶段8必须输出 `07_qa/render_trace.json`，阶段9独立输出 `07_qa/anti_ppt_audit.json`；校验 `consumed_fields` 是否实际消费 `shot_function/state_change/shot_link/motion_plan/subject_action`，模板/布局多样性、纯文字卡/仅背景运动/hero 运动/边界连续性/独立切点检测，`self_assessed=false`、`downbeat_method` 不能只写 by construction，score≥80。
+- 文档同步 canonical workflow（7.1/7.2、硬门槛、阶段8/9）、SKILL、AGENTS、README、check_repo；新增 `check_anti_ppt.py` 快速校验示例与阈值。
+- 真实最新华为视频诊断结论见交付回复：渲染器未消费 storyboard 关键字段、自评 80 分且多项 `by construction`/自评；本提交从规则上封堵“纸面合规、成片仍 PPT”。
+
 ## [Unreleased] - 2026-12-19
 
 ### 变更

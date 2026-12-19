@@ -48,6 +48,30 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 
 ---
 
+## 最新调整：多引擎加入 Canvas 2D / WebGL / WebGPU + 反伪 PPT 审计
+
+### 多引擎路由
+
+- `master_engine` 与 `shot_routes.engine` 新增支持 **`canvas2d`（Canvas 2D）、`webgl`（原生/轻量 WebGL）、`webgpu`（仅本机实测支持时）**；与 HyperFrames 混合时用 `embedded_canvas` / `embedded_webgl` / `embedded_webgpu`。原有 `threejs`、`blender`、`fframes`、`kinetograph`、`videoflow`、`remotion`、`hyperframes` 继续保留。
+- **Canvas 2D**：程序化 2D、数据可视化、粒子、生成式纹理、2.5D 视差；**必须画出主体状态变化/空间运动，不得只做背景光晕**。
+- **WebGL**：真实透视/景深/遮挡/着色器/实例化/强立体 hero；与 Three.js 区分：Three.js 是 WebGL 上层框架，`webgl` 为原生/轻量路线；**不得只用于发光背景**。
+- **WebGPU**：仅无头浏览器/渲染器实测支持且确有收益时，否则 fallback WebGL/Canvas 2D/预渲。
+- `toolchain_plan` 可选 `visual_role`：`hero / space / data / typography / overlay / environment / other`，用于说明引擎路线在镜头中的视觉角色。
+
+### 反伪 PPT / 实现一致性审计（workflow 7.2，硬规则）
+
+- 阶段8输出 **`07_qa/render_trace.json`**：逐镜模板/布局/引擎路线、`consumed_fields`（是否实际消费 `shot_function / state_change / shot_link / motion_plan / subject_action`）、真实深度层、主体 vs 背景运动、边界帧证据。**渲染器只读 `copy_lines/duration/start`、不消费分镜关键字段 → FAIL。**
+- 阶段9输出独立 **`07_qa/anti_ppt_audit.json`**：`self_assessed` 必须 false；`downbeat_method` 不得只写 `by construction`；必须独立切点检测/边界帧/抽帧审片。
+- 阈值：`distinct_layout_count ≥ min(6, max(3, ceil(shot_count×0.2)))`；`max_template_share ≤ 35%`；`max_same_layout_run ≤ 2`；`pure_text_card_ratio_measured ≤ 25%`；`background_only_motion_ratio ≤ 35%`；`hero_motion_shot_ratio ≥ 40%`；`boundary_visual_match_ratio ≥ 70%`；`scene_cut_checked=true`；`video_feel_score ≥ 80`。
+- 口径：**CSS 光晕/渐变/粒子底噪/文字投影不算 `depth_layers`**；文字淡入/缩放/位移/弹入不算主体状态变化；背景循环/扫描线不算 hero 运动；`link_strength` 自评分不是渲染连续性证据；`pure_text_card` 按实际画面判定，不能因为加了标签/背景就记 0。
+- 强立体/强电影感目标下，hero/峰值镜头必须使用 **WebGL / Three.js / Blender 或真实 Canvas 2D 2.5D 视差/遮挡**；全片只用 HyperFrames native CSS/SVG 文字模板 + 光晕不算满足电影感目标。
+- 新校验命令：
+
+```bash
+python scripts/check_anti_ppt.py project/07_qa/anti_ppt_audit.json --trace project/07_qa/render_trace.json --storyboard project/02_story/storyboard.json
+python scripts/check_anti_ppt.py templates/anti_ppt_audit.example.json --trace templates/render_trace.example.json --storyboard templates/storyboard.example.json
+```
+
 ## 最新调整：样片确认后直接进入阶段 8（取消 9 项逐项复核）
 
 - **样片确认（关口 4）后直接进入阶段 8 全片渲染**，不再按固定顺序复核 9 项；原“样片确认循环/关口 5”取消，**关口总数 7 → 6**：0 方案、1 改写、2 九项需求、3 分镜、4 样片确认（含锁定，直接出全片）、5 成片预览。
@@ -263,9 +287,9 @@ vibe-knowledge-video-workflow/
 ├─ templates/
 │  ├─ narrative_arc.example.md  rewrite.example.md  retention_curve.example.md
 │  ├─ brief.example.md  look_kit.example.md  publish.example.md
-│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  storyboard.example.json  storyboard.example.md  continuity_matrix.example.json
+│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  storyboard.example.json  storyboard.example.md  continuity_matrix.example.json  render_trace.example.json  anti_ppt_audit.example.json
 │  └─ selection/ (needs.example.md candidates/scoring/chosen_assets/scan_coverage .example.json)
-├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_selection.py check_repo.py export_storyboard_md.py)
+├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_selection.py check_repo.py check_anti_ppt.py export_storyboard_md.py)
 └─ .github/ (ISSUE_TEMPLATE/ + PULL_REQUEST_TEMPLATE.md)
 ```
 
@@ -300,6 +324,7 @@ python scripts/check_director_plan.py templates/director_plan.example.json --bea
 python scripts/check_toolchain_plan.py templates/toolchain_plan.example.json --storyboard templates/storyboard.example.json
 python scripts/check_storyboard.py templates/storyboard.example.json --beatgrid templates/beatgrid.example.json
 python scripts/export_storyboard_md.py templates/storyboard.example.json -o templates/storyboard.example.md
+python scripts/check_anti_ppt.py templates/anti_ppt_audit.example.json --trace templates/render_trace.example.json --storyboard templates/storyboard.example.json
 python scripts/check_selection.py templates/selection/scoring.example.json
 ```
 

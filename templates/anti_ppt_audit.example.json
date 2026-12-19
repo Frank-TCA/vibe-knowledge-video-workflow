@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "project": "example",
+  "assessed_at": "2026-12-19",
+  "self_assessed": false,
+  "independent_method": "independent reviewer: 24-frame contact sheet + every boundary frame pair + ffmpeg scene-cut / frame-diff check; no access to generation prompts while scoring",
+  "shot_count": 5,
+  "distinct_layout_count": 5,
+  "max_template_share": 0.2,
+  "max_same_layout_run": 1,
+  "pure_text_card_ratio_measured": 0.0,
+  "background_only_motion_ratio": 0.0,
+  "hero_motion_shot_ratio": 0.6,
+  "boundary_visual_match_ratio": 1.0,
+  "depth_layers_measured_avg": 4.0,
+  "scene_cut_checked": true,
+  "downbeat_method": "independent frame-diff + ffmpeg scene detection; each detected cut matched to storyboard change_events (tolerance 1 frame)",
+  "video_feel_score": 86,
+  "verdict": "pass",
+  "notes": "示例数据：仅用于演示审计格式与阈值；真实项目必须由独立审片/检测产生，不能复制示例数值。"
+}

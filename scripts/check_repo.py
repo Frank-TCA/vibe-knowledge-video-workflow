@@ -31,11 +31,12 @@ REQUIRED = [
     "templates/beatgrid.example.json", "templates/director_plan.example.json",
     "templates/toolchain_plan.example.json", "templates/storyboard.example.json",
     "templates/storyboard.example.md", "templates/continuity_matrix.example.json", "templates/experiments.example.json",
+    "templates/render_trace.example.json", "templates/anti_ppt_audit.example.json",
     "templates/selection/needs.example.md", "templates/selection/candidates.example.json",
     "templates/selection/scoring.example.json", "templates/selection/chosen_assets.example.json",
     "templates/selection/scan_coverage.example.json",
     "scripts/check_beatgrid.py", "scripts/check_director_plan.py", "scripts/check_toolchain_plan.py",
-    "scripts/check_storyboard.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py",
+    "scripts/check_storyboard.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py", "scripts/check_anti_ppt.py",
 ]
 
 
@@ -72,16 +73,19 @@ def main():
                                     "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                                     "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
                                     "音效", "shot_link", "continuity_matrix.json", "shot_function", "state_change",
-                                    "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md"],
+                                    "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md",
+                                    "Canvas 2D", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py"],
         "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
                      "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                      "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
                      "音效", "shot_link", "continuity_matrix.json", "shot_function", "state_change",
-                     "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md"],
+                     "分镜落盘回执", "样片落盘回执", "dsh-video-storyboard", "review_receipt.md", "scene_cuts.json", "storyboard.md",
+                                    "Canvas 2D", "WebGL", "WebGPU", "render_trace.json", "anti_ppt_audit.json", "反伪 PPT", "check_anti_ppt.py"],
         "README.md": ["叙事弧线", "七拍", "director_plan", "toolchain_plan", "HyperFrames", "Remotion",
                       "Three.js", "Blender", "downbeat_hit_ratio", "sample_first5", "depth_layers",
                       "memory_symbol", "9 项", "音效", "shot_link", "continuity_matrix", "分镜落盘回执",
-                      "样片落盘回执", "review_receipt.md", "scene_cuts.json", "MIT License"],
+                      "样片落盘回执", "review_receipt.md", "scene_cuts.json", "Canvas 2D", "WebGL", "WebGPU",
+                      "render_trace.json", "anti_ppt_audit.json", "check_anti_ppt.py", "MIT License"],
     }
     for rel, words in checks.items():
         p = ROOT / rel

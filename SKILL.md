@@ -1,6 +1,6 @@
 ---
 name: vibe-knowledge-video-workflow
-description: Vibe知识大赏 知识短片/知识视频创作的全流程工作流（v1.4 叙事驱动 / 多引擎 / 镜头连续性版；9项需求含音效；分镜设计强度+shot_link+continuity_matrix+分镜落盘回执+关口3；样片落盘回执+关口4；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/fframes/kinetograph/VideoFlow 并写 toolchain_plan.json；接入 dsh-video-storyboard/claude-video-kit/FireRed-OpenStoryline/pmndrs/postprocessing/PySceneDetect/PaddleOCR 等）。用户给文案要做知识短片、知识动画、科普视频、Vibe知识大赏 风格成片，或说“按 Vibe知识大赏 工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
+description: Vibe知识大赏 知识短片/知识视频创作的全流程工作流（v1.4 叙事驱动 / 多引擎 / 镜头连续性版；9项需求含音效；分镜设计强度+shot_link+continuity_matrix+分镜落盘回执+关口3；样片落盘回执+关口4；阶段4按场景选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/WebGL/WebGPU/fframes/kinetograph/VideoFlow 并写 toolchain_plan.json；接入 dsh-video-storyboard/claude-video-kit/FireRed-OpenStoryline/pmndrs/postprocessing/PySceneDetect/PaddleOCR 等）。用户给文案要做知识短片、知识动画、科普视频、Vibe知识大赏 风格成片，或说“按 Vibe知识大赏 工作流做视频”时先加载本技能。覆盖：以**叙事弧线**为核心的爆款改写方案（故事母题、七拍弧线、主角/欲望/阻力/代价、冲突/画面证据/情绪转折/记忆符号、六维制作分+传播力留存评分，爆款综合分=制作×70%+传播力×30%；方案末尾先换一批后自定义）→ 改写稿确认（narrative_arc.md/retention_curve.md/rewrite.md，报绝对落盘路径）→ 视频需求确认 **8 项**（视频时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/交付物；候选带来源/理由/就绪成本/许可付费状态+五维评分并明确最推荐，末尾先换一批后自定义并排除已出现候选）→ 阶段3 故事导演组自动决策（director_plan.json：剪辑节奏/动效/镜头语法/运镜/转场/音效/立体电影感；beatgrid BPM/拍号/全部重拍时间；画面每变一次都落重拍100%；必做四段 animatic、Look Kit、钩子A/B）→ 阶段4 全量 340 仓+本机/registry 深度选型（六维：电影感与立体感增益30/叙事与镜头节奏适配20/风格母题统一15/可控性与可组合15/记忆点与回扣10/落地成本10；许可/付费资格门槛；primary/backups+proof）→ 阶段5 音频轨（前5镜口播试配）→ 阶段6 前5镜冷开场样片 A/B（时长=该版前5镜duration之和，不固定10秒；报两版绝对路径）→ 阶段7 重走8项确认循环→ 阶段8 全片渲染（video_feel_report/production_report）→ 阶段9 叙事/立体/电影感/双模式审片 → 阶段10 交付（封面2–3候选含A/B双主推+备选；3标题候选；publish.md/experiments.json）→ 阶段11 发布后24–72h复盘回写记忆符号/Look Kit。围绕去PPT感、明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。触发词：Vibe知识大赏、知识视频、知识短片、知识动画、科普视频、爆款改写、改写方案、前5镜样片、逐项确认、叙事弧线。
 ---
 
 # Vibe知识大赏 · 爆款视频创作工作流（v1.1 叙事驱动版）
@@ -36,6 +36,8 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 14. **分镜设计强度 + 镜头缝合连续性（v1.4 硬规则）**：每镜必填 `shot_function`（hook/setup/escalate/evidence/turn/payoff/breathe/callback）、`state_change`（必须 X→Y 可见状态变化）、`visual_intensity`1–5、`shot_link`；任意连续3镜 `shot_function`/`visual_intensity` 不得全同、不得全为 setup/evidence；每镜具体 `subject_action` 非文字主视觉+空间层；**每对相邻镜 `shot_link` 必须有 at least 1 视觉/动作锚点(action/shape/object/motion/gaze/camera/color_match)+至少1声音/叙事锚点，`carried_anchor`/`sound_bridge`非空、`link_strength≥3`、全片avg≥4.0，连续3切点不得同 primary_link、全片≥4种 primary_link，`continuity_matrix.json` pair_pass_ratio=100%**；峰值/转折入点必须视觉/动作主链且强度≥4。所有镜头缝合规则见 workflow 6.2.0/6.2.1；未过不得出样片/交付。
 
 15. **可读版分镜 `02_story/storyboard.md`（v1.4.1 必需）**：阶段3必须由 `storyboard.json` 通过 `scripts/export_storyboard_md.py`（或等价实现）生成 `02_story/storyboard.md`，供用户/导演直接阅读（镜头总表、逐镜可读卡片、连续性矩阵、自检摘要）；`storyboard.json` 是唯一事实来源，任何修改先改 JSON 再重新生成 md，两者版本一致；**关口3回执与提问必须同时给 storyboard.json 与 storyboard.md 的绝对路径+可点击链接，用户先读 md 再确认采用/修改**；未供 md 不得过关口3/不得生成样片。
+
+16. **多引擎扩展 + 反伪 PPT / 实现一致性审计（v1.5）**：多引擎路由除 HyperFrames/Remotion/Three.js/Blender/fframes/kinetograph/VideoFlow 外，还支持 **Canvas 2D（`canvas2d`）、WebGL（`webgl`）、WebGPU（`webgpu`，仅实测支持时）**；可作 `master_engine` 或 `shot_routes`（嵌入用 `embedded_canvas`/`embedded_webgl`/`embedded_webgpu`）；Canvas 2D 必须画出主体变化/真实 2.5D 视差，WebGL 用于真实透视/着色器/实例化/强立体 hero，不得只当光晕背景。**反伪 PPT（workflow 7.2，硬规则）**：阶段8输出 `07_qa/render_trace.json`（逐镜模板/布局/引擎路线、`consumed_fields` 是否实际消费 `shot_function/state_change/shot_link/motion_plan/subject_action`、真实深度层、主体 vs 背景运动、边界帧证据）；阶段9输出独立 `07_qa/anti_ppt_audit.json`（`self_assessed=false`，`downbeat_method` 不得只写 by construction）。阈值：`distinct_layout_count≥min(6,max(3,ceil(shot_count×0.2)))`、`max_template_share≤35%`、`max_same_layout_run≤2`、`pure_text_card_ratio_measured≤25%`、`background_only_motion_ratio≤35%`、`hero_motion_shot_ratio≥40%`、`boundary_visual_match_ratio≥70%`、`scene_cut_checked=true`、`video_feel_score≥80`。CSS 光晕/渐变/粒子/文字投影不算 depth_layers；文字淡入/缩放/背景循环不算主体状态变化；自评分/纸面 `link_strength` 不算通过；审计失败→回阶段3/4/8改分镜/引擎/实现，不能只改报告数字。校验脚本 `scripts/check_anti_ppt.py`（示例：`python scripts/check_anti_ppt.py templates/anti_ppt_audit.example.json --trace templates/render_trace.example.json --storyboard templates/storyboard.example.json`）。
 
 ## 阶段 0 · 爆款改写方案（以叙事弧线为核心；先于一切确认；关口 0）
 
@@ -296,6 +298,7 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 - **渲染**：先 `check` 零错误 → Studio 预览 → 无头逐帧渲染 → ffmpeg 合成音轨并响度归一。
 
 - **渲染前审查回执 `07_qa/review_receipt.md`（参考 VK-308 claude-video-kit）**：列出已锁定的9项、`brief/narrative_arc/rewrite`版本、`storyboard/continuity_matrix`版本与哈希、前5镜样片锁定版本、`director_plan`/`toolchain_plan`路线/fallback、口播模式/音效/音乐方案、未解决项（必须为空才可渲染）；渲染前签收、改动重签。
+- **反伪 PPT / 实现一致性审计（7.2，v1.5）**：渲染脚本必须输出 `07_qa/render_trace.json`（逐镜模板/布局/引擎路线/`consumed_fields`/真实深度层/主体运动/边界帧）；阶段9独立输出 `07_qa/anti_ppt_audit.json` 并过阈值。渲染器只读 `copy_lines/duration/start`、未消费 `shot_function/state_change/shot_link/motion_plan/subject_action` → FAIL；不得把 CSS 光晕/渐变/粒子/文字投影计作 depth_layers，不得把文字淡入/背景循环计作主体状态变化；`self_assessed=true`/`downbeat_method=by construction` 不能 pass。
 - **真实切点检测（可选，推荐已装时用）**：PySceneDetect（VK-326）输出 `07_qa/scene_cuts.json`（detected_cut_times/mapped_shot_ids/beat_mismatch），可选 TransNetV2（VK-327）/OmniShotCut（VK-328）复核；未装用 ffmpeg scene detect/抽帧替代，不得伪造或强制安装；与 `change_events/downbeats/continuity` 对照。
 - **样片/竞品分镜拆解**：已安装 `dsh-video-storyboard`（VK-307）时可输出带时间码分镜图/transcript/音频包络到 `07_qa/ref_storyboards/`；未安装用 PySceneDetect+ffmpeg 抽帧+WhisperX+人工表替代。
 
@@ -307,6 +310,7 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 - **立体感/电影视觉感审片**：核对 `spatial_depth` 默认2.5D+、每镜 `depth_layers≥3`、≥60%镜头有前景遮挡/视差/景深/体积光等深度线索、每30s≥1 hero 镜头、连续平光/无景深/固定机位≤2镜；抽帧看空间层次、光影质感、镜头运动是否有动机；静音看仍成立；不足回阶段3改 `director_plan`/分镜（必要时阶段4重选资产）。
 - **口播/无口播模式审片**：有口播——每句≤18–25汉字/一意一句/术语解释/每10–15s新悬念证据转折/关键句前后0.3–0.8s停顿/字幕只关键词/关键数字/结论且≤2行/画面不逐字配图/不机械念稿；无口播——一镜一信息/改写句100%上屏且≥2.2s每句/主副字幕层级/关键词高亮/图形化知识装置/音乐音效画面证据承担叙事/无图片轮播无文字堆砌无静止无动作镜头。
 - **留存/记忆点审片**：核对0–3s/3–8s/8.6s/**每10–15s新钩子/证据/转折/奖励**/结尾回扣或CTA；`memory_points[]`≥2类含反常识金句或可截图知识装置之一；`memory_symbol` 在画面/声音/标题/封面可感知且≥3次出现；不成立回阶段1或3改，不靠标题封面补救。
+- **反伪 PPT / 实现一致性审计（7.2）**：独立核对 `render_trace.json` + `anti_ppt_audit.json`（模板/布局多样性、pure_text_card_ratio_measured、background_only_motion_ratio、hero_motion_shot_ratio、boundary_visual_match_ratio、scene_cut_checked、downbeat_method、self_assessed=false、score≥80）；任一不达标回阶段3/4/8修实现，不得进入成片预览/交付。
 - 成片预览确认后才出发布版。
 
 - **镜头缝合 / 连续性审片**：对照 `continuity_matrix.json` 与 `storyboard.shot_link`，**静音看一遍**；每个相邻切点必须能说出 `primary_link` 与 `carried_anchor`；抽帧看边界帧是否接得住；任一对 `link_strength<3`、缺视觉锚点、连续3切点同主链或 `visual_intensity/shot_function` 连续3镜全同 → 回阶段3改分镜/衔接（必要时阶段4换资产），再重出样片。
@@ -342,6 +346,7 @@ description: Vibe知识大赏 知识短片/知识视频创作的全流程工作�
 | 资产选型 | 每视觉组件角色有 needs→全量340仓+本机候选→六维评分→primary/backup；primary为eligible最高分（不按star/本机优先）；许可来源可追溯；未声明/未授权不入04_assets；proof已做且验证立体/电影/记忆符号效果 |
 | 分镜设计强度 | 每镜 `shot_function`、`state_change`（X→Y可见变化）、`visual_intensity` 1–5、具体 `subject_action`；连续3镜 shot_function/visual_intensity 不得全同、不得全为setup/evidence；每3镜小段有升级/转折/峰值/留白；非文字主视觉+主动作+空间层次三者成立；禁止“标题+静态配图+字幕淡入”常态 | `storyboard` + 抽帧/审片 |
 | 镜头缝合/连续性 | 每对相邻镜 `shot_link` 链完整；每对至少1视觉/动作锚点+1声音/叙事锚点；`carried_anchor`/`sound_bridge`非空；每对 `link_strength≥3`、全片均≥4.0；连续3切点不同 primary_link、全片≥4种；峰值入点主链强度≥4；`continuity_matrix` pair_pass_ratio=100%；见6.2.1 | `continuity_matrix.json` + `storyboard.shot_link` + 抽帧/静音审 |
+| 反伪 PPT / 实现一致性 | 阶段8 `render_trace.json` + 阶段9独立 `anti_ppt_audit.json`；`shot_function/state_change/shot_link/motion_plan/subject_action` 被渲染实际消费；`distinct_layout_count≥min(6,max(3,ceil(shot_count×0.2)))`、`max_template_share≤35%`、`max_same_layout_run≤2`、`pure_text_card_ratio_measured≤25%`、`background_only_motion_ratio≤35%`、`hero_motion_shot_ratio≥40%`、`boundary_visual_match_ratio≥70%`、`scene_cut_checked=true`、`self_assessed=false`、`downbeat_method`非by construction、`video_feel_score≥80`；详见 workflow 7.2 | `render_trace.json`+`anti_ppt_audit.json`+独立审片/切点/抽帧 |
 | 工具链/引擎路由 | 阶段4写 `toolchain_plan.json`：master_engine、shot_routes(engine/integration_mode/purpose/fallback)、local_probe、许可/授权、decision_basis；按场景选 HyperFrames/Remotion/Three.js/Blender 或混合（允许嵌入/预渲）；不为用工具而用；关键路线已 proof 且覆盖 hero/3D/仿真镜头；缺工具/付费/公司授权（Remotion >3人）先获批否则 fallback；混合路线帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本入缓存依赖，路线变更重出受影响样片；实际路线/fallback 入 `production_report.md` |
 | 留存/记忆点 | `retention_curve.md`覆盖0–3s/3–8s/8.6s/**每10–15s新钩子/证据/转折或奖励**/结尾回扣或CTA；`memory_points[]`≥2类且含反常识金句或可截图知识装置之一；`memory_symbol`至少3次出现（开头/中段/结尾）且有初始→形变→回报态；A/B钩子/标题/封面入实验记录 |
 | 口播/无口播模式 | 有口播：每句≤18–25汉字、一意一句、术语解释、每10–15s新悬念/证据/转折、关键句前后0.3–0.8s停顿、字幕只关键词/关键数字/结论且≤2行、画面不逐字配图、不机械念稿。无口播：一镜一信息、改写句100%上屏且≥2.2s/句、主副字幕/关键词/知识装置层级、音乐音效画面证据承担叙事、无图片轮播/文字堆砌/无动作静镜 |
@@ -379,12 +384,13 @@ project-<slug>/
 ├─ 04_assets/ selection/（needs.md candidates.json scoring.json chosen_assets.json scan_coverage.json proof/） + icons/ fonts/ textures/ images/ bgm/ sfx/ vo/
 ├─ 05_audio/ doc/beatgrid.json  doc/downbeats.md  bgm_source.*  bgm.wav  sfx.wav  vo_sample.wav  mix_sample.wav  vo_sample_B.wav  mix_sample_B.wav  vo.wav  final_mix.wav
 ├─ 06_video/ index.html  compositions/scene-*.html  cache/manifest.json
-├─ 07_qa/ frames/ review.md  metrics.json  video_feel_report.json  production_report.md  review_receipt.md  scene_cuts.json  ocr_readability.json
+├─ 07_qa/ frames/ review.md  metrics.json  video_feel_report.json  production_report.md  review_receipt.md  scene_cuts.json  ocr_readability.json  render_trace.json  anti_ppt_audit.json
 ├─ 08_export/ master_16x9.mp4  vertical_9x16.mp4  cover_16x9_*.png  cover_9x16_*.png  publish.md
 └─ 09_growth/ post_publish_review.md  experiments.json
 ```
 
-## 重点开源项目接入工作流（v1.4）
+## 重点开源项目接入工作流（v1.5）
+- **Canvas 2D / WebGL / WebGPU 引擎路线**：阶段4 `toolchain_plan.json` 可用 `canvas2d`/`webgl`/`webgpu` 作 master_engine 或 shot_routes；Canvas 2D 做程序化 2D/数据/粒子/2.5D 视差，WebGL 做真实透视/着色器/实例化/强立体 hero，WebGPU 仅实测支持时；与 HyperFrames 混合用 `embedded_canvas`/`embedded_webgl`/`embedded_webgpu`。
 - **Cinema DNA（VK-320，未声明许可）**：阶段0/2/3 风格与分镜灵感（机位/光线/色彩/胶片质感）；只参考不直接复制/安装，fallback mg-styles-15/reelmimic/本机 preset/OpenMontage gallery。
 - **VoxCPM VK-331 / LuxTTS VK-332 / sopro VK-333 / ZONOS3-Mini VK-334 / yovoice VK-335**：阶段2「口播音色」开源候选池（Frank-V1 默认已就绪）；需安装/权重/许可评估+短句试配 proof；未获批/不达标题 fallback Frank-V1/现有音色。
 - **dsh-video-storyboard VK-307**：阶段3/9 对参考片/样片生成带时间码分镜图/transcript/音频包络辅助连续性/竞品拆解，存 `07_qa/ref_storyboards/`；未装 fallback PySceneDetect/ffmpeg+WhisperX+人工。

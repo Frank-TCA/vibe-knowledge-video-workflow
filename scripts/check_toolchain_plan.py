@@ -13,9 +13,9 @@ import argparse
 import json
 import sys
 
-MASTER_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "fframes", "kinetograph", "videoflow", "custom"}
-ENGINE_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "fframes", "kinetograph", "videoflow", "gsap", "canvas", "svg", "other"}
-MODES = {"native", "embedded_three", "pre_render_asset", "subcomposition", "external_pre_render"}
+MASTER_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "canvas2d", "webgl", "webgpu", "fframes", "kinetograph", "videoflow", "custom"}
+ENGINE_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "canvas2d", "webgl", "webgpu", "fframes", "kinetograph", "videoflow", "gsap", "canvas", "svg", "other"}
+MODES = {"native", "embedded_canvas", "embedded_webgl", "embedded_webgpu", "embedded_three", "pre_render_asset", "subcomposition", "external_pre_render"}
 
 
 def validate(tp, storyboard=None):
@@ -25,7 +25,7 @@ def validate(tp, storyboard=None):
     me = tp.get("master_engine")
     if me not in MASTER_ALLOWED:
         errs.append("master_engine must be one of %s" % sorted(MASTER_ALLOWED))
-    if me in ("hyperframes", "remotion") and me not in (tp.get("local_probe") or {}):
+    if me in ("hyperframes", "remotion", "canvas2d", "webgl", "webgpu") and me not in (tp.get("local_probe") or {}):
         warnings.append("local_probe has no explicit entry for master_engine %r; record real local availability." % me)
     for k in ("master_engine_why", "master_license_status", "fallback_plan"):
         if not isinstance(tp.get(k), str) or len(tp.get(k, "").strip()) < 5:
@@ -70,6 +70,9 @@ def validate(tp, storyboard=None):
             errs.append("shot_routes[%d] local_ready=false requires fallback_engine." % i)
         if not isinstance(r.get("purpose"), str) or len(r.get("purpose", "").strip()) < 2:
             errs.append("shot_routes[%d].purpose required." % i)
+        vr = r.get("visual_role")
+        if vr is not None and vr not in {"hero", "space", "data", "typography", "overlay", "environment", "other"}:
+            errs.append("shot_routes[%d].visual_role invalid: %r" % (i, vr))
     if storyboard is not None:
         shots = storyboard.get("shots") if isinstance(storyboard, dict) else None
         if not isinstance(shots, list) or not shots:
