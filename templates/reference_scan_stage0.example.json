@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "stage": "stage0",
+  "project": "example",
+  "date": "2026-12-19",
+  "source_data": "references/archive/projects.json（清单 v2.0，340 仓）",
+  "scanned_total": 340,
+  "expected_total": 340,
+  "scanned_by_category": {
+    "P00": 46, "P01": 13, "P02": 60, "P03": 14, "P04": 11, "P05": 13,
+    "P06": 18, "P07": 7, "P08": 17, "P09": 8, "P10": 22, "P11": 34,
+    "P12": 20, "P13": 13, "P14": 20, "P15": 24
+  },
+  "scan_method": "全量 340 仓逐条/按 16 能力域遍历 + 关键词检索；不是只查 star 常用库；记录参考、改造、弃用与自研理由",
+  "reference_hits": [
+    {"id": "VK-320", "name": "dacnay816y62-hub/cinema-dna-21x9x3", "reference_type": "inspiration", "used_for": "大远景/光影/镜头语言参考（仅参考，不采用）", "notes": "许可未声明，只作风格与分镜灵感，不复制/不安装"},
+    {"id": "VK-322", "name": "X-RayLuan/awesome-opus-5-5-video-prompts", "reference_type": "reference_only", "used_for": "大远景/光时间提示词灵感", "notes": "只借鉴结构，导演改写为自己的视觉方案"},
+    {"id": "VK-325", "name": "pmndrs/postprocessing", "reference_type": "candidate_to_adapt", "used_for": "景深/光晕/调色参考，若选 WebGL 路线再评估", "notes": "非强制采用；由导演按画面/性能决定"},
+    {"id": "VK-311", "name": "blender/blender", "reference_type": "candidate_to_self_build", "used_for": "微距材质/光线参考；也可自研 Canvas 2.5D 替代", "notes": "不强制安装；先探测/许可/成本"}
+  ],
+  "per_scheme_refs": [
+    {
+      "scheme": "示例方案 A",
+      "reference_ids": ["VK-320", "VK-322", "VK-325"],
+      "decision": "reference_only_and_self_create",
+      "decision_note": "全量参考后不照搬任何仓库；大远景/微距/光时间用自研 Canvas 2.5D 实现，postprocessing 仅作后期参考。"
+    }
+  ],
+  "director_decision": "全量检索与参考完成；采用/优化/自研由导演综合故事感/画面感/电影感/爆款潜力最终决定；本示例选择参考后自研，不采用任何开源资产。",
+  "director_decision_basis": "参考池用于灵感与可行性验证，不是采用/评分/安装门槛；最终目标优先，不因 star/清单/评分替导演决定。"
+}

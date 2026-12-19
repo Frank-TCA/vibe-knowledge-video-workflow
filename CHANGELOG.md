@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.7.0**。
 
+## [v1.9.0] - 2026-12-19
+
+**导演中心制修订：全量开源资产检索与参考是硬要求，最终采用/优化/自研由导演决定。**
+
+### 变更
+
+- **阶段0与阶段4必须全量检索与参考 340 个开源仓库**（按 16 能力域/关键词/逐条；不得只看 star/常用库）；检索与参考是强制过程，**采用不是强制的**。
+- **阶段0**：写 `00_brief/reference_scan_stage0.json`（`scanned_total=340`、`scanned_by_category`、`reference_hits≥3`、`per_scheme_refs`、`director_decision`；`scripts/check_reference_scan.py` 校验）；每套方案至少列出 3 项参考资产（覆盖大远景/贴身细节/光时间；仅参考，不要求采用/评分）。
+- **阶段4**：写 `04_assets/selection/scan_coverage.json`（全量340；`check_reference_scan.py` 校验）；六维评分/candidates/scoring 仍为可选参考工具；不强制逐项评分/3–5候选/安装/采用/`primary=eligible最高分`/固定 backup 数量。
+- **导演最终综合判断权与决策权**：在完整参考基础上，导演最终决定 **采用 / 优化 / 改造 / 弃用 / 自研 / 本机 / 经批准商业方案**，记录在 `04_assets/selection/director_decision.md`（或 chosen_assets.json.director_decision），含参考依据、理由、取舍、风险、许可/成本。
+- 新增 `templates/reference_scan_stage0.example.json`、`scripts/check_reference_scan.py`；更新 canonical workflow、SKILL、AGENTS、README、templates、check_repo；版本 v1.9.0。
+- 不可越过：用户确认关口、事实、许可/付费、安全与交付约定。
+
 ## [v1.8.0] - 2026-12-19
 
 **导演中心制：开源资产仅作参考，导演对创作拥有最终判断权与决策权。**
