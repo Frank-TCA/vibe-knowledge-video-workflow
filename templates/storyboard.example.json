@@ -123,7 +123,8 @@
         "beat_index": 1,
         "link_strength": 4,
         "notes": "形状+运动方向延续，禁止无锚点硬切"
-      }
+      },
+      "dramatization_ref": "B01"
     },
     {
       "shot_id": "S02",
@@ -232,7 +233,8 @@
         "beat_index": 2,
         "link_strength": 4,
         "notes": "动作进行中切入下一镜，柱形与三层结构同构"
-      }
+      },
+      "dramatization_ref": "B02"
     },
     {
       "shot_id": "S03",
@@ -330,7 +332,8 @@
         "beat_index": 3,
         "link_strength": 4,
         "notes": "拆解动作收束为聚合动作，保持中心聚焦"
-      }
+      },
+      "dramatization_ref": "B03"
     },
     {
       "shot_id": "S04",
@@ -439,7 +442,8 @@
         "beat_index": 4,
         "link_strength": 5,
         "notes": "最强 hero 收益镜头；光点颜色/形状成为结尾印记"
-      }
+      },
+      "dramatization_ref": "B04"
     },
     {
       "shot_id": "S05",
@@ -534,7 +538,8 @@
         "beat_index": 0,
         "link_strength": 0,
         "notes": "片尾收束；无下一镜"
-      }
+      },
+      "dramatization_ref": "B05"
     }
   ],
   "fps": 30

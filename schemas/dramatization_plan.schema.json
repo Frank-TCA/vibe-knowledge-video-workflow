@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/vibe-knowledge-video-workflow/schemas/dramatization_plan.schema.json",
+  "title": "Dramatization Plan（故事被演在画面里的戏剧动作计划）",
+  "type": "object",
+  "required": ["schema_version", "story_premise", "protagonist", "stakes", "rule", "beats", "scenes"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "project": {"type": "string"},
+    "story_premise": {"type": "string", "minLength": 8},
+    "protagonist": {"type": "string", "minLength": 2},
+    "stakes": {"type": "string", "minLength": 4},
+    "rule": {"const": "show_dont_tell"},
+    "beats": {
+      "type": "array", "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["beat_id", "beat_function", "story_question", "actor", "desire", "obstacle", "visible_action", "reaction", "consequence", "before_state", "after_state", "proof", "on_screen_text_role", "shots", "motif_transition", "dramatization_type"],
+        "properties": {
+          "beat_id": {"type": "string"},
+          "beat_function": {"enum": ["hook", "setup", "escalate", "evidence", "turn", "payoff", "breathe", "callback"]},
+          "story_question": {"type": "string", "minLength": 3},
+          "actor": {"type": "string", "minLength": 1},
+          "desire": {"type": "string", "minLength": 1},
+          "obstacle": {"type": "string", "minLength": 1},
+          "visible_action": {"type": "string", "minLength": 4},
+          "reaction": {"type": "string", "minLength": 2},
+          "consequence": {"type": "string", "minLength": 2},
+          "before_state": {"type": "string", "minLength": 1},
+          "after_state": {"type": "string", "minLength": 1},
+          "proof": {"type": "string", "minLength": 3},
+          "on_screen_text_role": {"enum": ["keyword", "number", "quote", "subtitle", "label", "cta"]},
+          "shots": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "motif_transition": {"type": "string", "minLength": 2},
+          "dramatization_type": {"enum": ["physical_action", "object_transformation", "character_action", "spatial_journey", "experiment_demo", "data_physicalization", "metaphor_metamorphosis", "typography_only"]}
+        },
+        "additionalProperties": true
+      }
+    },
+    "scenes": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["scene_id", "beat_ids", "shots", "micro_arc", "question_answered"],
+        "properties": {
+          "scene_id": {"type": "string"},
+          "beat_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "shots": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "micro_arc": {"type": "string", "minLength": 4},
+          "question_answered": {"type": "string", "minLength": 2}
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

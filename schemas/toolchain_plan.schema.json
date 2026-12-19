@@ -26,6 +26,7 @@
         "threejs",
         "blender",
         "canvas2d",
+        "canvas25d",
         "webgl",
         "webgpu",
         "fframes",
@@ -74,6 +75,7 @@
               "threejs",
               "blender",
               "canvas2d",
+              "canvas25d",
               "webgl",
               "webgpu",
               "fframes",
@@ -89,6 +91,7 @@
             "enum": [
               "native",
               "embedded_canvas",
+              "embedded_canvas25d",
               "embedded_webgl",
               "embedded_webgpu",
               "embedded_three",

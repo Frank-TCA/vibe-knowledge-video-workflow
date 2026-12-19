@@ -48,6 +48,37 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 
 ---
 
+## 最新调整：Canvas 2.5D 引擎 + 故事演出层（让故事被“演”在画面里）
+
+### Canvas 2.5D 加入多引擎路由
+
+- 新增引擎 **`canvas25d`（Canvas 2.5D）**：用 ≥3 个 Canvas 2D 独立视差层 + 前景遮挡 + 景深/尺度/体积光 + 相机 2D 推拉/横移/环绕式变换，制造真实 2.5D 空间；可作 `master_engine` 或 `shot_routes.engine`，嵌入 HyperFrames 用 `embedded_canvas25d`。
+- 与 `canvas2d` 的区别：Canvas 2D 是平面/程序化 2D；Canvas 2.5D 必须测到**层间视差、遮挡关系、主体运动**，不得只是平面大字+光晕。强 3D hero 仍优先 `webgl`/`threejs`/`blender`。
+- `schemas/toolchain_plan.schema.json`、`scripts/check_toolchain_plan.py` 已允许 `canvas25d` 及 `embedded_canvas25d`；`visual_role` 可选 `hero/space/data/typography/overlay/environment/other`。
+
+### 故事演出层：`02_story/dramatization_plan.json`（v1.6，阶段3硬规则）
+
+先决定“故事怎么被演出来”，再写 storyboard：
+
+- 顶层：`story_premise`、`protagonist`、`stakes`、`rule="show_dont_tell"`、`beats[]`、`scenes[]`。
+- 每个 beat 必填：`beat_id, beat_function, story_question, actor, desire, obstacle, visible_action, reaction, consequence, before_state, after_state, proof, on_screen_text_role, shots[], motif_transition, dramatization_type`。
+- `visible_action` 必须是可见动作/变形/碰撞/生长/拆解/聚合/移动，不能写“展示/说明/介绍/放大/滑入/淡入”；`proof` 不能只是字幕/旁白；`before_state ≠ after_state`。
+- 硬门槛：**dramatized beat ratio（非 typography_only）≥70%**；连续 2 个 `typography_only` 失败；前 3 个 beat 不得全为 `typography_only`；`scenes[]` 为 **3–5 镜小场**（setup→struggle→turn/payoff），写 `micro_arc` + `question_answered`，覆盖全部 beats/shots；一镜只属一个 beat。
+- **storyboard 每镜必须 `dramatization_ref = beat_id`** 且与 beat.shots 一致；`shot_function/state_change/subject_action/motion_plan/shot_link` 必须实现该 beat 的动作/后果/衔接。
+- **定义**：关掉声音、不看字幕也能看出“谁想要什么→遇到什么阻力→做了什么→发生什么后果”；屏幕文字只做关键词/数字/引语/字幕/标注/CTA，论证由动作、物体、空间事件承担。
+- 新增：`schemas/dramatization_plan.schema.json`、`templates/dramatization_plan.example.json`、`scripts/check_dramatization.py`。
+
+### 反伪 PPT 审计新增“故事演出”口径
+
+- `render_trace.json` 逐镜新增 `dramatization_ref`、`visible_story_event`，`consumed_fields` 必须实际消费 `dramatization_ref`；
+- `anti_ppt_audit.json` 新增：`dramatized_shot_ratio ≥ 70%`、`headline_card_ratio_measured ≤ 20%`、`max_visible_story_event_gap_s ≤ 12s`、`muted_story_pass = true`；
+- 与既有阈值一起校验（模板/布局多样性、纯文字卡、仅背景运动、hero 运动、边界连续性、独立切点、self_assessed=false、score≥80）。
+
+```bash
+python scripts/check_dramatization.py templates/dramatization_plan.example.json --storyboard templates/storyboard.example.json
+python scripts/check_anti_ppt.py templates/anti_ppt_audit.example.json --trace templates/render_trace.example.json --storyboard templates/storyboard.example.json
+```
+
 ## 最新调整：多引擎加入 Canvas 2D / WebGL / WebGPU + 反伪 PPT 审计
 
 ### 多引擎路由
@@ -287,9 +318,9 @@ vibe-knowledge-video-workflow/
 ├─ templates/
 │  ├─ narrative_arc.example.md  rewrite.example.md  retention_curve.example.md
 │  ├─ brief.example.md  look_kit.example.md  publish.example.md
-│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  storyboard.example.json  storyboard.example.md  continuity_matrix.example.json  render_trace.example.json  anti_ppt_audit.example.json
+│  ├─ experiments.example.json  beatgrid.example.json  director_plan.example.json  toolchain_plan.example.json  dramatization_plan.example.json  storyboard.example.json  storyboard.example.md  continuity_matrix.example.json  render_trace.example.json  anti_ppt_audit.example.json
 │  └─ selection/ (needs.example.md candidates/scoring/chosen_assets/scan_coverage .example.json)
-├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_selection.py check_repo.py check_anti_ppt.py export_storyboard_md.py)
+├─ scripts/ (check_beatgrid.py check_director_plan.py check_toolchain_plan.py check_storyboard.py check_dramatization.py check_selection.py check_repo.py check_anti_ppt.py export_storyboard_md.py)
 └─ .github/ (ISSUE_TEMPLATE/ + PULL_REQUEST_TEMPLATE.md)
 ```
 
@@ -322,6 +353,7 @@ python scripts/check_repo.py
 python scripts/check_beatgrid.py templates/beatgrid.example.json
 python scripts/check_director_plan.py templates/director_plan.example.json --beatgrid templates/beatgrid.example.json
 python scripts/check_toolchain_plan.py templates/toolchain_plan.example.json --storyboard templates/storyboard.example.json
+python scripts/check_dramatization.py templates/dramatization_plan.example.json --storyboard templates/storyboard.example.json
 python scripts/check_storyboard.py templates/storyboard.example.json --beatgrid templates/beatgrid.example.json
 python scripts/export_storyboard_md.py templates/storyboard.example.json -o templates/storyboard.example.md
 python scripts/check_anti_ppt.py templates/anti_ppt_audit.example.json --trace templates/render_trace.example.json --storyboard templates/storyboard.example.json

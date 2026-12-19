@@ -13,9 +13,9 @@ import argparse
 import json
 import sys
 
-MASTER_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "canvas2d", "webgl", "webgpu", "fframes", "kinetograph", "videoflow", "custom"}
-ENGINE_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "canvas2d", "webgl", "webgpu", "fframes", "kinetograph", "videoflow", "gsap", "canvas", "svg", "other"}
-MODES = {"native", "embedded_canvas", "embedded_webgl", "embedded_webgpu", "embedded_three", "pre_render_asset", "subcomposition", "external_pre_render"}
+MASTER_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "canvas2d", "canvas25d", "webgl", "webgpu", "fframes", "kinetograph", "videoflow", "custom"}
+ENGINE_ALLOWED = {"hyperframes", "remotion", "threejs", "blender", "canvas2d", "canvas25d", "webgl", "webgpu", "fframes", "kinetograph", "videoflow", "gsap", "canvas", "svg", "other"}
+MODES = {"native", "embedded_canvas", "embedded_canvas25d", "embedded_webgl", "embedded_webgpu", "embedded_three", "pre_render_asset", "subcomposition", "external_pre_render"}
 
 
 def validate(tp, storyboard=None):
@@ -25,7 +25,7 @@ def validate(tp, storyboard=None):
     me = tp.get("master_engine")
     if me not in MASTER_ALLOWED:
         errs.append("master_engine must be one of %s" % sorted(MASTER_ALLOWED))
-    if me in ("hyperframes", "remotion", "canvas2d", "webgl", "webgpu") and me not in (tp.get("local_probe") or {}):
+    if me in ("hyperframes", "remotion", "canvas2d", "canvas25d", "webgl", "webgpu") and me not in (tp.get("local_probe") or {}):
         warnings.append("local_probe has no explicit entry for master_engine %r; record real local availability." % me)
     for k in ("master_engine_why", "master_license_status", "fallback_plan"):
         if not isinstance(tp.get(k), str) or len(tp.get(k, "").strip()) < 5:

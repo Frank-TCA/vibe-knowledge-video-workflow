@@ -103,7 +103,8 @@
           "shot_function",
           "state_change",
           "visual_intensity",
-          "shot_link"
+          "shot_link",
+          "dramatization_ref"
         ],
         "properties": {
           "shot_id": {
@@ -435,6 +436,10 @@
               }
             },
             "additionalProperties": true
+          },
+          "dramatization_ref": {
+            "type": "string",
+            "description": "对应 02_story/dramatization_plan.json 的 beat_id"
           }
         },
         "additionalProperties": true

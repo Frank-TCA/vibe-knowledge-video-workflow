@@ -41,7 +41,7 @@
   │        ▲【关口 2：9 项全部确认】
   ├─③ 事实核查 + 故事导演设计 + 分镜 ──→ director_plan.json / rhythm_plan.json / storyboard.json / hook_variants.json / look_kit.md / 必做 animatic
   │        ▲【关口 3：分镜落盘回执 → 提问采用/修改；确认采用后才进入阶段 4/5/6 样片生产】
-  ├─④ 全量资产深挖与选型 + 工具链路由 ──→ toolchain_plan.json（按镜选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/WebGL/WebGPU/fframes/kinetograph/VideoFlow/混合 + fallback）+ selection/（needs→candidates→scoring→chosen_assets→scan_coverage→proof）+ 04_assets
+  ├─④ 全量资产深挖与选型 + 工具链路由 ──→ toolchain_plan.json（按镜选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow/混合 + fallback）+ selection/（needs→candidates→scoring→chosen_assets→scan_coverage→proof）+ 04_assets
   ├─⑤ 音频轨 ──→ beatgrid.json + downbeats.md + bgm.wav + sfx.wav + vo_sample.wav/mix_sample.wav（B 版对应 _B）
   ├─⑥ 前 5 镜冷开场样片 A/B ──→ sample_first5.mp4 / sample_first5_B.mp4 + check.md / check_B.md
   │        ▲【关口 4：A/B 钩子选择 + 样片确认；确认后直接进入阶段 8】
@@ -293,7 +293,7 @@
 
 ### 6.2 分镜表（shot-first）与镜头语言六问
 
-**`storyboard.json` 字段**：`shot_id, scene_id, act, start, duration, copy_lines, beat_index, downbeat_index, change_events, shot_size, composition, subject_action, bg_motion, depth_layers, lighting, lens, camera_move, focus, gaze_target, text_role, narrative_purpose, narrative_link_to_next, retention_task, shot_function, state_change, visual_intensity, memory_point_refs, memory_symbol_ref, visual_peak, motif_before, motif_after, visual_metaphor, motion_verbs, motion_plan, motion_layers, transition_in, exit_transition, sfx_layer, sfx, assets, safe_note, rewrite_ref, shot_link`。**其中 `shot_link` 是 v1.4 新增的镜头缝合层（见 6.2.1）**。
+**`storyboard.json` 字段**：`shot_id, scene_id, act, start, duration, copy_lines, beat_index, downbeat_index, change_events, shot_size, composition, subject_action, bg_motion, depth_layers, lighting, lens, camera_move, focus, gaze_target, text_role, narrative_purpose, narrative_link_to_next, retention_task, **dramatization_ref**, shot_function, state_change, visual_intensity, memory_point_refs, memory_symbol_ref, visual_peak, motif_before, motif_after, visual_metaphor, motion_verbs, motion_plan, motion_layers, transition_in, exit_transition, sfx_layer, sfx, assets, safe_note, rewrite_ref, shot_link`。**其中 `shot_link` 是 v1.4 新增的镜头缝合层（见 6.2.1）**。
 
 每镜必须回答**镜头表六问**（写入字段；不是只写“放什么图”）：
 1. **叙事目的 `narrative_purpose`**：这一镜在七拍叙事弧线中承担什么（引起冲突/给证据/制造代价/情绪转折/顿悟/回扣/留白）？删掉会损失什么？
@@ -302,6 +302,18 @@
 4. **镜头如何运动 `camera_move` + `lens`**：推/拉/横移/跟随/环绕/升降/俯冲/视差；镜头焦段（广角/标准/长焦/微距）；有动机、有加减速。
 5. **声音如何强化 `sfx_layer` + `sfx`**：谁发声、何时、落哪个重拍、情绪作用（自动设计，不用户确认）。
 6. **如何接下一镜 `exit_transition` + `narrative_link_to_next`**：形状/方向/运动/因果/情绪如何延续；禁止无意义碎片切换。
+
+#### 6.2.-1 故事演出层 / `dramatization_plan.json`（v1.6 新增，硬规则；先决定“故事怎么被演出来”，再写分镜）
+
+- **阶段3必须先产出 `02_story/dramatization_plan.json`，再写 `storyboard.json`**；校验脚本 `scripts/check_dramatization.py`（示例 `templates/dramatization_plan.example.json`）。不允许直接拿改写稿逐句配图/写标题卡。
+- 必填顶层：`story_premise`、`protagonist`、`stakes`、`rule="show_dont_tell"`、`beats[]`、`scenes[]`。
+- 每 `beat` 必填：`beat_id, beat_function, story_question, actor, desire, obstacle, visible_action, reaction, consequence, before_state, after_state, proof, on_screen_text_role, shots[], motif_transition, dramatization_type`。
+  - `dramatization_type`：`physical_action / object_transformation / character_action / spatial_journey / experiment_demo / data_physicalization / metaphor_metamorphosis / typography_only`；
+  - 抽象概念要拟人化/物化为“有目标、有阻力、有后果”的系统；`visible_action` 必须是可见动作/变形/碰撞/生长/拆解/聚合/移动，不能写“展示/说明/介绍/放大/滑入/淡入”；`proof` 必须是画面可见证据，不能只是字幕/旁白；`before_state ≠ after_state`。
+- **硬门槛**：dramatized beat ratio（非 `typography_only`）**≥70%**；连续 2 个 `typography_only` 失败；前 3 个 beat 不得全为 `typography_only`；`scenes[]` 是 **3–5 镜小场**（setup→struggle→turn/payoff），每场写 `micro_arc` + `question_answered`，覆盖全部 beats/shots；一镜只能属于一个 beat。
+- **故事board 每镜必须 `dramatization_ref = beat_id`**，且与 beat 的 `shots[]` 一致；`shot_function / state_change / subject_action / motion_plan / shot_link` 必须实现该 beat 的可见动作/后果/衔接。
+- **“故事被演在画面里”的定义**：关掉声音、不看字幕，也能从画面看出“谁想要什么 → 遇到什么阻力 → 做了什么 → 发生什么反应 → 得到什么后果”；屏幕文字只承担 `on_screen_text_role`（关键词/数字/引语/字幕/标注/CTA），论证由动作、物体、空间事件承担。只换标题/数字/背景色、主体没有可见状态变化的镜头不算演出；`headline_card`/`typography_only` 不能成为主叙事。
+- 渲染器必须消费 `dramatization_ref` 与 `visible_story_event`（7.2 `render_trace.json`）；只在 JSON 里写 beat、成片里仍是一页页大字 → 审计 FAIL。
 
 #### 6.2.0 分镜设计强度（v1.4 新增，硬规则；专门解决“每镜单独看都弱、只是说明卡片/配图”）
 
@@ -392,12 +404,13 @@
 1. **先发《分镜落盘回执》（不提问）**：在会话中给出以下文件的**绝对落盘路径 + 可点击 Markdown 链接**，并核对存在性、文件大小：
    - `02_story/storyboard.json`（主分镜、唯一事实来源）
    - **`02_story/storyboard.md`（可读版分镜；用户先读这个）**
+   - **`02_story/dramatization_plan.json`（故事演出层）**
    - `02_story/continuity_matrix.json`（镜头缝合矩阵）
    - `02_story/director_plan.json`、`02_story/rhythm_plan.json`
    - `02_story/hook_variants.json`（A/B 前 5 镜覆盖）
    - `02_story/animatic/animatic_report.md`（四段预演自查）
    - 必要时附 `visual_style.md`、`look_kit.md`、`facts.md`
-   回执摘要至少含：镜头数/总时长、**连续性 pair_count / pair_pass_ratio=100% / avg_link_strength≥4.0 / primary_link 类型数 ≥4 / 连续相同主链最大≤2**、每镜 `depth_layers`/hero 镜头统计、`shot_function`/`visual_intensity` 曲线摘要、七拍覆盖、`memory_symbol` 出场次数、钩子 A/B 差异、animatic 是否通过。示例链接：`[storyboard.json](<D:\...\project-<slug>\02_story\storyboard.json>)`、`[storyboard.md](<...>)`、`[continuity_matrix.json](<...>)`；**用户先读 md，再确认采用/修改**。
+   回执摘要至少含：镜头数/总时长、**连续性 pair_count / pair_pass_ratio=100% / avg_link_strength≥4.0 / primary_link 类型数 ≥4 / 连续相同主链最大≤2**、`dramatized_beat_ratio≥70%`、每镜 `depth_layers`/hero 镜头统计、`shot_function`/`visual_intensity` 曲线摘要、七拍覆盖、`memory_symbol` 出场次数、钩子 A/B 差异、animatic 是否通过。示例链接：`[storyboard.json](<D:\...\project-<slug>\02_story\storyboard.json>)`、`[storyboard.md](<...>)`、`[continuity_matrix.json](<...>)`；**用户先读 md，再确认采用/修改**。
 2. **回执发出之后，才可提出【关口 3 · 分镜确认】问题**：向用户确认——“是否采用当前分镜（adopt）？还是需要修改？”并列出可改项（镜号/时长/镜头衔接/构图/动作/运镜/动效/转场/镜头语法/记忆符号/钩子 A/B；对 9 项有影响时说明需回阶段2）。
    - 若可分两条消息：**先发《分镜落盘回执》，再发关口 3 问题**；若同一条消息：完整回执块必须出现在问题之前并用分隔线隔开。**不得先提问再补路径；未报绝对路径视为尚未交分镜，不得提问关口 3/4。**
 3. **用户明确“采用/确认”后**：分镜基线锁定（记录 `storyboard.json` 与 `storyboard.md` 的版本/哈希与确认轮次），才可进入 **阶段 4 资产选型+工具链路由 → 阶段 5 音频轨 → 阶段 6 样片 A/B**；未获确认不得生成样片，也不得进入阶段 4/5 的生产执行（可先做只读资料调研，但不得落 `04_assets/`、不得出样片）。
@@ -422,9 +435,10 @@
 | 实时 WebGL 3D/2.5D 空间、可旋转相机、景深/透视、粒子/着色器、3D 模型/数据可视化、强立体 hero 镜头、交互式空间 | **Three.js** | 需要真实透视、相机环绕/推拉、世界空间层次、shader/后处理；或抽象概念需要“能走进去”的空间 | MIT；建议嵌入 HyperFrames/Remotion 同一 HTML 时间线（canvas + 显式时间驱动），或同参数预渲成素材；必须控制性能/逐帧确定（无运行时随机/网络）；降级：2.5D SVG/GSAP 分层视差或 Blender 预渲 |
 | 离线高保真 3D hero 镜头：复杂几何/雕刻、光线追踪/全局光照、体积光/雾、玻璃/金属/布料、物理/流体/烟雾模拟、复杂材质/角色 | **Blender（bpy/脚本或手动工程）** | 2D/实时 WebGL 达不到电影质感，或一个高价值 hero 镜头值得投入离线渲染；不是每镜都用 | GPL（脚本/工程按其 GPL 义务；输出视频/图像通常不要求 GPL，具体用法自查）；**预渲染**为 PNG 序列/带 alpha 的 ProRes/WebM/MP4，作为 HyperFrames/Remotion 的素材，不直接做样片主时间线；显式估算 CPU/GPU 渲染时长与重渲成本；不满足预期时降级 Three.js/2.5D；缺 Blender/需安装/插件付费先取得同意 |
 | 纯 2D 程序化绘制/数据可视化/粒子/生成式纹理/2.5D 视差、无需 WebGL 3D 的镜头 | **Canvas 2D（`canvas2d`）** | 需要逐帧可控的 Canvas 2D 绘制：数据图表、流程/网络/粒子、2D 形变、遮罩、程序化纹理、2.5D 分层；可作为 `master_engine` 或嵌入 HyperFrames 的 `embedded_canvas`；**必须画出主体状态变化/空间运动，不得只做背景光晕** | 浏览器/无头 Chrome 原生 Canvas 2D，无外部依赖；逐帧确定性、固定种子；2D 不是真 3D；若需真实透视/景深/强立体，升级 WebGL/Three.js 或 Blender 预渲 |
+| Canvas 2.5D 分层视差/伪 3D 空间/前景遮挡/景深/视差镜头（无需真 3D 引擎，但要强空间感） | **Canvas 2.5D（`canvas25d`）** | 用多层 Canvas 2D 合成制造真实 2.5D 空间：≥3 个独立视差层、前景遮挡、尺度/景深/明暗/体积光、相机推拉/横移/环绕式 2D 变换；必须画主体运动与层间遮挡关系，不得只是平面大字+光晕；可作 `master_engine` 或嵌入 `embedded_canvas25d`；与纯平面 `canvas2d`、真 3D `threejs/webgl` 区分 | 无外部 3D 依赖；逐帧确定性、固定种子；不是真 3D 透视，强 hero 仍优先 WebGL/Three.js/Blender；proof 必须测到至少 3 层视差/遮挡；否则降级 `canvas2d` 或升级 `webgl`/`threejs` |
 | 真实 WebGL 2D/3D、着色器、粒子/实例化、强立体/电影感 hero 镜头（非 Three.js 也可） | **WebGL（`webgl`）** | 需要真实透视、景深/遮挡/光线、shader、ray-march、粒子/实例化、后处理，且希望不引入 Three.js 时；可作 `master_engine` 或作为 `embedded_webgl` 嵌入主时间线；与 `threejs` 区分：Three.js 是 WebGL 上层框架，`webgl` 为原生/轻量 WebGL 路线 | WebGL 本身开放标准；自写 shader/库按其许可；需真实探测无头 Chrome/GPU 可用性；固定时间/种子、无运行时随机；性能不足降级 Three.js 轻量/2.5D 或 Blender 预渲 |
 | 下一代 GPU 计算/高密度粒子/超大实例（仅本机已验证时） | **WebGPU（`webgpu`）** | 仅在无头浏览器/渲染器实测支持 WebGPU 且确有性能/效果收益时；不默认启用 | 兼容性/驱动风险高；不可用→fallback WebGL/Canvas2D/预渲；需记录探测结果与版本 |
-| 现成开源效果/组件/项目 | **阶段4全量340仓 + 本机/registry/Look Kit** | 需要现成转场、动效、图表、3D、shader、字体或素材，并经过六维评分与 proof | 按 `selection/` 选型；`engine_compatibility` 不再只写 HyperFrames，须列清可运行于 `hyperframes / remotion / threejs / blender / canvas2d / webgl / webgpu / fframes / kinetograph / videoflow / gsap / canvas / svg` 中哪些；动态库需外部安装/付费先同意；静态/UI 卡片不因 star 高入选 |
+| 现成开源效果/组件/项目 | **阶段4全量340仓 + 本机/registry/Look Kit** | 需要现成转场、动效、图表、3D、shader、字体或素材，并经过六维评分与 proof | 按 `selection/` 选型；`engine_compatibility` 不再只写 HyperFrames，须列清可运行于 `hyperframes / remotion / threejs / blender / canvas2d / canvas25d / webgl / webgpu / fframes / kinetograph / videoflow / gsap / canvas / svg` 中哪些；动态库需外部安装/付费先同意；静态/UI 卡片不因 star 高入选 |
 | 备选高性能代码视频引擎（可选） | **fframes（VK-312, MIT） / kinetograph（VK-313, Apache-2.0） / VideoFlow（VK-314, Apache-2.0）** | 本机已装/团队愿意试验，且目标场景是高速程序化渲染/Agent 批产/Web 可移植时；须与 H/R 同场对比（storyboard 复现、重拍对齐、确定性、可读、性能） | `toolchain_plan.master_engine/shot_routes` 可标 `fframes / kinetograph / videoflow`；每种必须做 0.5–2s proof；不达标或未安装/未获批则 fallback HyperFrames/Remotion；不因 fresh/star 直接当选 |
 | 电影感后期（Three.js 路线） | **pmndrs/postprocessing（VK-325, Zlib）** | 选择 Three.js 做 hero/3D 镜头时作为默认后期候选：Bloom、景深、SSAO、色差、噪声、调色；先 proof 画面质感与性能 | 加进 `director_plan.cinematic_depth`/Three.js 子路线；性能超限降级轻量 shader/2.5D；不是独立主引擎 |
 | 可选 AI 补充生成（仅经同意） | **Wan2.2（VK-323, Apache-2.0）/ LTX-2（VK-324, Apache-2.0）** | 仅当用户明确要求/批准、且本地算力与下载成本可接受时，用于补充镜头/AI 素材；不作为默认/必需路径 | 记录在 `external_tools`/`brief.md` 的付费与授权；未批准不得下载/运行/使用；不达标或成本超限 fallback 代码/2.5D/Blender |
@@ -433,8 +447,8 @@
 **决策步骤（每片做一次，分镜/资产变动时重做）**：
 1. 读 `narrative_arc.md`/`director_plan.json`/`storyboard.json` 每镜 `narrative_purpose` + `cinematic_depth` + `memory_symbol` + 视觉峰值；列出每镜“必须靠什么实现”（2D 数据/动字、2.5D 空间、实时 3D、离线电影 hero、React 模板等）。
 2. **真实环境探测**：检查本机已装工具与版本/路径（HyperFrames、Remotion 依赖、Three.js 包、Blender、Canvas 2D/无头 Chrome、WebGL/WebGPU 支持、ffmpeg 等）和可用性/许可（尤其 Remotion 公司授权、Blender 是否安装）；不要声称可用未安装的引擎。**缺失工具的安装/下载/付费/授权先向用户取得明确同意**；未获批/未就绪必须走可用 fallback，不得阻塞也不得假装能渲。
-3. 选 `master_engine`（主时间线通常 HyperFrames（默认）或 Remotion（React 复用且授权允许）；纯程序化 2D/WebGL 片可用 `canvas2d`/`webgl` 作主引擎；不建双主时间线）+ `shot_routes[]`（每镜的 engine、integration_mode、purpose、fallback）。
-4. 允许**混合**：如 S03/S04 的 3D 高峰用 **Three.js / WebGL 嵌入 HyperFrames** 或 **Blender 预渲 alpha 素材进 HyperFrames**；数据/粒子/生成式 2D 高峰可用 **Canvas 2D 嵌入（embedded_canvas）**；其余字幕/图表/转场走 HyperFrames；若全片已有强 React 资产则整体 Remotion，3D 镜头仍可嵌 Three.js/Blender 素材。**一个主时间线最终合成，所有子渲输出带精确 `start/duration` 与帧率/分辨率/色彩一致**。
+3. 选 `master_engine`（主时间线通常 HyperFrames（默认）或 Remotion（React 复用且授权允许）；纯程序化 2D/2.5D/WebGL 片可用 `canvas2d`/`canvas25d`/`webgl` 作主引擎；不建双主时间线）+ `shot_routes[]`（每镜的 engine、integration_mode、purpose、fallback）。
+4. 允许**混合**：如 S03/S04 的 3D 高峰用 **Three.js / WebGL 嵌入 HyperFrames** 或 **Blender 预渲 alpha 素材进 HyperFrames**；数据/粒子/生成式 2D 高峰可用 **Canvas 2D 嵌入（embedded_canvas）**；2.5D 分层视差镜头用 **Canvas 2.5D（embedded_canvas25d）**；其余字幕/图表/转场走 HyperFrames；若全片已有强 React 资产则整体 Remotion，3D 镜头仍可嵌 Three.js/Blender 素材。**一个主时间线最终合成，所有子渲输出带精确 `start/duration` 与帧率/分辨率/色彩一致**。
 5. 写 **`02_story/toolchain_plan.json`**（必需）：`master_engine`、`master_engine_why`、`master_license_status`、`local_probe`（各工具是否就绪/版本/路径）、`shot_routes[]`（`shot_id, engine, integration_mode(native/embedded_canvas/embedded_webgl/embedded_webgpu/embedded_three/pre_render_asset), purpose, asset_ids, render_cost_estimate, local_ready, license_status, fallback_engine`）、`external_tools[]`（名称/版本/用途/许可/用户是否批准）、`proof_refs[]`、`decision_basis`（故事/立体/电影感/记忆符号/性能/成本/许可/团队复用）、`fallback_plan`。同步在 `brief.md` 记录所用付费/外装授权状态。
 6. **小样 proof**：对每种拟用引擎/混合路线至少做一个目标镜头的 0.5–2s 低清 proof（Blender 可先用低采样单帧/短段；Three.js 嵌 HTML；Remotion 仅所需组件），验证它确实提升**立体层次/电影质感/记忆点/动作清晰度**、与重拍对齐、可读性/安全框不被破坏；效果不足或成本超预期→换 fallback 并更新评分/计划；proof 通过后才大规模使用。
 7. **样片/全片缓存**：`manifest.json` 依赖哈希加入 `engine`/工具版本/渲染路线/子渲参数；引擎路线或工具版本变更 → 失效受影响镜头，重出样片（至少受影响 hero 镜头所在样片范围）。
@@ -444,11 +458,11 @@
 > 触发背景：分镜 JSON 写得很完整、指标也“全绿”，但实际成片仍是同一套大字模板 + 光晕/粒子。**写在 JSON 里的字段不等于成片实现；自评分不等于通过；`by construction` 的指标不等于独立验证。**
 
 **A. 实现一致性（render trace，必需）**
-- 阶段8渲染脚本/工程必须输出 `07_qa/render_trace.json`，逐镜记录：`shot_id, template_id, layout_id, engine_route, renderer_files[], consumed_fields{shot_function,state_change,subject_action,visual_intensity,motion_plan,shot_link,depth_layers,...}（true/false + 代码/参数位置）, subject_motion_layers, background_motion_layers, depth_layers_real, text_area_ratio, boundary_link{primary, frames[], evidence}, proof_refs`。
-- `shot_function / state_change / shot_link / motion_plan / subject_action` **必须被实际渲染实现消费**；如果渲染器只读 `copy_lines/duration/start`，或这些字段只用于写报告，审计直接 FAIL。不得用“已按分镜执行”的口头声明代替实现。
+- 阶段8渲染脚本/工程必须输出 `07_qa/render_trace.json`，逐镜记录：`shot_id, dramatization_ref, visible_story_event, template_id, layout_id, engine_route, renderer_files[], consumed_fields{shot_function,state_change,subject_action,visual_intensity,motion_plan,shot_link,dramatization_ref,depth_layers,...}（true/false + 代码/参数位置）, subject_motion_layers, background_motion_layers, depth_layers_real, text_area_ratio, boundary_link{primary, frames[], evidence}, proof_refs`。
+- `shot_function / state_change / shot_link / motion_plan / subject_action / dramatization_ref` **必须被实际渲染实现消费**；`visible_story_event` 必须写明本镜实际可见的故事事件，不是文字摘要；如果渲染器只读 `copy_lines/duration/start`，或这些字段只用于写报告，审计直接 FAIL。不得用“已按分镜执行”的口头声明代替实现。
 - 模板/布局审计：`template_id/layout_id` 逐镜可查；`distinct_layout_count ≥ min(6, max(3, ceil(shot_count×0.2)))`；`max_template_share ≤ 35%`；`max_same_layout_run ≤ 2`。同一模板/布局铺满全片、只换文字/数字，不算分镜设计。
-- `07_qa/anti_ppt_audit.json`（必需、独立审计）字段：`self_assessed`（必须 false 才能 pass）、`independent_method`、`shot_count`、`distinct_layout_count`、`max_template_share`、`max_same_layout_run`、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、`depth_layers_measured_avg`、`scene_cut_checked`、`downbeat_method`、`video_feel_score`、`verdict`。
-- 阈值（任一不达标 → 审计 FAIL，回阶段3/4/8 修实现/分镜/引擎）：`pure_text_card_ratio_measured ≤ 0.25`；`background_only_motion_ratio ≤ 0.35`；`hero_motion_shot_ratio ≥ 0.40`；`boundary_visual_match_ratio ≥ 0.70`；`scene_cut_checked=true`；`downbeat_method` 不得只写 `by construction`；`self_assessed=false`；`video_feel_score≥80`。
+- `07_qa/anti_ppt_audit.json`（必需、独立审计）字段：`self_assessed`（必须 false 才能 pass）、`independent_method`、`shot_count`、`distinct_layout_count`、`max_template_share`、`max_same_layout_run`、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、`depth_layers_measured_avg`、`scene_cut_checked`、`downbeat_method`、`video_feel_score`、`verdict`、`dramatized_shot_ratio`、`headline_card_ratio_measured`、`max_visible_story_event_gap_s`、`muted_story_pass`。
+- 阈值（任一不达标 → 审计 FAIL，回阶段3/4/8 修实现/分镜/引擎）：`pure_text_card_ratio_measured ≤ 0.25`；`background_only_motion_ratio ≤ 0.35`；`hero_motion_shot_ratio ≥ 0.40`；`boundary_visual_match_ratio ≥ 0.70`；`dramatized_shot_ratio ≥ 0.70`；`headline_card_ratio_measured ≤ 0.20`；`max_visible_story_event_gap_s ≤ 12`；`muted_story_pass=true`；`scene_cut_checked=true`；`downbeat_method` 不得只写 `by construction`；`self_assessed=false`；`video_feel_score≥80`。
 **B. 口径（反作弊）**
 - `depth_layers` 只算真实空间/视差/遮挡/景深/体积光/尺度层次；**CSS radial glow、渐变、粒子底噪、文字投影/光晕不算深度层**；`depth_layers_measured_avg` 按实际可测层数；hero 镜头必须有真实透视/相机运动/遮挡/景深或可测 2.5D 分层运动。
 - `motion_layers` 只算独立可见运动层；**文字淡入/缩放/位移/弹入不算主体状态变化**；背景循环粒子/光晕/扫描线不算 hero 运动；`background_only_motion_ratio` = 只有背景/文字动、主体没有可见状态变化的镜头占比。
@@ -457,7 +471,7 @@
 - `video_feel_report` 的 `self_assessed` 必须 false；`downbeat_hit_ratio` 需独立切点检测（PySceneDetect/ffmpeg scene detect/逐帧差）或注明人工逐切点实测方法与证据，不能只写 `by construction`；未跑检测不能宣称已实测。
 **C. 引擎路线**
 - 若目标包含强立体/强电影感：hero/峰值镜头必须使用 **WebGL / Three.js / Blender 或真实 Canvas 2D 2.5D 视差/遮挡** 等能产生真实空间运动的路线；全片只用 HyperFrames native CSS/SVG 文字模板 + 光晕不算满足电影感目标。可继续用 HyperFrames 做主时间线，但必须嵌入 WebGL/Three.js/Canvas 2D 或预渲 hero，或明确降级目标并让用户确认。
-- `toolchain_plan.json` 每条 route 的 `purpose` 写明视觉角色（hero/space/data/typography/overlay）与实际效果；`engine` 可用 `hyperframes / remotion / threejs / blender / canvas2d / webgl / webgpu / fframes / kinetograph / videoflow / gsap / canvas / svg / other`（旧 `canvas` 兼容，推荐明确写 `canvas2d`/`webgl`）。
+- `toolchain_plan.json` 每条 route 的 `purpose` 写明视觉角色（hero/space/data/typography/overlay）与实际效果；`engine` 可用 `hyperframes / remotion / threejs / blender / canvas2d / canvas25d / webgl / webgpu / fframes / kinetograph / videoflow / gsap / canvas / svg / other`（旧 `canvas` 兼容，推荐明确写 `canvas2d`/`canvas25d`/`webgl`）。
 **D. 关口**
 - 校验脚本：`scripts/check_anti_ppt.py --trace ... --storyboard ...`（检查阈值/独立性与渲染消费字段）；阶段8渲染前生成 `render_trace.json` 与 `anti_ppt_audit.json` 草案；阶段9独立审计通过才可关口5（成片预览）；`video_feel_report.json`/`production_report.md` 必须引用两者；失败→回阶段3改分镜/阶段4换引擎或实现/阶段8重渲，不得只改报告数字。
 
@@ -546,8 +560,9 @@
 - **镜头级缓存与失效清单**：每个镜头在 `06_video/cache/manifest.json` 登记依赖哈希——`rewrite_ref` 句文本哈希、`visual_style` 版本、所用组件/素材版本、音频片段与 `beatgrid.json` 版本；依赖变化才失效该镜。每轮输出 `03_preview/round-NN/changed_nodes.json`：`{变更项, 失效镜头列表, 重渲镜头列表, 复用缓存镜头列表, 原因哈希}`；只重渲失效镜头，未变镜头复用缓存；**样片与全片共享渲染缓存**；复用镜头必须依赖哈希一致，交付前抽查。
 - **电影感/立体感/记忆点自动统计（`07_qa/video_feel_report.json`）**：用 `storyboard.json` + `director_plan.json` + `rhythm_plan.json` + `beatgrid.json` + `sfx` 事件表 + 成片帧差/场景检测（ffmpeg 帧间差 / OpenCV）+ 抽帧计算：`shot_count / avg_shot_len / shot_len_std / longest_shot`、`shot_size_dist`、`max_consecutive_same_size/_composition`、`motion_covered_shot_ratio`、`motion_layers_avg`、`static_run_max`、`pure_text_ratio`、`visual_peak_intervals`、`peak_energy_alignment`、`transition_type_count`、`transition_sfx_coverage`、`sfx_action_sync_ratio`、`bpm`、`downbeat_count`、`change_events_total`、`downbeat_hit_count`、`downbeat_hit_ratio`（目标 100%）、`depth_layers_avg`、`depth_cue_shot_ratio`、`hero_shot_count`、`flat_light_run_max`、`memory_symbol_appearances`、`narrative_beats_covered`、`voice_mode_rule_pass`、`video_feel_score`（口径见硬门槛）；未达门槛不得进入交付。
 - **引擎/工具链（按 `toolchain_plan.json` 实际执行，不再无条件 HyperFrames）**：
-  - `master_engine`：通常 HyperFrames（Apache-2.0；HTML/CSS/SVG/GSAP、逐帧确定性）或 Remotion（React 模板/组件复用；**>3 人公司商业使用需授权**）；纯程序化 2D/WebGL 片可用 `canvas2d`/`webgl` 作主引擎；不同时维护两个主时间线。
+  - `master_engine`：通常 HyperFrames（Apache-2.0；HTML/CSS/SVG/GSAP、逐帧确定性）或 Remotion（React 模板/组件复用；**>3 人公司商业使用需授权**）；纯程序化 2D/2.5D/WebGL 片可用 `canvas2d`/`canvas25d`/`webgl` 作主引擎；不同时维护两个主时间线。
   - `Canvas 2D`：按镜嵌入（`embedded_canvas`）或独立主引擎，必须画出主体变化/视差/空间，不是仅背景粒子。
+  - `Canvas 2.5D`（`canvas25d`）：用 ≥3 个 Canvas 2D 独立视差层+前景遮挡/景深/尺度/体积光+相机 2D 变换做 2.5D 空间；必须测到层间视差与主体运动，不只是平面大字+光晕；可嵌入 `embedded_canvas25d`；强 3D hero 仍优先 WebGL/Three.js/Blender。
   - `WebGL`（原生/轻量 WebGL）与 `WebGPU`（仅实测支持时）：真实透视/着色器/实例化 hero 镜头；不把 WebGL 仅用于发光背景；`Three.js` 路线仍单独标记 `threejs`。
   - `Three.js`：按镜嵌入主时间线 canvas 或同参预渲；显式时间驱动、固定种子、无运行时随机/联网；性能超限时降级 2.5D/预渲。
   - `Blender`：离线预渲 hero 镜头（PNG 序列/带 alpha ProRes/WebM），作为主时间线资产引入；记录 blender 版本、采样/渲染耗时、是否重渲；缺工具/需安装先取得同意；未就绪走 fallback。
@@ -573,7 +588,7 @@
 - **真实切点复核（阶段8 `scene_cuts.json`）**：核对检测到的每个真实切点/转场在 `downbeats[]` 上（≤1帧）；检测到未被 storyboard 计划的多余切镜/跳切或漏切 → 回阶段3修分镜/衔接/渲染，不靠肉眼放过。PySceneDetect 默认，TransNetV2/OmniShotCut 可选；未安装时用 ffmpeg 抽帧/逐帧审片替代。
 - **OCR 可读性复核（可选开源 QA）**：已安装/获同意时用 **PaddleOCR（VK-330）**（主）或 **Tesseract（VK-329）**（轻量）识别成片字幕/图表文字，输出 `07_qa/ocr_readability.json`：漏字、文字溢出/裁切、边缘安全区、与 `copy_lines` 不一致、关键数字错误等；OCR 不替代人工看片；未安装/中文/花字识别不稳时用人工抽帧复核，不允许以 OCR 误识别当结论。
 - **样本/竞品拆解（可选）**：需要从参考片提取镜头/文本证据时，可在已安装 `dsh-video-storyboard`（VK-307）的 DSH 环境中输出带时间码的分镜图/transcript/音频包络，存 `07_qa/ref_storyboards/`；未安装用 PySceneDetect/ffmpeg 抽帧 + WhisperX + 人工分镜表替代，且不得将参考片素材未经许可直接拼入成片。
-- **反伪 PPT / 实现一致性审计（阶段9，7.2）**：逐项核对 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`（独立审片，非自评）：模板/布局多样性、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、独立 `scene_cut_checked`、`downbeat_method`；任一项不达标或 `self_assessed=true` → 回阶段3/4/8 修实现，不得进入成片预览/交付。
+- **反伪 PPT / 实现一致性审计（阶段9，7.2）**：逐项核对 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`（独立审片，非自评）：模板/布局多样性、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、`dramatized_shot_ratio`、`headline_card_ratio_measured`、`max_visible_story_event_gap_s`、`muted_story_pass`、独立 `scene_cut_checked`、`downbeat_method`；关掉声音看片，确认能复述“谁想要什么→阻力→动作→后果”；任一项不达标或 `self_assessed=true` → 回阶段3/4/8 修实现，不得进入成片预览/交付。
 - 成片预览确认后才出发布版。
 
 ### 阶段 10 · 交付包
@@ -724,6 +739,7 @@
 | 口播 / 无口播模式 | 有口播：每句≤18–25 汉字、一意一句、术语有通俗解释、每 10–15s 新悬念/证据/转折、关键句前后 0.3–0.8s 停顿、字幕只留关键词/关键数字/结论（≤2 行）、画面不逐字配图、不机械念稿；无口播：一镜一信息、改写句 100% 上屏且≥2.2s/句、主副字幕/关键词/知识装置层级、音乐/音效/画面证据承担叙事、无图片轮播/无文字堆砌/无无动作静镜 |
 | **分镜设计强度 / 可读版** | 每镜 `shot_function`、`state_change`（必须 X→Y 可见状态变化）、`visual_intensity` 1–5、具体 `subject_action`；连续 3 镜 shot_function/visual_intensity 不得全同；连续 3 镜不得全为 setup/evidence；每 3 镜小段有升级/转折/峰值/留白；非文字主视觉+主动作+空间层次三者成立，禁止“标题+静态配图+字幕淡入”常态；**必须同时交 `storyboard.md`（由 storyboard.json 派生、用户可读），JSON 修改后重新生成，md/json 版本一致，关口3 回执同时报两者绝对路径** | `storyboard.shot_function/state_change/visual_intensity` + 抽帧/审片 |
 | **镜头缝合 / 连续性** | 每对相邻镜有 `shot_link` 且 `to_shot` 链完整；每对至少 1 视觉/动作锚点 + 1 声音/叙事锚点；`carried_anchor`/`sound_bridge` 非空；每对 `link_strength≥3`、全片平均≥4.0；连续 3 切点不得同 primary_link；全片≥4 种 primary_link；每个 `visual_peak` 入点用视觉/动作主链且强度≥4；`continuity_matrix.json` pair_pass_ratio=100%；完整规则见 6.2.1 | `continuity_matrix.json` + storyboard `shot_link` + 抽帧/静音审 |
+| **故事被演在画面里** | 阶段3必须先写 `02_story/dramatization_plan.json`（`rule=show_dont_tell`；每 beat 有 actor/desire/obstacle/visible_action/reaction/consequence/before→after/proof；dramatized beat ratio≥70%；连续 typography_only≤1；前3 beat 不全为 typography_only；3–5镜小场覆盖全部 beats/shots；每镜 `dramatization_ref` 对应 beat）；`muted_story_pass=true`、`dramatized_shot_ratio≥70%`、`headline_card_ratio_measured≤20%`、`max_visible_story_event_gap_s≤12s`；详见 6.2.-1/7.2 | `dramatization_plan.json` + storyboard `dramatization_ref` + `check_dramatization.py` + 静音复述/抽帧 |
 | **反伪 PPT / 实现一致性** | 阶段8输出 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`；`shot_function/state_change/shot_link/motion_plan/subject_action` 被实际渲染消费（不是只写 JSON）；`distinct_layout_count≥min(6,max(3,ceil(shot_count×0.2)))`、`max_template_share≤35%`、`max_same_layout_run≤2`；`pure_text_card_ratio_measured≤25%`、`background_only_motion_ratio≤35%`、`hero_motion_shot_ratio≥40%`、`boundary_visual_match_ratio≥70%`、`scene_cut_checked=true`、`downbeat_method` 非 `by construction`、`self_assessed=false`、`video_feel_score≥80`；详见 7.2 | `render_trace.json`+`anti_ppt_audit.json`+独立审片/切点/抽帧 |
 | **工具链 / 引擎路由** | 阶段4 必须写 `toolchain_plan.json`：master_engine、每镜 shot_routes（engine/integration_mode/purpose/fallback）、local_probe、许可/授权批准、decision_basis；按实际场景选择 HyperFrames/Remotion/Three.js/Blender 或其混合（允许嵌入/预渲），不强制单一引擎、不为用工具而用；关键路线已做 proof 且至少覆盖最复杂 hero/3D/仿真镜头；缺工具/付费/公司授权（尤其 Remotion >3人公司）须先获批，否则走 fallback；混合路线统一帧率/分辨率/色彩/时长/重拍对齐；引擎/工具版本进入缓存依赖，路线变更重出受影响样片；实际路线/fallback 记录进 `production_report.md` | `toolchain_plan.json` + `production_report.md` + 抽帧/渲染记录 |
 | 发布 | 主片 + 竖屏 + 封面 + 标题（以“Vibe知识大赏”开头）+ 话题 #vibe知识大赏 @抖音科技 |
@@ -758,7 +774,7 @@ project-<slug>/
 ├─ 00_input/ copy.md  授权与来源.md
 ├─ 00_brief/ brief.md  options_seen.json   # options_seen：rewrite_scheme + 8 确认项
 ├─ 01_rewrite/ schemes.json  narrative_arc.md  retention_curve.md  rewrite.md  facts.md  coverage.json
-├─ 02_story/ visual_style.md  director_plan.json  toolchain_plan.json  rhythm_plan.json  storyboard.json  storyboard.md  continuity_matrix.json  hook_variants.json  look_kit.md  animatic/（必做四段低清预演 + animatic_report.md）
+├─ 02_story/ visual_style.md  dramatization_plan.json  director_plan.json  toolchain_plan.json  rhythm_plan.json  storyboard.json  storyboard.md  continuity_matrix.json  hook_variants.json  look_kit.md  animatic/（必做四段低清预演 + animatic_report.md）
 ├─ 03_preview/ round-01/ … round-NN/（sample_first5.mp4、sample_first5_B.mp4、check.md、check_B.md、确认项快照、changed_nodes.json 与变更记录）
 ├─ 04_assets/ selection/ needs.md  candidates.json  scoring.json  chosen_assets.json  scan_coverage.json  proof/  icons/ fonts/ textures/ images/ bgm/ sfx/ vo/
 ├─ 05_audio/ doc/beatgrid.json  downbeats.md（重拍时间表）  bgm_source.*（原曲）  bgm.wav（剪裁淡出后）  sfx.wav  vo_sample.wav  mix_sample.wav  vo_sample_B.wav  mix_sample_B.wav  vo.wav  final_mix.wav
@@ -827,7 +843,7 @@ project-<slug>/
    - **剪辑节奏、动效、镜头语法、运镜、转场不在 9 项里**（**音效已列为第 8 项、由你确认音效包**）：这些由阶段 3 的故事导演组基于 `narrative_arc.md`/9 项选择/音乐/音效方案/口播模式自动决策，写入 `director_plan.json`（节奏/镜头/立体电影感/声音设计），不拿技术题消耗你；你通过样片与成片意见调整。
    - 9 项选完后汇总 `brief.md`，你回「确认」后开始分镜。
 4. **故事导演设计 → 全量资产深挖 → 音频 → 前 5 镜 A/B 样片 → 样片确认（直接进入全片）**：
-   - 阶段 3：`facts.md` 字段化；`beatgrid`/`downbeats.md`；把 `narrative_arc.md` 翻成 `02_story/director_plan.json`（七拍落点、张力、记忆符号≥3次、剪辑节奏/动效/镜头语法/运镜/转场、立体/电影感、`sound_design`按第8项已选音效方案编排、口播双模式纪律）；`rhythm_plan.json`（每 10–15s 新悬念/证据/转折或奖励，每 20–30s≥1 留白重拍，前 5 镜尽量≥8.6s）；`storyboard.json`（每镜六问 + `narrative_purpose/gaze_target/subject_action/camera_move/lens/lighting/depth_layers≥3/memory_symbol_ref/change_events/shot_function/state_change/visual_intensity/shot_link` 等）**+ 由它生成的 `storyboard.md` 可读版**；`hook_variants.json` A/B；`look_kit.md`；**必做 animatic 四段低清预演**（不设新人工关口）。
+   - 阶段 3：`facts.md` 字段化；`beatgrid`/`downbeats.md`；**先写 `02_story/dramatization_plan.json`（故事演出层：actor/desire/obstacle/visible_action/reaction/consequence/proof；`dramatized beat ratio≥70%`；3–5镜小场；`check_dramatization.py`）**；把 `narrative_arc.md` 翻成 `02_story/director_plan.json`（七拍落点、张力、记忆符号≥3次、剪辑节奏/动效/镜头语法/运镜/转场、立体/电影感、`sound_design`按第8项已选音效方案编排、口播双模式纪律）；`rhythm_plan.json`（每 10–15s 新悬念/证据/转折或奖励，每 20–30s≥1 留白重拍，前 5 镜尽量≥8.6s）；`storyboard.json`（每镜六问 + `narrative_purpose/gaze_target/subject_action/camera_move/lens/lighting/depth_layers≥3/memory_symbol_ref/change_events/shot_function/state_change/visual_intensity/shot_link` 等）**+ 由它生成的 `storyboard.md` 可读版**；`hook_variants.json` A/B；`look_kit.md`；**必做 animatic 四段低清预演**（不设新人工关口）。
    - 阶段 4（**工具链路由**）：按 7.1 先探测本机已装工具/版本与许可成本，按每镜实际场景选择主时间线+每镜引擎/混合路线（HyperFrames/Remotion/Three.js/Blender/Canvas 2D/WebGL/WebGPU 等），写 `toolchain_plan.json` 并对关键路线做 proof；缺工具/付费/公司授权先取得同意，否则走 fallback。再按文案+故事+9 项需求列 `needs.md`，优先复用 Look Kit，再对 **全量 340 仓 + 本机/registry** 同池检索、拆具体组件、按**电影感与立体感增益 30 / 叙事与镜头节奏适配 20 / 风格母题统一 15 / 可控性与可组合 15 / 记忆点与回扣 10 / 落地成本 10** 六维评分；许可/付费先过资格门槛；eligible 最高分为 primary + backups + fallback，并做小样 proof；写 `selection/`（含 `scan_coverage.json`）；只把选中资产落 `04_assets/`。优先强化空间纵深、光影质感、镜头运动、记忆符号与叙事证据的资产；静态卡片不做整镜画面。
    - 阶段 5：`bgm.wav`/`sfx.wav` 全量；有口播时先按前 5 镜总时长试配 `vo_sample.wav`/`mix_sample.wav`（B 版差异时 `vo_sample_B.wav`/`mix_sample_B.wav`）；锁定后阶段 8 补全 `vo.wav`/`final_mix.wav`。
    - 阶段 6：出 **A/B 双版前 5 镜样片**（`sample_first5.mp4` / `sample_first5_B.mp4` + `check.md` / `check_B.md`），时长=各版前 5 镜 duration 之和（**不固定 10 秒**）；前 5 镜须走完七拍弧线前三拍且留 open loop；**两版均需 pass 重拍 100%、镜头语法、立体/电影感、记忆符号、反幻灯片**；交样片必须报两版绝对路径+可点击链接；未报视为未交样片。

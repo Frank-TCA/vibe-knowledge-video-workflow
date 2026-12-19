@@ -2,6 +2,16 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.0.0**。
 
+## [Unreleased] - 2026-12-19（Canvas 2.5D + 故事演出层）
+
+### 新增
+
+- **Canvas 2.5D 引擎**：`master_engine` / `shot_routes.engine` 新增 `canvas25d`；`integration_mode` 新增 `embedded_canvas25d`。定义：≥3 个 Canvas 2D 独立视差层 + 前景遮挡/景深/尺度/体积光 + 相机 2D 变换，必须测到层间视差与主体运动，不得只是平面大字+光晕；强 3D hero 仍优先 WebGL/Three.js/Blender。
+- **故事演出层 `dramatization_plan.json`（v1.6 硬规则）**：阶段3先写 `02_story/dramatization_plan.json` 再写 storyboard；`rule=show_dont_tell`；每 beat 有 actor/desire/obstacle/visible_action/reaction/consequence/before_state→after_state/proof/on_screen_text_role/shots[]/motif_transition/dramatization_type；**dramatized beat ratio≥70%**；连续 typography_only≤1；前3 beat 不全 typography_only；3–5镜小场（micro_arc + question_answered）覆盖全部 beats/shots；storyboard 每镜 `dramatization_ref=beat_id`。
+- 新增 `schemas/dramatization_plan.schema.json`、`templates/dramatization_plan.example.json`、`scripts/check_dramatization.py`；`storyboard.schema.json`/`check_storyboard.py` 增加 `dramatization_ref`；示例补齐 5 beats/2 scenes。
+- 反伪 PPT 审计扩展：`render_trace.json` 增加 `dramatization_ref`/`visible_story_event`，`consumed_fields` 需消费 `dramatization_ref`；`anti_ppt_audit.json` 增加 `dramatized_shot_ratio≥70%`、`headline_card_ratio_measured≤20%`、`max_visible_story_event_gap_s≤12s`、`muted_story_pass=true`；`check_anti_ppt.py` 同步校验。
+- 文档同步 canonical workflow（6.2.-1、7.2、硬门槛、阶段3/8/9）、SKILL、AGENTS、README、check_repo、CHANGELOG。
+
 ## [Unreleased] - 2026-12-19（多引擎 + 反伪 PPT 审计）
 
 ### 新增

@@ -22,7 +22,7 @@ REQUIRED = [
     "focus", "gaze_target", "text_role", "narrative_purpose", "narrative_link_to_next",
     "retention_task", "shot_function", "state_change", "visual_intensity",
     "memory_point_refs", "memory_symbol_ref", "visual_peak",
-    "depth_layers", "lighting", "lens",
+    "depth_layers", "lighting", "lens", "dramatization_ref",
     "motif_before", "motif_after", "visual_metaphor", "motion_verbs", "motion_plan",
     "motion_layers", "camera_move", "transition_in", "exit_transition",
     "sfx_layer", "sfx", "assets", "safe_note", "rewrite_ref", "shot_link",
@@ -94,7 +94,7 @@ def validate(storyboard, beatgrid=None):
         dl = s.get("depth_layers")
         if not isinstance(dl, list) or len(dl) < 3:
             errs.append(tag + ": depth_layers must list at least 3 layers (foreground/subject/background/atmosphere)")
-        for k in ("gaze_target", "narrative_purpose", "narrative_link_to_next", "lighting", "lens", "memory_symbol_ref", "subject_action"):
+        for k in ("gaze_target", "narrative_purpose", "narrative_link_to_next", "lighting", "lens", "memory_symbol_ref", "subject_action", "dramatization_ref"):
             if not isinstance(s.get(k), str) or not s.get(k, "").strip():
                 errs.append(tag + ": %s must be a non-empty string" % k)
         ev = s.get("change_events")

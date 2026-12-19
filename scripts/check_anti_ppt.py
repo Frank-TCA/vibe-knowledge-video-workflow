@@ -16,7 +16,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-CRITICAL_FIELDS = ["shot_function", "state_change", "shot_link", "motion_plan", "subject_action"]
+CRITICAL_FIELDS = ["shot_function", "state_change", "shot_link", "motion_plan", "subject_action", "dramatization_ref"]
 BY_CONSTRUCTION = {"by construction", "by_construction", "自报", "self-reported", "constructed", ""}
 
 
@@ -41,6 +41,7 @@ def validate(audit, trace=None, storyboard=None):
         "max_template_share", "max_same_layout_run", "pure_text_card_ratio_measured",
         "background_only_motion_ratio", "hero_motion_shot_ratio", "boundary_visual_match_ratio",
         "depth_layers_measured_avg", "scene_cut_checked", "downbeat_method", "video_feel_score", "verdict",
+        "dramatized_shot_ratio", "headline_card_ratio_measured", "max_visible_story_event_gap_s", "muted_story_pass",
     ]
     for k in required:
         if k not in audit:
@@ -75,6 +76,14 @@ def validate(audit, trace=None, storyboard=None):
         errs.append("audit.depth_layers_measured_avg must be a measured number >= 1 (real depth layers only).")
     if audit.get("scene_cut_checked") is not True:
         errs.append("audit.scene_cut_checked must be true (independent cut detection/frame-diff/manual per-cut evidence).")
+    if not is_num(audit.get("dramatized_shot_ratio")) or audit["dramatized_shot_ratio"] < 0.70 - 1e-9:
+        errs.append("audit.dramatized_shot_ratio must be >= 0.70 (story must be acted on screen, not only typography)")
+    if not is_num(audit.get("headline_card_ratio_measured")) or audit["headline_card_ratio_measured"] > 0.20 + 1e-9:
+        errs.append("audit.headline_card_ratio_measured must be <= 0.20")
+    if not is_num(audit.get("max_visible_story_event_gap_s")) or audit["max_visible_story_event_gap_s"] > 12 + 1e-9:
+        errs.append("audit.max_visible_story_event_gap_s must be <= 12 seconds")
+    if audit.get("muted_story_pass") is not True:
+        errs.append("audit.muted_story_pass must be true (watch muted: cause→effect is readable and retellable)")
     dm = audit.get("downbeat_method")
     if not isinstance(dm, str) or dm.strip().lower() in BY_CONSTRUCTION:
         errs.append("audit.downbeat_method cannot be 'by construction' / empty; provide independent method and evidence.")
@@ -94,7 +103,7 @@ def validate(audit, trace=None, storyboard=None):
         layouts, templates = [], []
         for i, s in enumerate(shots):
             sid = s.get("shot_id", "shots[%d]" % i)
-            for k in ("shot_id", "template_id", "layout_id", "engine_route", "renderer_files", "consumed_fields", "subject_motion_layers", "background_motion_layers", "depth_layers_real", "text_area_ratio", "boundary_link"):
+            for k in ("shot_id", "dramatization_ref", "visible_story_event", "template_id", "layout_id", "engine_route", "renderer_files", "consumed_fields", "subject_motion_layers", "background_motion_layers", "depth_layers_real", "text_area_ratio", "boundary_link"):
                 if k not in s:
                     errs.append("render_trace %s missing %s" % (sid, k))
             if not isinstance(s.get("template_id"), str) or not s.get("template_id"):
@@ -103,6 +112,10 @@ def validate(audit, trace=None, storyboard=None):
                 errs.append("render_trace %s layout_id required" % sid)
             if not isinstance(s.get("engine_route"), str) or not s.get("engine_route"):
                 errs.append("render_trace %s engine_route required" % sid)
+            if not isinstance(s.get("dramatization_ref"), str) or not s.get("dramatization_ref"):
+                errs.append("render_trace %s dramatization_ref required (story beat acted in this shot)" % sid)
+            if not isinstance(s.get("visible_story_event"), str) or len(s.get("visible_story_event", "").strip()) < 4:
+                errs.append("render_trace %s visible_story_event required (what visibly happens, not text)" % sid)
             cf = s.get("consumed_fields")
             if not isinstance(cf, dict):
                 errs.append("render_trace %s consumed_fields must be an object" % sid)

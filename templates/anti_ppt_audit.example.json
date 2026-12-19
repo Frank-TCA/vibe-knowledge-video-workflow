@@ -17,5 +17,9 @@
   "downbeat_method": "independent frame-diff + ffmpeg scene detection; each detected cut matched to storyboard change_events (tolerance 1 frame)",
   "video_feel_score": 86,
   "verdict": "pass",
-  "notes": "示例数据：仅用于演示审计格式与阈值；真实项目必须由独立审片/检测产生，不能复制示例数值。"
+  "notes": "示例数据：仅用于演示审计格式与阈值；真实项目必须由独立审片/检测产生，不能复制示例数值。",
+  "dramatized_shot_ratio": 1.0,
+  "headline_card_ratio_measured": 0.0,
+  "max_visible_story_event_gap_s": 4.0,
+  "muted_story_pass": true
 }
