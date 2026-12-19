@@ -6,7 +6,7 @@
 >
 > **本版核心变化：**
 > 1. **爆款改写方案的核心是叙事弧线**：先找值得被拍成视频的故事母题——有主角/处境/欲望/阻力/代价，有冲突、升级、证据、情绪转折、顿悟与回扣；不是“把文章总结后配画面”。批量方案差异度加入「叙事弧线类型」，缺关键叙事拍或只罗列信息的方案不得推荐。
-> 2. **视频需求确认收敛为 9 项**：**视频时长 → 视觉风格 → 画幅 → 画质 → 帧率 → 背景音乐 → 口播音色 → 音效 → 交付物**。逐题弹选、不跳题；候选项仍附来源/理由/就绪成本/许可付费状态/五维评分与明确最推荐，末尾先 `换一批` 后 `自定义`。
+> 2. **视频需求确认收敛为 9 项**：**视频时长 → 视觉风格 → 画幅 → 画质 → 帧率 → 背景音乐 → 口播音色 → 音效 → 交付物**。逐题弹选、不跳题；候选项仍附来源/理由/就绪成本/许可付费状态/五维评分与明确最推荐，末尾先 `换一批` 后 `自定义`。**第 8 项音效候选项必须包含「不要音效」**（无任何 SFX，保留已选背景音乐/口播）。
 > 3. **从用户确认中拿掉导演语法选项**：剪辑节奏、动效、镜头语法、运镜、转场不再逐项问用户，由阶段 3 的**故事导演组自动决策**并写入 `02_story/director_plan.json`、`rhythm_plan.json`、`storyboard.json`（仍受全部硬门槛约束；样片/成片可提意见返修）。少问 5 个技术问题，把注意力还给故事与成片。
 > 4. **明确的目标函数**：去 PPT 感、有明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。所有阶段、资产选型、声音设计、样片与审片都服务这 6 个结果。
 > 5. **外部方法论参考**：借鉴豆包文章《知识视频爆款制作方法》的“冲突 / 画面证据 / 情绪转折 / 记忆符号”“故事母题公式”“镜头表六问”“有口播/无口播双模式纪律”，与本工作流的可执行硬门槛合并（原文为外部资料，取其思路、非照搬；见 [豆包《知识视频爆款制作方法》](https://www.doubao.com/thread/xjZ0Qesqfy2IH8Nxh) 与 README 的参考说明）。
@@ -324,10 +324,10 @@
 | 5 | **帧率** | **按运动强度推荐**：大量运镜/粒子/3D/快速推拉 → **60fps**；文字为主/极简/静态 → 30fps；24fps 仅刻意电影感；给 2–3 个 + 推荐 | 可自定义任意帧率；60fps 渲染耗时翻倍先说明；插帧只用于实拍/AI 素材（RIFE/FILM），代码片优先原生 60fps 渲染 |
 | 6 | **背景音乐** | 本机 HeyGen 曲库检索（mood 关键词）→ 无凭证回落 CC0/用户指定；本地 Lyria→MusicGen；ACE-Step 1.5、YuE2；CC0 曲库（duru-ai-cc0-bgm、SoundSafari/CC0-1.0-Music、soundza/soundkit 25 条垫乐）；用户曲目；**候选标注 BPM + 能量曲线/段落（intro/build/drop/break/outro）与节奏起伏**；优先有明确起伏/drop 的曲；给 2–3 个 + 推荐 | 可自定义曲目/链接、曲风/BPM/情绪/乐器、生成模型；须说明版权与平台限制。**选定后立即对该曲做节拍分析（BPM、`time_signature`、每拍时间 `beats[]`、每个重拍时间表 `downbeats[]`（逐条 `bar_index/time_sec/timecode`）、onset、能量峰/`sections[]`）→ 生成 `05_audio/doc/beatgrid.json` + `downbeats.md`；作为分镜、样片与全片唯一节拍基准；画面每变一次都落重拍（误差≤1帧，见「12) 卡点」）；换背景音乐必须重算重排。用户提供音乐：剪裁/补足到确认时长并在剪裁处淡出（详见「5) 配乐」）**；纯 loop 只适合明确选择的沉浸/极简路线 |
 | 7 | **口播音色**（含是否口播） | 选项覆盖「不要口播 + 音色」：**不要口播（纯字幕；无口播稿时推荐）**／要口播·Frank-V1（本机 IndexTTS 2.5 已就绪，8s 参考音）／要口播·开源音色（Kokoro-82M、CosyVoice、F5-TTS、Fish-Speech、GPT-SoVITS、ChatTTS、VibeVoice、WhisperSpeech 等，需安装）／仅关键段落口播；**首选推荐必须与已确认 `rewrite.md` / `narrative_arc.md` 的口播模式一致**，按改写方案的「口播适配」给 2–3 个候选 + 推荐；若选要口播，再选 **表演风格（冷静讲解 / 高能 / 故事叙述）+ 语速 / 情绪 / 停顿感** | 可自定义音色：上传参考录音克隆、提供音色模型/ID、语速/情绪/旁白比例；要口播须与配音稿/音色一并确认。**若选与已确认改写稿相反的模式（无口播稿→要口播 / 有口播稿→不要口播），不得直接继续：先回阶段 1 重写对应模式 `rewrite.md` 并重新确认，再回阶段 2 重确认时长/口播音色/背景音乐等受影响项**；无口播路线用字幕层级+音乐/音效+画面证据承担叙事，不强迫加旁白 |
-| 8 | **音效** | 声音设计包候选（**电影冲击包**：riser/whoosh/hit/低频 sub-drop；**克制 UI 包**：click/pop/tick/轻 whoosh/数字跳；**拟真环境包**：foley/ambient/air/机械/玻璃）；本机 `hyperframes-media` 内置 19 cue + Tone.js 代码合成；CC0 音效库（wyzowl/sfx-kit、soundza/soundkit 等）；开源生成/处理（earshot、stable-audio-tools、AudioLDM、Tango 等，需安装评估）；每候选标注：**SFX 层/用途**（主转场 whoosh/riser、视觉峰值 hit/impact、关键动作 foley、留白 ambient/air）、时长/响度/循环点/来源/许可与付费状态；按文案风格/叙事弧线给 2–3 个 + 推荐（例：反常识快节奏→电影冲击+克制 UI 混搭；手绘/白板→拟真环境+轻 UI；沉浸极简→拟真环境+留白底噪） | 可自定义音效包/参考音/关键词/禁用音色、指定 CC0 文件或上传自制；**选定后写入 `brief.md` 音效方案**；阶段3 `director_plan.sound_design` 按此把 SFX 精确铺到转场/视觉峰值/关键动作/留白重拍/口播停顿，每拍≤1–2 个主 SFX，禁止默认堆音效；音频规格/许可记录同「5) 背景音乐」；下载/安装/付费/未声明许可前另行确认 |
+| 8 | **音效** | **候选必须包含「不要音效」**：**不要音效（无任何 SFX；保留已选背景音乐；有口播则保留口播）**／**电影冲击包**（riser/whoosh/hit/低频 sub-drop）／**克制 UI 包**（click/pop/tick/轻 whoosh/数字跳）／**拟真环境包**（foley/ambient/air/机械/玻璃）；本机 `hyperframes-media` 内置 19 cue + Tone.js 代码合成；CC0 音效库（wyzowl/sfx-kit、soundza/soundkit 等）；开源生成/处理（earshot、stable-audio-tools、AudioLDM、Tango 等，需安装评估）；每候选标注：**SFX 层/用途**（主转场 whoosh/riser、视觉峰值 hit/impact、关键动作 foley、留白 ambient/air）、时长/响度/循环点/来源/许可与付费状态；按文案风格/叙事弧线给 2–3 个 + 推荐（例：反常识快节奏→电影冲击+克制 UI 混搭；手绘/白板→拟真环境+轻 UI；沉浸极简→拟真环境+留白底噪） | 可自定义音效包/参考音/关键词/禁用音色、指定 CC0 文件或上传自制；**选定后写入 `brief.md` 音效方案**；阶段3 `director_plan.sound_design` 按此把 SFX 精确铺到转场/视觉峰值/关键动作/留白重拍/口播停顿，每拍≤1–2 个主 SFX，禁止默认堆音效；音频规格/许可记录同「5) 背景音乐」；下载/安装/付费/未声明许可前另行确认。**若用户选「不要音效」**：brief 记 `音效=不要音效（SFX none）`；阶段3 `sound_design.enabled=false / sfx_events=[] / sfx_layer=[]`，不编排 whoosh/riser/hit/foley/air；阶段5 不生成 `sfx.wav`，混音 `bgm.wav +（有口播则 vo.wav）`；阶段9 不检查 SFX 命中率/主转场 whoosh；由 BGM 重拍、口播停顿与画面运动/剪辑承担转场和视觉峰值 |
 | 9 | **交付物** | 全套交付（推荐：主片 + 竖屏衍生 + 封面 + 标题与发布文案 + QA 报告 + 工程源码）／投稿最小包（主片+竖屏衍生+封面+标题与发布文案）／主片+源码 等；**可选追加**：15 秒高能切片版、动态封面/预告 GIF、animatic 动态预览、`video_feel_report`；给 2–3 个带评分的候选 + 推荐 | 可自定义增删（多平台封面、SRT 字幕、GIF、片段切片等）；可选交付物与主片共用样式锁、同画幅/画质匹配；**封面为必含项**：每版成片 2–3 张同风格候选，含 **A/B 双主推各 1 张 + 至少 1 张备选**；主片/竖屏分别匹配；详见「13) 封面」和「15) 发布」 |
 
-**注意**：**音效已恢复为用户确认项（第 8 项）**；原 14 项里的**剪辑节奏、动效、镜头语法、运镜、转场**（5 项）不再列为用户确认项，由阶段 3 **故事导演组**基于叙事弧线、时长、视觉风格、背景音乐/音效方案与口播模式自动决策并写入 `02_story/director_plan.json`（节奏参考 `rhythm_plan.json`；`sound_design` 在用户已选音效包内编排具体 SFX 层次与触发点）；用户通过样片/成片意见调整；它们仍受全部硬门槛约束。原 16 项里的「组件」「素材」「是否允许 AI 生视频」同样不列入 9 项确认——组件/素材由阶段 4 全量选型自动匹配；默认不调用付费 AI 生视频；若方案依赖 AI 补充镜头，已在阶段 0 方案「依赖与成本」写明并另行确认。
+**注意**：**音效已恢复为用户确认项（第 8 项），候选项必须包含「不要音效」**；原 14 项里的**剪辑节奏、动效、镜头语法、运镜、转场**（5 项）不再列为用户确认项，由阶段 3 **故事导演组**基于叙事弧线、时长、视觉风格、背景音乐/音效方案与口播模式自动决策并写入 `02_story/director_plan.json`（节奏参考 `rhythm_plan.json`；`sound_design` 在用户已选音效包内编排具体 SFX 层次与触发点）；用户通过样片/成片意见调整；它们仍受全部硬门槛约束。原 16 项里的「组件」「素材」「是否允许 AI 生视频」同样不列入 9 项确认——组件/素材由阶段 4 全量选型自动匹配；默认不调用付费 AI 生视频；若方案依赖 AI 补充镜头，已在阶段 0 方案「依赖与成本」写明并另行确认。
 
 ### 5.4 9 项确认完成后
 
@@ -358,12 +358,12 @@
 | `memory_symbol` | 记忆符号名称、初始/变形/回报状态、**至少 3 次出现镜头**（开头/中段/结尾）、形变触发、截图帧、可口播金句；贯穿全片 |
 | `visual_grammar` | **自动选择的剪辑节奏、动效编排、镜头语法、运镜、转场 + 镜头缝合/连续性设计**（见 6.2/6.2.1 与逐维度细则）：景别/构图序列、镜头运动动机、持续运动层、主转场/匹配转场、hero 镜头位置、visual peaks 对齐 energy_peaks、**相邻镜头 continuity link 策略（主链类型/衔接锚点/运动方向/声音桥）**；优先复用 `look_kit.md`，新增变化 20–30% |
 | `cinematic_depth` | **立体感/电影感方案**：`spatial_depth`（默认 2.5D+）、每镜 `depth_layers[]≥3`（前景/主体/背景/氛围等，至少含视差或前景遮挡）、前景遮挡/视差/景深/体积光/光比与镜头质感安排；每 30s 至少 1 个 **hero 镜头**（推近揭示/拉远建场/环绕/低机位仰拍/分层视差/空间变化 + 明显光影或景深）；连续平光/无景深/固定机位 ≤2 镜（收尾定格例外≤1.5s） |
-| `sound_design` | **按用户已选音效方案（阶段2第8项）自动编排 SFX 事件**：主转场 whoosh/riser、视觉峰值 hit/impact、动作 foley、环境底噪、留白 air；SFX 与重拍对齐；每拍≤1–2 个主 SFX；口播/无口播混音策略与闪避；换音效包 → 重做本表与阶段5 |
+| `sound_design` | **按用户已选音效方案（阶段2第8项）自动编排 SFX 事件**：主转场 whoosh/riser、视觉峰值 hit/impact、动作 foley、环境底噪、留白 air；SFX 与重拍对齐；每拍≤1–2 个主 SFX；口播/无口播混音策略与闪避；换音效包 → 重做本表与阶段5。**若第8项选「不要音效」→ `enabled=false`、`sfx_events=[]`、`sfx_layer=[]`；不编排任何 whoosh/riser/hit/foley/air；转场/峰值由 BGM 重拍、口播停顿/语气与画面节奏承担** |
 | `mode_grammar` | 有口播/无口播模式纪律（见 6.3）：口播稿/屏幕字幕分工、停顿/呼吸点、字幕层级规则、无口播时音乐/音效/镜头驱动安排 |
 | `refs` | `rhythm_plan.json`、`storyboard.json`、`continuity_matrix.json` 版本/哈希；`look_kit.md` 版本；变更重跑阶段 4 的记录 |
 
 - **节奏计划（`02_story/rhythm_plan.json`）**：导演组自动产出 `acts[]`、`shot_length_targets`（平均/范围/最长）、`energy_curve[]`、`visual_peaks[]`（目标每 8–12s 一个，间隔≤14s；优先对齐 BGM `energy_peaks` 重拍）、`transition_plan[]`（主转场时刻）、**`change_budget[]`（按每个重拍分配：cut / transition / hero / quiet / ambient-only）与 `quiet_downbeats[]`：每 20–30s 至少 1 个 quiet 重拍**（不新增离散变化，只允许持续层运动；保持呼吸感）；其余重拍不强行塞满；前 5 镜规划尽量合计 ≥8.6s，让样片覆盖完整钩子链。**不再由用户选“剪辑节奏”**。
-- **镜头语法/动效/运镜/转场（自动，不再由用户选）**：按 `director_plan.visual_grammar` 生成；每镜至少 2 个运动层；默认多相推拉+微漂移+2.5D 视差；转场采用硬切卡拍+匹配转场+主转场，主转场每 20–30s≥1、同类型连续≤2、每个主转场配 whoosh/riser；**禁止全片固定机位/同景别/同构图**——满足下方硬校验。
+- **镜头语法/动效/运镜/转场（自动，不再由用户选）**：按 `director_plan.visual_grammar` 生成；每镜至少 2 个运动层；默认多相推拉+微漂移+2.5D 视差；转场采用硬切卡拍+匹配转场+主转场，主转场每 20–30s≥1、同类型连续≤2、每个主转场配 whoosh/riser（若第8项选「不要音效」，改用 BGM 重拍/口播停顿/剪辑强调，不要求 SFX）；**禁止全片固定机位/同景别/同构图**——满足下方硬校验。
 
 ### 6.2 分镜表（shot-first）与镜头语言六问
 
@@ -374,7 +374,7 @@
 2. **观众先看哪里 `focus` / `gaze_target`**：视觉落点/视线引导（主体/光/高对比/动作方向）。
 3. **主体正在做什么 `subject_action`**：可见动作/变化/变形/生长/位移（不能只是“画面显示…”，不能只做静态缩放图片）。
 4. **镜头如何运动 `camera_move` + `lens`**：推/拉/横移/跟随/环绕/升降/俯冲/视差；镜头焦段（广角/标准/长焦/微距）；有动机、有加减速。
-5. **声音如何强化 `sfx_layer` + `sfx`**：谁发声、何时、落哪个重拍、情绪作用（自动设计，不用户确认）。
+5. **声音如何强化 `sfx_layer` + `sfx`**：谁发声、何时、落哪个重拍、情绪作用（自动设计，不用户确认）。**若第8项选「不要音效」：`sfx_layer=[]`、`sfx=[]`；声音锚点 `sound_bridge` 可来自 BGM 重拍/口播停顿/静默张力，不编 SFX 事件**。
 6. **如何接下一镜 `exit_transition` + `narrative_link_to_next`**：形状/方向/运动/因果/情绪如何延续；禁止无意义碎片切换。
 
 #### 6.2.-1 故事演出层 / `dramatization_plan.json`（v1.6 新增，硬规则；先决定“故事怎么被演出来”，再写分镜）
@@ -470,7 +470,7 @@
 
 - **可读版分镜 `02_story/storyboard.md`（用户审阅版，必需；v1.4.1）**：由 `storyboard.json` 通过 `scripts/export_storyboard_md.py`（或等价脚本/模板）生成，**`storyboard.json` 仍是唯一事实来源**；md 必须包含：头部摘要（项目/版本/总时长/帧率/镜头数/钩子版本）、**镜头总表**、**逐镜可读卡片**（镜号、shot_function、时间/时长、重拍、视觉强度/峰值、叙事目的/留存任务、文案、state_change X→Y、景别/构图、主体动作/背景运动、camera_move/lens/lighting、depth_layers、motion_verbs/motion_plan/motion_layers、memory_symbol/memory_points、sfx、转场、**shot_link/衔接下一镜**、资产/安全/rewrite_ref、change_events）、**连续性矩阵**、自检摘要；**每次改 `storyboard.json` 后必须重新生成 md，二者版本一致**；**关口3 回执与提问必须同时给 `storyboard.json` 与 `storyboard.md` 的绝对路径+可点击链接（让用户先读 md 再确认）**；未提供可读版 md 不得进入关口3/不得生成样片。 **格式硬校验（v1.9.1）**：生成后必须运行 `python scripts/check_storyboard_md.py 02_story/storyboard.md` 并通过；**任何 Markdown 表格（总表/连续性矩阵等）必须表头+分隔行+数据行连续、行间不得有空行、每行列数一致**；自定义导出脚本也必须通过该校验（推荐直接用仓库 `scripts/export_storyboard_md.py`）；校验失败不得进入关口3、不得生成样片。
 - **钩子 A/B 变体（`02_story/hook_variants.json`）**：基于 `rewrite.md` 钩子 A/B，为每个变体保存前 5 镜覆盖字段（`copy_lines/duration/shot_size/composition/subject_action/bg_motion/depth_layers/lighting/lens/focus/gaze_target/text_role/narrative_purpose/narrative_link_to_next/retention_task/memory_point_refs/memory_symbol_ref/visual_peak/motion_layers/camera_move/transition_in/exit_transition/sfx_layer/change_events`）；两版均通过重拍/镜头语法/反幻灯片校验；默认 A 写入主 `storyboard.json`，B 用于阶段 6 对照。 `shot_link`（每对相邻镜连续性对象）亦须保存与校验。
-- **系列 Look Kit（`02_story/look_kit.md`）**：首次做片建立，后续复用：2–3 套标题/字体系统、1 个记忆符号/母题变形语法、5–7 个签名动效/转场、1 个签名音效、2–3 个电影感镜头模板（含景别/镜头/光影/空间层次）；每集沿用 70–80% + 20–30% 新变化；阶段 4 选型优先复用 Look Kit 组件。
+- **系列 Look Kit（`02_story/look_kit.md`）**：首次做片建立，后续复用：2–3 套标题/字体系统、1 个记忆符号/母题变形语法、5–7 个签名动效/转场、1 个签名音效（若本片选「不要音效」则跳过/仅作为系列可选）、2–3 个电影感镜头模板（含景别/镜头/光影/空间层次）；每集沿用 70–80% + 20–30% 新变化；阶段 4 选型优先复用 Look Kit 组件。
 - **必做内部动态预演（Animatic，不新增人工关口）**：正式资产精修前，用低保真色块/大字/占位图按真实 `beatgrid/downbeats` 生成四段低清预演：① 开场前 5 镜（A/B 各一段更佳，至少 A）；② 第一次视觉高潮；③ 中段 5–8s；④ 收尾；落盘 `02_story/animatic/` + `animatic_report.md`（检查叙事七拍/弧线因果、镜长/景别/空间层次/运动覆盖/重拍对齐/留白重拍/记忆符号是否出现）；不达标先改分镜；**不替代阶段 6 的 A/B 前 5 镜真实样片**。
 - **留存曲线**：`retention_curve.md` 覆盖 0–3s、3–8s、8.6s、**每 10–15s 新悬念/证据/转折/奖励**、结尾回扣/CTA；不能有 >20s 无新问题/无奖励的疲软段。
 
@@ -576,11 +576,11 @@
 - **样片前必须就绪**：选中的组件/素材落盘、本地依赖就绪；样片与全片使用同一套资产。
 
 ### 阶段 5 · 音频轨（背景音乐/音效全量 + 口播音色试配样片段；仍在样片之前）
-- **先定音频再定剪（同一份 beatgrid）**：以阶段 3 已生成的 `05_audio/doc/beatgrid.json` 为唯一节拍时间基准（阶段 2 背景音乐确认后即分析：BPM、time_signature、beats[]、每个重拍时间 downbeats[]、onset、能量曲线）；**音效按阶段2第8项选定方案 + `director_plan.sound_design` 合成**；本阶段把**样片所需的基础音轨**备好：`bgm.wav` + SFX 事件表/`sfx.wav` + 有口播时**按前 5 镜样片段真实试配 `vo_sample.wav`**（样片段时长 = 前 5 镜 `duration` 之和）→ 样片混音 `mix_sample.wav`；**音效不是用户确认项，由 `director_plan.sound_design` 自动设计并在此合成**；所有离散画面变化（切镜、文字入场、数字跳动、转场中点、主视觉事件起点）只能从 `beatgrid.downbeats[]` 重拍表取时间，误差 ≤1 帧；非重拍不得启动新的可见变化；SFX 起点同步落在对应重拍；若配乐/音效事件有变则重算 beatgrid 并回灌。
-- **声音驱动剪辑（视频感）**：以 beatgrid 的 `energy_peaks[]`、`sections[]` 与阶段 3 的 `rhythm_plan.json` 对齐；**每个主转场必须有 whoosh/riser，每个 `visual_peak` 前有 riser 后/同期有 hit 或低频 impact，关键动作（弹出/盖章/数据跳/描边）有 foley**；留白镜头可环境底噪/air；每拍 ≤1–2 个主 SFX，不堆砌；`sfx` 事件写入分镜/事件表（`t, type, gain, bus, sync_to`）。
+- **先定音频再定剪（同一份 beatgrid）**：以阶段 3 已生成的 `05_audio/doc/beatgrid.json` 为唯一节拍时间基准（阶段 2 背景音乐确认后即分析：BPM、time_signature、beats[]、每个重拍时间 downbeats[]、onset、能量曲线）；**音效按阶段2第8项选定方案 + `director_plan.sound_design` 合成**；若第8项选「不要音效」→ 不生成 `sfx.wav`、不建 SFX 事件表，只用 `bgm.wav` +（有口播时）`vo.wav`；本阶段把**样片所需的基础音轨**备好：`bgm.wav` +（若启用 SFX）SFX 事件表/`sfx.wav` + 有口播时**按前 5 镜样片段真实试配 `vo_sample.wav`**（样片段时长 = 前 5 镜 `duration` 之和）→ 样片混音 `mix_sample.wav`；**音效不是用户确认项，由 `director_plan.sound_design` 自动设计并在此合成**；所有离散画面变化（切镜、文字入场、数字跳动、转场中点、主视觉事件起点）只能从 `beatgrid.downbeats[]` 重拍表取时间，误差 ≤1 帧；非重拍不得启动新的可见变化；SFX 起点同步落在对应重拍；若配乐/音效事件有变则重算 beatgrid 并回灌。
+- **声音驱动剪辑（视频感）**：以 beatgrid 的 `energy_peaks[]`、`sections[]` 与阶段 3 的 `rhythm_plan.json` 对齐；**若第8项启用 SFX：每个主转场必须有 whoosh/riser，每个 `visual_peak` 前有 riser 后/同期有 hit 或低频 impact，关键动作（弹出/盖章/数据跳/描边）有 foley**；**若第8项选「不要音效」→ 以上 SFX 均不要求；由 BGM 重拍、口播停顿/语气、画面运动与剪辑强调转场/峰值**；留白镜头可环境底噪/air；每拍 ≤1–2 个主 SFX，不堆砌；`sfx` 事件写入分镜/事件表（`t, type, gain, bus, sync_to`）。
 - **用户自带音乐的时长适配（硬规则）**：当配乐由用户提供曲目/链接时，先核对 `05_audio/bgm.wav` 的实际时长必须**等于** `brief.md` 确认的视频时长；不一致时按「5) 配乐 · 用户自带音乐适配」剪裁到确认时长并在剪裁处淡出（长于 → 裁剪尾部 + 剪裁处淡出；短于 → 节拍/乐句循环续接 + 交叉淡化补足、结尾淡出，不改视频时长）；剪裁后重算 `beatgrid.json` 并只使用剪裁版进入混音；`bgm_source.*` 原曲另存备查，QA 记录见「5) 配乐」。
-- **完整音轨构成**：配乐 `bgm.wav`（完整成片时长，用户自带音乐按确认时长剪裁并淡出；生成/CC0 曲按确认时长取用）→ 音效事件表与合成（Tone.js / CC0 / 内置 cue，完整时长）→ 有口播时**样片前只做前 5 镜样片段真实试配 `vo_sample.wav`**（验证音色气质、语速、拍点；Frank-V1 60s 全片约 10 分钟，样片未锁定前不浪费全量合成）→ 取 `bgm.wav`、`sfx.wav` 从片头起与样片段同长（前 5 镜总时长）的连续片段混成 `mix_sample.wav`（-14 LUFS / -1 dBTP 测试混音）。
-- **样片锁定后补全**：样片经关口4确认锁定后，在阶段 8 开头把剩余配音按同一音色/已对齐时间补全成 `vo.wav`（逐句按文本哈希缓存，改哪句只重配哪句），再用完整 `bgm.wav`+`sfx.wav`+`vo.wav` 合成 `final_mix.wav`；若配音很短或成本可忽略，阶段 5 也可直接全量生成。
+- **完整音轨构成**：配乐 `bgm.wav`（完整成片时长，用户自带音乐按确认时长剪裁并淡出；生成/CC0 曲按确认时长取用）→ （仅启用 SFX 时）音效事件表与合成（Tone.js / CC0 / 内置 cue，完整时长）→ 有口播时**样片前只做前 5 镜样片段真实试配 `vo_sample.wav`**（验证音色气质、语速、拍点；Frank-V1 60s 全片约 10 分钟，样片未锁定前不浪费全量合成）→ 取 `bgm.wav`、（若启用）`sfx.wav` 从片头起与样片段同长（前 5 镜总时长）的连续片段混成 `mix_sample.wav`（-14 LUFS / -1 dBTP 测试混音）；**若「不要音效」，混音仅 `bgm.wav`（有口播再加 `vo`），不生成/不引 `sfx.wav`**。
+- **样片锁定后补全**：样片经关口4确认锁定后，在阶段 8 开头把剩余配音按同一音色/已对齐时间补全成 `vo.wav`（逐句按文本哈希缓存，改哪句只重配哪句），再用完整 `bgm.wav`+（若启用 SFX）`sfx.wav`+`vo.wav` 合成 `final_mix.wav`（「不要音效」→ `bgm.wav`+`vo.wav`）；若配音很短或成本可忽略，阶段 5 也可直接全量生成。
 - **后续背景音乐/口播音色/音效/用户自带音乐变更**（9 项确认项）或导演组/样片意见调整音效事件 → 重做本阶段相关音频与 beatgrid（配音只重配受影响句/样片段），再重出样片。
 
 ---
@@ -590,10 +590,10 @@
 ### 阶段 6 · 前 5 镜冷开场样片 A/B（关口 4）
 - **只做前 5 个分镜**：取成片按时间顺序的第 1–5 镜（冷开场 + 第一次镜头转换）连续渲染成样片；**样片段时长 = 前 5 镜 `duration` 之和，不固定 10 秒**（无固定下限，随分镜时长变化）。首句 0.5s 内可读完；3s 内抛出反常识钩子（样片覆盖到 3s 时验证）；8.6s 内点题（样片覆盖到 8.6s 时验证，否则在阶段 8 全片前 8.6s 自检与阶段 9 审片验证）。
 - **A/B 双版样片（钩子对照）**：A = 阶段 1 推荐钩子（主 `storyboard.json` 前 5 镜）；B = 备选钩子（`02_story/hook_variants.json` 的 B 版前 5 镜覆盖字段完整，且通过同样的重拍/镜头语法/反幻灯片校验）。两版均取成片第 1–5 镜连续渲染、样片段时长 = 该版前 5 镜 `duration` 之和（不固定 10 秒）；分别输出 `sample_first5.mp4`（A）/`sample_first5_B.mp4`（B）与 `check.md`/`check_B.md`。若 B 不需要改文案/镜头，可不单出。
-- **按所选背景音乐卡点出样片（A/B）**：两版样片共享阶段 4 同一套组件/素材与 `bgm.wav/sfx.wav` 样片段；A 用 `mix_sample.wav`（有口播 `vo_sample.wav`）；B 前 5 镜文案不同且有口播时用同长 `vo_sample_B.wav`/`mix_sample_B.wav`，无配音共用 `mix_sample.wav`。两版均按阶段 3 的 `beatgrid.json` 排时间——样片中**每一次画面变化（切镜、转场中点、主视觉/标题/数据入场与变形起点）都落在 `downbeats[]` 重拍上，误差 ≤1 帧**，不得落在弱拍/空拍；开场钩子、数字跳动、第一次转折同步落重拍；换配乐则先重算 beatgrid（含 `downbeats[]`）、重做阶段 5 音频轨，再重出样片。
+- **按所选背景音乐卡点出样片（A/B）**：两版样片共享阶段 4 同一套组件/素材与 `bgm.wav`（若启用 SFX 则含 `sfx.wav`）样片段；A 用 `mix_sample.wav`（有口播 `vo_sample.wav`）；B 前 5 镜文案不同且有口播时用同长 `vo_sample_B.wav`/`mix_sample_B.wav`，无配音共用 `mix_sample.wav`。两版均按阶段 3 的 `beatgrid.json` 排时间——样片中**每一次画面变化（切镜、转场中点、主视觉/标题/数据入场与变形起点）都落在 `downbeats[]` 重拍上，误差 ≤1 帧**，不得落在弱拍/空拍；开场钩子、数字跳动、第一次转折同步落重拍；换配乐则先重算 beatgrid（含 `downbeats[]`）、重做阶段 5 音频轨，再重出样片。
 - **连续性自检**：`continuity_matrix` 前 4 对（S01→S02→S03→S04→S05）每对 `pass=true`、`link_strength≥3`、至少 1 个视觉/动作锚点 + 声音/叙事锚点；每对能指出 `carried_anchor`；任何一对不成立先改分镜/衔接再出样片。
 - **引擎/路线自检**：A/B 样片按 `toolchain_plan.json` 实际运行（主时间线、嵌入 Three.js、Blender 预渲素材），确认关键镜头路线已做 proof；混合路线的时间码/帧率/分辨率/色彩/透明通道对齐；某路线在本机不可用或 proof 不达标时走记录的 fallback，更新 toolchain_plan 后重出样片。
-- **必过项（A/B 两版同标准）**：文字可读、视觉母题/记忆符号成立、背景音乐/口播拍点对得上、开头不无聊、**画面无页眉/页脚常驻栏**；**叙事必过项**：前 5 镜至少完成七拍弧线中的**钩子 → 常态/代入 → 冲突/打破 + 留出 open loop/问题**，观众能在 8.6s（若样片覆盖）知道“这条片要回答什么”，不是信息摘要；**反幻灯片/立体电影感必过项**：样片内至少 1 次景别或构图变化、1 个视觉峰值、1 次带声效的转场、≥2 个持续运动层；每镜 `depth_layers`≥3，至少 2 镜同时具备前景遮挡/分层视差/景深/体积光之一且 ≥1 镜有主动运镜（镜头推拉/横移/环绕/俯冲等）；前 5 镜至少出现 1 次记忆符号（首次出现或第一次变化）；不得连续 2 镜同构图纯文字卡，不得出现无明显动作的“图片字幕页”。
+- **必过项（A/B 两版同标准）**：文字可读、视觉母题/记忆符号成立、背景音乐/口播拍点对得上、开头不无聊、**画面无页眉/页脚常驻栏**；**叙事必过项**：前 5 镜至少完成七拍弧线中的**钩子 → 常态/代入 → 冲突/打破 + 留出 open loop/问题**，观众能在 8.6s（若样片覆盖）知道“这条片要回答什么”，不是信息摘要；**反幻灯片/立体电影感必过项**：样片内至少 1 次景别或构图变化、1 个视觉峰值、1 次带声效的转场（若「不要音效」→ 1 次带 BGM 重拍/口播停顿/剪辑强调的转场）、≥2 个持续运动层；每镜 `depth_layers`≥3，至少 2 镜同时具备前景遮挡/分层视差/景深/体积光之一且 ≥1 镜有主动运镜（镜头推拉/横移/环绕/俯冲等）；前 5 镜至少出现 1 次记忆符号（首次出现或第一次变化）；不得连续 2 镜同构图纯文字卡，不得出现无明显动作的“图片字幕页”。
 - 交付：**A/B 双版样片 + 各自自查表**（钩子时间、BPM、拍号、重拍时间表、变化点-重拍对齐率 100%、覆盖率、安全框、`downbeat_hit_ratio`、叙事拍覆盖、记忆符号次数、`depth_layers`/hero 镜头统计、口播模式检查）+ 改写稿摘要 + 分镜表摘要，交用户选择 A 或 B 并确认；未确认不做全片。若用户选 B，以 B 样片为当前主样片进入阶段 7（更新主分镜前 5 镜覆盖字段后重新自检）。
 - **交样片会话顺序（硬，v1.4；确认后才进入后面的流程）**：
   1. **先发《样片落盘回执》（不提问、不要求确认）**：给出 A/B 样片与 `check.md`/`check_B.md` 的**绝对落盘路径 + 可点击 Markdown 链接**；报存在性（文件存在/大小）、ffprobe 时长/分辨率/帧率、所在 `round-NN`、回执摘要（重拍对齐、`continuity_matrix` 前 4 对 pass、反幻灯片、所用引擎路线）。示例：`[sample_first5.mp4](<D:\...\03_preview\round-01\sample_first5.mp4>)`、`[sample_first5_B.mp4](<...>)`、`[check.md](<...>)`、`[check_B.md](<...>)`。B 与 A 无差异未生成须说明。
@@ -623,7 +623,7 @@
 | 背景音乐 | 重选 BGM（用户自带音乐按确认时长剪裁并剪裁处淡出）→ 重新分析 `beatgrid.json` + `downbeats.md` → 重做阶段 5 音频轨 → `director_plan`/`rhythm_plan` 全部变化点/转场/SFX 重排 → 重出 A/B 样片（不得沿用旧拍点） |
 | **引擎/工具链路由调整**（proof 不达标、本机不可用、成本/许可变化、发现更合适的开源项目/引擎） | 回阶段4重做 7.1 路由（HyperFrames/Remotion/Three.js/Blender/混合）+ 资产选型 + proof；更新 `toolchain_plan.json`；重渲受影响镜头并重出受影响前5镜样片（A/B 受影响版）；9项确认不自动改变，但若带来可见风格/画质/时长差异仍需用户确认 |
 | 口播音色 | **若切换到与已确认 `narrative_arc.md`/`rewrite.md` 相反的口播模式：先回阶段 1 按新模式重写 `rewrite.md`（口播稿/屏幕文案分工、停顿、句子长度）并重新确认；再回阶段 2/此处重确认视频时长/口播音色/背景音乐**；仅换音色/语速/表演：重录 `vo_sample.wav`（B 版差异时 `vo_sample_B.wav`）→ 重做阶段 5 音频 → 重出样片 |
-| 音效 | 重选音效包/方案：重新确认 `brief.md` 音效方案 → 更新 `director_plan.sound_design`（SFX 事件表/重拍触发）→ 重做阶段5 `sfx.wav`/样片混音 → 重出样片；新增 CC0/开源音效生成/付费包先获批；仅换包内 cue 也须重验证主转场/峰值/动作/留白覆盖 |
+| 音效 | 重选音效包/方案：重新确认 `brief.md` 音效方案 → 更新 `director_plan.sound_design`（SFX 事件表/重拍触发）→ 重做阶段5 `sfx.wav`（若选「不要音效」则不生成）/样片混音 → 重出样片；新增 CC0/开源音效生成/付费包先获批；仅换包内 cue 也须重验证主转场/峰值/动作/留白覆盖 |
 | 交付物 | 只影响最终交付包，不影响样片；若用户仅改交付物，更新交付约定后确认样片即可直接进入阶段8–11，不需重出样片 |
 | **样片意见 / 导演调整**（剪辑节奏、动效、镜头语法、运镜、转场、立体感/电影感、记忆符号表现） | 阶段 3 重写受影响 `director_plan` 字段/`rhythm_plan.json`/`storyboard.json` 对应镜头（重新过镜头/立体/重拍/记忆符号校验）→ 若选型受影响按阶段 4 由导演重新判断参考资产/工具链并做必要验证 → 更新音频/缓存 → **重出受影响前 5 镜样片**；如涉及故事/弧线见下一行 |
 | **叙事弧线 / 故事母题 / 记忆符号 / 钩子**（样片让人看不懂、没冲突、记不住） | **回阶段 1（必要时回阶段 0）重写 `narrative_arc.md`/`retention_curve.md`/`rewrite.md` 并重新确认改写稿** → 重做 `director_plan`/分镜；如时长/口播模式/背景音乐受影响，再重确认相应确认项 → 重出 A/B 样片 |
@@ -634,7 +634,7 @@
 - 未经【关口4】样片确认不得解锁全片渲染；“部分确认”不算通过；但**确认通过后不再设9项复核循环**，直接进入阶段8。
 
 ### 阶段 8 · 全片编码与渲染
-- **样片锁定后先补全音频**：若阶段 5 只做了前 5 镜样片段口播试配 `vo_sample.wav`（B 版差异时 `vo_sample_B.wav`），本阶段开头用同一音色与已定口播稿补全剩余 `vo.wav`（逐句按文本哈希缓存，改哪句只重配哪句；已配的样片段复用），再与完整 `bgm.wav`、`sfx.wav` 混成 `final_mix.wav`（-14 LUFS / -1 dBTP）；然后才进入全片渲染。
+- **样片锁定后先补全音频**：若阶段 5 只做了前 5 镜样片段口播试配 `vo_sample.wav`（B 版差异时 `vo_sample_B.wav`），本阶段开头用同一音色与已定口播稿补全剩余 `vo.wav`（逐句按文本哈希缓存，改哪句只重配哪句；已配的样片段复用），再与完整 `bgm.wav`、（若启用）`sfx.wav` 混成 `final_mix.wav`（「不要音效」只用 bgm+vo）（-14 LUFS / -1 dBTP）；然后才进入全片渲染。
 - **镜头级缓存与失效清单**：每个镜头在 `06_video/cache/manifest.json` 登记依赖哈希——`rewrite_ref` 句文本哈希、`visual_style` 版本、所用组件/素材版本、音频片段与 `beatgrid.json` 版本；依赖变化才失效该镜。每轮输出 `03_preview/round-NN/changed_nodes.json`：`{变更项, 失效镜头列表, 重渲镜头列表, 复用缓存镜头列表, 原因哈希}`；只重渲失效镜头，未变镜头复用缓存；**样片与全片共享渲染缓存**；复用镜头必须依赖哈希一致，交付前抽查。
 - **电影感/立体感/记忆点自动统计（`07_qa/video_feel_report.json`）**：用 `storyboard.json` + `director_plan.json` + `rhythm_plan.json` + `beatgrid.json` + `sfx` 事件表 + 成片帧差/场景检测（ffmpeg 帧间差 / OpenCV）+ 抽帧计算：`shot_count / avg_shot_len / shot_len_std / longest_shot`、`shot_size_dist`、`max_consecutive_same_size/_composition`、`motion_covered_shot_ratio`、`motion_layers_avg`、`static_run_max`、`pure_text_ratio`、`visual_peak_intervals`、`peak_energy_alignment`、`transition_type_count`、`transition_sfx_coverage`、`sfx_action_sync_ratio`、`bpm`、`downbeat_count`、`change_events_total`、`downbeat_hit_count`、`downbeat_hit_ratio`（目标 100%）、`depth_layers_avg`、`depth_cue_shot_ratio`、`hero_shot_count`、`flat_light_run_max`、`memory_symbol_appearances`、`narrative_beats_covered`、`voice_mode_rule_pass`、`video_feel_score`（口径见硬门槛）；未达门槛不得进入交付。
 - **引擎/工具链（按 `toolchain_plan.json` 实际执行，不再无条件 HyperFrames）**：
@@ -647,7 +647,7 @@
   - 所有混合路线：统一帧率/分辨率/色彩空间/时长与 `downbeats` 对齐；子渲素材 `start_sec/duration_sec` 写入 orchestration；任何引擎/工具版本/路线变更使受影响镜头缓存失效。
   - 许可与合规：Remotion（公司授权）、Blender（GPL 工程/脚本义务；输出自查）、Three.js（MIT）、HyperFrames（Apache-2.0）等来源/版本/许可记录在 `toolchain_plan.json` 与工程清单。
 - **每镜一个子 composition**，所有元素带 `class="clip" data-start data-duration`；动画只走 GSAP transform/opacity/color；禁止 `Date.now()`、无种子随机、定时器、无限循环，保证同一帧重渲像素一致；**画面不渲染页眉/页脚常驻栏**。
-- **使用已备好的输入**：阶段 4 的 `toolchain_plan.json` 与组件/素材清单、阶段 5 的 `bgm.wav`/`sfx.wav` + 本阶段补全的 `vo.wav`/`final_mix.wav` 与 `beatgrid.json`、阶段 3 的 `storyboard.json`；按 `downbeats[]` 重拍表排所有离散画面变化：切镜第一帧、文字入场、数字跳动、转场中点、主视觉事件起点、SFX 起点，全部落重拍、误差 ≤1 帧；非重拍只允许延续已有运动。
+- **使用已备好的输入**：阶段 4 的 `toolchain_plan.json` 与组件/素材清单、阶段 5 的 `bgm.wav`/（若启用）`sfx.wav` + 本阶段补全的 `vo.wav`/`final_mix.wav` 与 `beatgrid.json`、阶段 3 的 `storyboard.json`；按 `downbeats[]` 重拍表排所有离散画面变化：切镜第一帧、文字入场、数字跳动、转场中点、主视觉事件起点、SFX 起点，全部落重拍、误差 ≤1 帧；非重拍只允许延续已有运动。
 - **渲染前审查回执 `07_qa/review_receipt.md`（参考 VK-308 claude-video-kit 的 review receipt 结构）**：渲染前必须列出——已锁定的 9 项、`brief.md` 版本、`storyboard`/`continuity_matrix` 版本、前 5 镜样片锁定版本、`director_plan`/`toolchain_plan` 路线与 fallback、口播/无口播模式与音效/音乐方案、未解决项（必须为空才可渲染）；由 QA 确定性检查与本轮用户确认记录生成，改动后重新签收。
 - **反伪 PPT / 实现一致性审计（v1.5，7.2）**：渲染前/后输出 `07_qa/render_trace.json`（逐镜模板/布局/引擎路线/实际消费的分镜字段/真实深度层/主体 vs 背景运动/边界帧衔接证据）；阶段9独立输出 `07_qa/anti_ppt_audit.json` 并过阈值。不得把 CSS 光晕/渐变/粒子/文字投影计作 depth_layers；不得把文字入场/背景循环计作主体状态变化；不得把 `link_strength` 自评分当渲染连续性证据；`self_assessed=true` 或 `downbeat_method=by construction` 不能 pass。
 - **真实切点检测（可选开源 QA；推荐已安装时使用）**：用 **PySceneDetect（VK-326）** 对成片抽镜检测真实切点/转场，输出 `07_qa/scene_cuts.json`（`detected_cut_times`、`mapped_shot_ids`、`beat_mismatch`），与 `storyboard.change_events`/`downbeats` 对照；可选 **TransNetV2（VK-327）/ OmniShotCut（VK-328）** 做二次复核；未安装时用 ffmpeg scene detect/抽帧替代，不得伪造或强制安装；`scene_cuts.json` 进入审片证据。
@@ -765,7 +765,7 @@
 - 13 类转场按能量选：主体切用硬切/速度匹配推拉/缩放穿越，解释递进用推/擦除/网格溶解，转折揭示用 shader（domain-warp、ridged-burn、whip-pan、sdf-iris 等）。
 - 节奏：普通镜头靠硬切卡拍；每 20–30s 安排一次“主转场”；同一转场不连续用三次；单次转场 0.2–0.8s，不拖沓。
 - 禁止默认淡入淡出从头用到尾。
-- **转场编排（视频感）**：硬切卡点为主 + 视觉匹配转场（match-cut：形状/方向/颜色/运动连续）+ 主转场（shader/穿越/甩镜）；每 8–12s 至少一次视觉衔接；60s 内 ≥2 类转场、120s+ ≥3 类；每个主转场配 whoosh/riser；与相邻运镜方向匹配（甩镜接甩镜、推近接放大）。
+- **转场编排（视频感）**：硬切卡点为主 + 视觉匹配转场（match-cut：形状/方向/颜色/运动连续）+ 主转场（shader/穿越/甩镜）；每 8–12s 至少一次视觉衔接；60s 内 ≥2 类转场、120s+ ≥3 类；每个主转场配 whoosh/riser（若第8项「不要音效」→ 改用 BGM/口播/剪辑强调）；与相邻运镜方向匹配（甩镜接甩镜、推近接放大）。
 
 ### 11) 运镜
 - 代码片里运镜=虚拟摄影机：`.world` 包裹层的 `translate + scale` 推拉摇移；Three.js 真实相机；多层视差（背景/主体/前景不同速度）。
@@ -780,7 +780,7 @@
 - **重拍定义**：重拍 = 每小节第一拍（强拍），通常每小节一次（4/4 每 4 拍 1 个；BPM 是每分钟拍数；重拍数/分 ≈ BPM ÷ `beats_per_bar`）。用 librosa / madmom / aubio / beat_this 初测，并以波形/听感复核 BPM、拍号与 downbeat 相位；记录 `bpm_confidence`、`alignment_notes`。无清晰重拍/不稳定 → 换曲或重新剪裁，不得硬跑。
 - **画面每变一次都落重拍（样片与全片同标准）**：把可独立计数的**离散画面变化事件**登记为 `change_events[]`（每条 `shot_id/type/time`）：①切镜（新镜头第 1 帧）；②转场（主变化中点）；③主视觉对象/版式/构图的入场、出场、变形、切换起点；④关键数据/标题/图形揭示等显性事件的起点。**每个 `change_events[]` 必须等于某个 `downbeats[k].time_sec`，误差 ≤1 帧**；禁止落在普通拍/弱拍/空拍。连续补间、缓动与持续运动层（缓推/粒子/视差/呼吸）不算新的离散变化，但不得在非重拍启动新的可见变化；同一重拍可承载多个同时变化（切镜+主视觉入场+转场中点）。
 - **重拍间隔与节奏适配**：剪辑节奏选型时核对所选 BGM 的 downbeat 间隔（`bar_length_sec = 60 / BPM × beats_per_bar`），目标 1.5–3s（约 20–40 个重拍/分）；若重拍间隔 >3s、重拍微弱或不稳，则换曲/剪裁到稳定小节/调整节奏方案，**不得用非重拍变化补密度**。
-- **联动元素**：所有离散画面变化、文字入场、数字定格/跳动、转场中点、运镜的启动/切换点、SFX 起点，均取同一个 `downbeats[]` 时间；主转场配 whoosh/riser，视觉峰值配 hit/riser（误差 ≤1 帧）。
+- **联动元素**：所有离散画面变化、文字入场、数字定格/跳动、转场中点、运镜的启动/切换点、SFX 起点，均取同一个 `downbeats[]` 时间；主转场配 whoosh/riser，视觉峰值配 hit/riser（误差 ≤1 帧）；**若第8项选「不要音效」→ 不生成/不要求 SFX，只保留 BGM/口播/画面变化落重拍**。
 - **换曲重算**：背景音乐一旦更换，重算 `beatgrid.json`（含 `beats[]`、`downbeats[]`、`energy_peaks`），重排所有 `change_events[]`、`beat_index`/`downbeat_index`、剪点、转场中点、SFX 与总时长，并重出前 5 镜样片；不得沿用旧曲拍点。
 - **自检（硬门槛）**：输出 `change_events_total`、`downbeat_hit_count`、`downbeat_hit_ratio = downbeat_hit_count / change_events_total`，**目标 100%**（误差 ≤1 帧，样片与全片同标准）；另检查视觉峰值与能量峰对齐率 ≥80%、配乐段落与叙事段落对齐（开场/递进/转折/收束）。任何一次未对齐都必须修分镜/重排或换曲后重出样片/重渲，不得带病交付。
 - **用户自带音乐**：先剪裁/补足到确认时长并在剪裁处淡出，再对实际保留段分析生成 `beatgrid.json`（`downbeats[]` 只覆盖确认时长内），并重排所有变化点。
@@ -838,8 +838,8 @@
 | 记忆符号 | `memory_symbol` 至少 3 次出现（开头/中段/结尾各≥1）；有初始→形变→回报态；简单/可重复/有变化/可截图/可口播；封面与至少 1 个标题/置顶评论复用它；`memory_points` ≥2 类含金句或知识装置之一 | `storyboard.memory_symbol_ref/memory_point_refs` + 抽帧 + `production_report.md` |
 | 视觉峰值 | 每 **8–12s** 一个视觉峰值（间隔 ≤14s）；与 BGM `energy_peaks` 或叙事爆点对齐率 ≥80% | `rhythm_plan.json` + `beatgrid.json` |
 | 纯文字卡占比 | 无任何非文字主视觉的纯文字卡占成片时长 **≤25%**（高文字密度题材 ≤35%，须在 brief 注明）；连续纯文字卡 ≤2 镜 | storyboard `text_role` + 抽帧 |
-| 转场 | 主转场 ≥1 次/20–30s；60s 内 ≥2 类、120s+ ≥3 类；同类型连续 ≤2（不得连续用 3 次）；每个主转场配 whoosh/riser | `transition_plan` + `sfx` / `director_plan` |
-| 声画协同 | 动作/转场/峰值 SFX 命中率 ≥90%；主转场 100% 有 whoosh/riser；视觉峰值/关键动作有 hit/riser/foley；**画面变化-重拍对齐率 100%（`downbeat_hit_ratio`，误差 ≤1 帧）** | `video_feel_report.json` |
+| 转场 | 主转场 ≥1 次/20–30s；60s 内 ≥2 类、120s+ ≥3 类；同类型连续 ≤2（不得连续用 3 次）；每个主转场配 whoosh/riser（若第8项选「不要音效」→ 改用 BGM 重拍/口播停顿/剪辑强调，不要求 whoosh） | `transition_plan` + `sfx` / `director_plan` |
+| 声画协同 | **若第8项启用 SFX**：动作/转场/峰值 SFX 命中率 ≥90%；主转场 100% 有 whoosh/riser；视觉峰值/关键动作有 hit/riser/foley；**若用户选「不要音效」：以上 SFX 指标不适用/豁免，改为检查 BGM/口播重拍对齐、转场剪辑/A 画面运动与响度**；**画面变化-重拍对齐率 100%（`downbeat_hit_ratio`，误差 ≤1 帧）** | `video_feel_report.json` |
 | **video_feel_score** | **镜头语法与叙事目的 20 + 动效编排与持续运动 15 + 节奏与重拍 15 + 空间立体与电影视觉 25 + 声画协同 15 + 记忆符号与回扣 10**，**≥80** | `video_feel_report.json`；阶段 9 必过 |
 
 > **切镜 ≠ 切句**：允许一句文案跨多个镜头（字幕延续/关键词保留），但每句可读停留仍 ≥2.2s；不可用“快切”牺牲可读性，也不可用“字幕淡入”冒充镜头/动效变化。**去 PPT 感靠：景别/构图变化 + 立体分层 + 有动机运镜 + 光影质感 + 镜头衔接 + 声音驱动 + 记忆符号，而不是多加粒子。**

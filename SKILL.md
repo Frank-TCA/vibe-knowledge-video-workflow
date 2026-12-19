@@ -54,6 +54,10 @@ description: 叙幕Vibe视频创作工作流（v2.0.0 导演中心制 / 全量�
 - v2.0.0 阈值：distinct_layout_count≥min(8,max(4,ceil(shot_count×0.25)))、max_template_share≤25%、max_same_layout_run≤2、pure_text_card_ratio_measured≤15%、headline_card_ratio_measured≤12%、background_only_motion_ratio≤20%、hero_motion_shot_ratio≥60%、boundary_visual_match_ratio≥85%、depth_layers_measured_avg≥3.0（每镜 depth_layers_real≥3）、dramatized_shot_ratio≥75%、max_visible_story_event_gap_s≤10s、video_feel_score≥85。
 - `gate3_mode=provisional` 时阶段4 proof 不达标或引擎/资产 fallback 降低画面表达 → 必须回阶段3重确认分镜，不得静默改文字卡；独立审片必须真实独立（不可同一 AI 自评冒充 `self_assessed=false`）；未完成须如实标注；不许伪造 hash/证据/独立审片；事实/许可/付费/安全/用户关口不可越过。
 
+23. **音效候选「不要音效」（v2.1.0）**：第 8 项音效确认的候选项必须包含 **`不要音效`（无任何 SFX；保留已选背景音乐；有口播则保留口播）**，与电影冲击包/克制UI包/拟真环境包/本机19cue+Tone.js/CC0库/开源生成并列。
+- 用户选定「不要音效」后：`brief.md` 记 `音效=不要音效（SFX none）`；`director_plan.sound_design` 写 `enabled=false / sfx_events=[] / sfx_layer=[]`，不编排 whoosh/riser/hit/foley/air；`storyboard` 每镜 `sfx_layer=[]`、`sfx=[]`、`sound_bridge` 可用 BGM 重拍/口播停顿/静默张力；Look Kit 签名音效本片跳过。
+- 阶段5 不生成 `sfx.wav`，混音只用 `bgm.wav`（有口播再加 `vo`），`mix_sample.wav`/`final_mix.wav` 同；阶段6/8/9 不要求“带声效转场”、`SFX命中≥90%`、`主转场whoosh/riser`、视觉峰 hit/foley，改查 BGM/口播重拍对齐、画面运动/剪辑强调与响度（-14 LUFS/-1 dBTP）；不要音效时不得为了“过检”偷偷生成 SFX。
+
 ## 阶段 0 · 爆款改写方案（以叙事弧线为核心；先于一切确认；关口 0）
 
 收到文案**先不进入视频需求确认、不写分镜、不写提示词、不建工程、不渲染**。先读文案，遍历**本机素材与能力 + Vibe知识大赏视频创作开源项目参考清单**，给**2–3 套改写方案**。目标不是总结文章，而是找到**值得被拍成视频、观众愿意看完并记住的故事**。

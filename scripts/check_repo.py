@@ -79,7 +79,7 @@ def main():
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                                     "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
                                     "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py",
-                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0"],
+                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效"],
         "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
                      "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                      "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
@@ -89,7 +89,7 @@ def main():
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                                     "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
                                     "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py",
-                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0"],
+                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效"],
         "README.md": ["叙事弧线", "七拍", "director_plan", "toolchain_plan", "HyperFrames", "Remotion",
                       "Three.js", "Blender", "downbeat_hit_ratio", "sample_first5", "depth_layers",
                       "memory_symbol", "9 项", "音效", "shot_link", "continuity_matrix", "分镜落盘回执",
@@ -98,7 +98,7 @@ def main():
                       "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                       "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
                       "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py", "story_actions.json",
-                      "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "MIT License"],
+                      "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "MIT License"],
     }
     for rel, words in checks.items():
         p = ROOT / rel

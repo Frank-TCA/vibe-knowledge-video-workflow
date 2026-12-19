@@ -2,6 +2,17 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.7.0**。
 
+## [v2.1.0] - 2026-12-19
+
+**音效确认项新增候选项「不要音效」，并贯通阶段2→阶段9的 SFX 豁免规则。**
+
+### 变更
+
+- 阶段2 第8项「音效」候选项必须包含 **`不要音效`（无任何 SFX；保留已选背景音乐/口播）**，与电影冲击包/克制UI包/拟真环境包/本机19cue+Tone.js/CC0库/开源生成并列。
+- 选定「不要音效」后的规则：`brief.md` 记 `音效=不要音效（SFX none）`；`director_plan.sound_design.enabled=false / sfx_events=[] / sfx_layer=[]`；storyboard 每镜 `sfx_layer=[]`、`sfx=[]`、`sound_bridge` 可用 BGM/口播停顿/静默；Look Kit 签名音效本片跳过；阶段5 不生成 `sfx.wav`，混音只用 `bgm.wav`+（有口播）`vo`。
+- 阶段6/8/9 在「不要音效」时豁免：带声效转场、`SFX命中≥90%`、`主转场whoosh/riser`、视觉峰 hit/foley；改查 BGM/口播重拍对齐、画面运动/剪辑强调与 -14 LUFS/-1 dBTP 响度；不得为了过检偷偷生成 SFX。
+- 更新 canonical workflow、SKILL、AGENTS、README、`templates/brief.example.md`、`check_repo.py` 关键主题检查；版本 v2.1.0。
+
 ## [v2.0.0] - 2026-12-19
 
 **实现一致性硬审计 + 故事演出前置 + 运行时 bundle 强制：从自填 JSON 合规升级到真实证据/哈希/交叉校验。**
