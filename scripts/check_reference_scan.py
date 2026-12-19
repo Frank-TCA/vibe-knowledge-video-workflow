@@ -74,6 +74,26 @@ def check_hits(hits, errs, archive, minimum=3, tag="reference_hits"):
     return out
 
 
+def check_translations(trans, hit_ids, errs, tag="reference_translations"):
+    if not isinstance(trans, list) or len(trans) < 3:
+        errs.append("%s must list at least 3 reference→mechanism→shot translations (not just names)" % tag)
+        return
+    valid_decisions = {"reference_only", "borrow_mechanism", "adapt", "reject"}
+    for i, x in enumerate(trans):
+        if not isinstance(x, dict):
+            errs.append("%s[%d] must be an object" % (tag, i)); continue
+        for k, n in [("ref_id", 1), ("mechanism", 4), ("translation", 6), ("decision", 2)]:
+            if not nonempty(x.get(k), n):
+                errs.append("%s[%d].%s required" % (tag, i, k))
+        if hit_ids and x.get("ref_id") not in hit_ids:
+            errs.append("%s[%d].ref_id %r not in reference_hits" % (tag, i, x.get("ref_id")))
+        if x.get("decision") not in valid_decisions:
+            errs.append("%s[%d].decision must be one of %s" % (tag, i, sorted(valid_decisions)))
+        shots = x.get("applied_to_shots")
+        if not isinstance(shots, list) or not shots:
+            errs.append("%s[%d].applied_to_shots must be a non-empty list (planned or actual shot ids)" % (tag, i))
+
+
 def validate(data):
     errs = []
     if not isinstance(data, dict):
@@ -117,6 +137,7 @@ def validate(data):
                             errs.append("per_scheme_refs[%d].reference_ids has %r not present in reference_hits" % (i, rid))
                 if not nonempty(p.get("decision")):
                     errs.append("per_scheme_refs[%d].decision required (e.g. adopt / optimize / self_create / reference_only)" % i)
+        check_translations(data.get("reference_translations"), hit_ids, errs, "reference_translations")
         if not nonempty(data.get("director_decision"), 4):
             errs.append("director_decision required: final decision after full reference (adopt / optimize / self-create, etc.)")
         if not nonempty(data.get("scan_method"), 4):
@@ -125,7 +146,8 @@ def validate(data):
         if not nonempty(data.get("coverage_note"), 4):
             errs.append("coverage_note required (full 340 scan; not top-star-only)")
         hits = data.get("reference_hits")
-        check_hits(hits, errs, archive, 3, "reference_hits")
+        hit_ids = check_hits(hits, errs, archive, 3, "reference_hits")
+        check_translations(data.get("reference_translations"), hit_ids, errs, "reference_translations")
         if not nonempty(data.get("director_decision_file"), 4):
             errs.append("director_decision_file required (e.g. 04_assets/selection/director_decision.md)")
         if not nonempty(data.get("reference_basis"), 6):

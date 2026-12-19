@@ -2,6 +2,26 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.7.0**。
 
+## [v2.3.0] - 2026-12-19
+
+**运行门禁闭包 / 关口账本 / 真实 animatic / 帧级实测 / 故事谱系 / 参考转译 / 预算与学习闭环。**
+
+### 新增与强制
+
+- **关口账本 `00_brief/gates.json`**：记录 gate0..gate5 的 status/confirmed_by/confirmed_at/confirmed_artifact/artifact_hash；confirmed_by 必须真实用户（禁止 ai/auto/agent）；bundle stage3 需 gate0-2 confirmed & gate3 pending；stage4/6 需 gate0-3 confirmed & gate4 pending，且 gate3.artifact_hash 必须等于实际 storyboard.json sha256；stage9 需 gate0-4 confirmed & gate5 pending；run_state.pending_gate 必须匹配；关口3/4/5 仍必须向用户发回执并等确认。
+- **`check_project_bundle.py` 全闭包**：
+  - stage3 强制 run_state/gates/budget_preflight/story_actions/reference_scan_stage0/facts.md/visual_style.md/director_plan/rhythm_plan/dramatization_plan/storyboard.json+md/continuity_matrix/hook_variants/look_kit/toolchain_preflight/animatic_manifest/beatgrid；运行 check_story_actions、check_reference_scan、check_beatgrid、check_storyboard --beatgrid、check_director_plan --beatgrid、check_dramatization、check_story_lineage、check_storyboard_md、check_toolchain_preflight、check_animatic_manifest（--project-root）。
+  - stage4 强制 scan_coverage/director_decision.md/toolchain_plan.json；运行 check_reference_scan/check_toolchain_plan。
+  - stage6 强制 sample audit+trace+真实 sample_first5*.mp4≥2+check*.md；运行 check_story_lineage/check_anti_ppt(sample,--project-root)。
+  - stage9 强制 render_trace/anti_ppt_audit/scene_cuts/video_feel_report/measured_metrics/OCR可读性/production_report/review_receipt/全片MP4；运行 check_story_lineage/check_anti_ppt(full,--video-feel,--measured,--project-root)/check_storyboard_md。
+- **真实 animatic（阶段3）**：新增 `02_story/animatic/animatic_manifest.json` + `check_animatic_manifest.py`；≥4段真实可播放 animatic MP4（开场前5镜/首高潮/中段5–8s/收尾）+6–10张关键 stills；bundle --stage 3 强制文件存在；关口3回执必须给 animatic/关键帧路径+链接，让用户看运动；animatic 不替代阶段6样片/关口4。
+- **故事谱系 `check_story_lineage.py`**：story_actions→dramatization_plan→storyboard 强制 beat 数/顺序/beat_id/beat_function 一致，visible_action/consequence/before→after 不被偷换（token/相似度守卫），dramatization_ref 一致；stage3/6/9 强制。
+- **参考转译**：`check_reference_scan.py` 强制阶段0/4 `reference_translations[]`≥3（ref_id 来自 reference_hits，mechanism/applied_to_shots/translation/decision）；避免全量340扫描只列表。
+- **帧级实测**：新增 `scripts/measure_render.py`（ffmpeg抽帧，纯标准库）生成 `07_qa/measured_metrics.json`（motion_energy/moving_ratio、边界 pixel_diff/hist_similarity）；`check_anti_ppt.py --measured` 校验 `audit.measured_metrics_hash`；stage9 强制 measured_metrics。
+- **阈值单一源**：新增 `config/thresholds.json`，`check_anti_ppt.py` 从配置加载；`check_repo.py` 增加旧阈值残留 lint。
+- **预算与学习**：新增模板 `budget_preflight.example.json`（阶段3强制）、`lessons.example.json`（阶段11复盘 lessons 结构化回写）；`gates.example.json`、`animatic_manifest.example.json`、`measured_metrics.example.json`。
+- 更新 canonical workflow（新增 v2.3.0 章节，保留 v2.2.1 人工关口与连续执行规则）、SKILL、AGENTS、README、check_repo smoke tests；版本 v2.3.0。
+
 ## [v2.2.1] - 2026-12-19
 
 **纠正 v2.2.0：保留人工关口3/4/5，不改成内部自检节点；“不要断/不退出任务”指阶段中途不得退出，到正式关口仍须向用户确认。**

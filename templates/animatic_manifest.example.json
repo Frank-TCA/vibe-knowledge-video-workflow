@@ -1,0 +1,11 @@
+{
+  "schema_version": "2.3.0",
+  "project": "example",
+  "segments": [
+    {"segment_id": "A", "label": "开场前5镜", "start_s": 0.0, "end_s": 5.0, "file": "02_story/animatic/animatic_A_first5.mp4", "shots": ["S01", "S02", "S03", "S04", "S05"]},
+    {"segment_id": "B", "label": "首高潮", "start_s": 8.0, "end_s": 12.0, "file": "02_story/animatic/animatic_B_climax.mp4", "shots": ["S05", "S06", "S07"]},
+    {"segment_id": "C", "label": "中段5–8s", "start_s": 16.0, "end_s": 22.0, "file": "02_story/animatic/animatic_C_mid.mp4", "shots": ["S08", "S09", "S10"]},
+    {"segment_id": "D", "label": "收尾", "start_s": 26.0, "end_s": 30.0, "file": "02_story/animatic/animatic_D_ending.mp4", "shots": ["S05"]}
+  ],
+  "notes": "v2.3.0: stage 3 must produce real playable animatic videos (or frame-sequence + MP4) before gate 3; paths are project-relative. Gate 3 receipt must link these files + key storyboard stills so user reviews motion, not only markdown tables."
+}

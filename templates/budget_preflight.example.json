@@ -1,0 +1,12 @@
+{
+  "schema_version": "2.3.0",
+  "project": "example",
+  "estimated_total_minutes": 45,
+  "estimated_render_count": 3,
+  "proof_budget_seconds": 12,
+  "retry_budget_per_gate": 3,
+  "paid_api_budget_cny": 0,
+  "disk_free_gb_required": 10,
+  "gpu_cpu_notes": "CPU 60fps 1080p HyperFrames；无 GPU；可用 ffmpeg；无付费 API",
+  "over_budget_policy": "超过预算停止自动重渲，报告实测耗时/成本并选择已授权 fallback；需要付费/下载/安装时走真实阻断，不自行产生费用。"
+}

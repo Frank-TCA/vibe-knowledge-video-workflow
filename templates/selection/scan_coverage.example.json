@@ -70,5 +70,36 @@
   ],
   "director_decision_file": "04_assets/selection/director_decision.md",
   "reference_basis": "全量 340 检索后，参考 Cinema DNA 的宽银幕/光影、awesome prompts 的光时间结构、postprocessing 的景深思路；最终由导演决定自研 Canvas 2.5D 实现，不强制采用任何仓库。",
-  "stage": "stage4"
+  "stage": "stage4",
+  "reference_translations": [
+    {
+      "ref_id": "VK-320",
+      "mechanism": "大远景建立+宽银幕构图/光影",
+      "applied_to_shots": [
+        "S01",
+        "S05"
+      ],
+      "translation": "转译为开场大远景与结尾回扣的构图/光比，不复制素材；自研 Canvas 2.5D。",
+      "decision": "reference_only"
+    },
+    {
+      "ref_id": "VK-322",
+      "mechanism": "光线时段/光色变化提示词结构",
+      "applied_to_shots": [
+        "S02",
+        "S03"
+      ],
+      "translation": "转译为冷蓝→暖金的时间变化光色层，服务用光线讲时间。",
+      "decision": "borrow_mechanism"
+    },
+    {
+      "ref_id": "VK-325",
+      "mechanism": "景深/后期质感处理",
+      "applied_to_shots": [
+        "S04"
+      ],
+      "translation": "参考微距景深层次，性能与路线未采用，改用 Canvas 2.5D 分层景深自研。",
+      "decision": "reference_only"
+    }
+  ]
 }

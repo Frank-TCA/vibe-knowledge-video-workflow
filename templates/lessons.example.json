@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.3.0",
+  "project": "example",
+  "published_at": "2026-12-19",
+  "metrics": {
+    "views": 0,
+    "2s_retention": 0.0,
+    "5s_completion": 0.0,
+    "completion_rate": 0.0,
+    "avg_play_s": 0.0,
+    "engagement_rate": 0.0,
+    "cover_click_rate": 0.0
+  },
+  "what_worked": ["<钩子/记忆符号/画面证据/光时间/音乐卡点的具体有效点>"],
+  "what_failed": ["<具体失效点>"],
+  "lessons": [
+    {"lesson_id": "L001", "category": "hook|story|visual|light|memory_symbol|music|cover|pacing", "observation": "<数据或审片观察>", "action_for_next": "<下一支片的具体改动>", "confidence": "low|medium|high"}
+  ],
+  "writeback": {
+    "look_kit": ["<需要回写的签名动效/镜头模板>"],
+    "memory_symbol_library": ["<可复用记忆符号>"],
+    "hook_library": ["<可复用钩子>"],
+    "scoring_weights": ["<是否调整权重及依据>"]
+  }
+}

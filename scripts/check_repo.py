@@ -22,7 +22,7 @@ REQUIRED = [
     "CODE_OF_CONDUCT.md", "SECURITY.md", "CITATION.cff", ".gitignore",
     "references/workflow.md", "references/reference-projects.md", "references/Vibe知识大赏视频创作开源项目参考清单.md",
     "references/reference-archive.md", "references/project-analysis.md",
-    "references/archive/README.md", "references/archive/projects.json", "references/archive/projects.csv",
+    "references/archive/README.md", "references/archive/projects.json", "references/archive/projects.csv", "config/thresholds.json",
     "schemas/beatgrid.schema.json", "schemas/director_plan.schema.json",
     "schemas/toolchain_plan.schema.json", "schemas/storyboard.schema.json",
     "schemas/continuity_matrix.schema.json", "schemas/dramatization_plan.schema.json", "schemas/selection.schema.json",
@@ -32,12 +32,13 @@ REQUIRED = [
     "templates/toolchain_plan.example.json", "templates/storyboard.example.json",
     "templates/storyboard.example.md", "templates/continuity_matrix.example.json", "templates/dramatization_plan.example.json", "templates/reference_scan_stage0.example.json", "templates/experiments.example.json",
     "templates/story_actions.example.json", "templates/toolchain_preflight.example.json", "templates/sample_anti_ppt_audit.example.json", "templates/sample_render_trace.example.json", "templates/scene_cuts.example.json", "templates/run_state.example.json",
+    "templates/gates.example.json", "templates/animatic_manifest.example.json", "templates/measured_metrics.example.json", "templates/budget_preflight.example.json", "templates/lessons.example.json",
     "templates/render_trace.example.json", "templates/anti_ppt_audit.example.json",
     "templates/selection/needs.example.md", "templates/selection/candidates.example.json",
     "templates/selection/scoring.example.json", "templates/selection/chosen_assets.example.json",
     "templates/selection/scan_coverage.example.json",
     "scripts/check_beatgrid.py", "scripts/check_director_plan.py", "scripts/check_toolchain_plan.py",
-    "scripts/check_storyboard.py", "scripts/check_storyboard_md.py", "scripts/check_dramatization.py", "scripts/check_reference_scan.py", "scripts/check_story_actions.py", "scripts/check_toolchain_preflight.py", "scripts/check_project_bundle.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py", "scripts/check_anti_ppt.py",
+    "scripts/check_storyboard.py", "scripts/check_storyboard_md.py", "scripts/check_dramatization.py", "scripts/check_reference_scan.py", "scripts/check_story_actions.py", "scripts/check_toolchain_preflight.py", "scripts/check_project_bundle.py", "scripts/check_story_lineage.py", "scripts/check_animatic_manifest.py", "scripts/measure_render.py", "scripts/check_selection.py", "scripts/export_storyboard_md.py", "scripts/check_anti_ppt.py",
 ]
 
 
@@ -79,7 +80,8 @@ def main():
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                                     "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
                                     "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py",
-                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10"],
+                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10",
+                                    "gates.json", "animatic_manifest.json", "check_story_lineage.py", "measured_metrics.json", "reference_translations", "budget_preflight.json", "lessons.json", "v2.3.0"],
         "SKILL.md": ["叙事弧线", "七拍", "director_plan.json", "toolchain_plan.json",
                      "HyperFrames", "Remotion", "Three.js", "Blender", "downbeat_hit_ratio",
                      "sample_first5_B", "depth_layers", "memory_symbol", "9 项", "阶段 11",
@@ -89,7 +91,8 @@ def main():
                                     "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                                     "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
                                     "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py",
-                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10"],
+                                    "story_actions.json", "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10",
+                                    "gates.json", "animatic_manifest.json", "check_story_lineage.py", "measured_metrics.json", "reference_translations", "budget_preflight.json", "lessons.json", "v2.3.0"],
         "README.md": ["叙事弧线", "七拍", "director_plan", "toolchain_plan", "HyperFrames", "Remotion",
                       "Three.js", "Blender", "downbeat_hit_ratio", "sample_first5", "depth_layers",
                       "memory_symbol", "9 项", "音效", "shot_link", "continuity_matrix", "分镜落盘回执",
@@ -98,7 +101,8 @@ def main():
                       "dramatization_plan.json", "dramatization_ref", "dramatized_shot_ratio", "muted_story_pass", "check_dramatization.py",
                       "大远景", "贴身特写", "光线时间线", "light_time", "detail_notes", "导演中心制", "director_decision",
                       "reference_scan_stage0.json", "check_reference_scan.py", "全量检索", "check_storyboard_md.py", "story_actions.json",
-                      "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10", "MIT License"],
+                      "toolchain_preflight.json", "check_project_bundle.py", "sample_anti_ppt_audit.json", "consumed_evidence", "independent_review", "muted_review", "v2.0.0", "不要音效", "run_state.json", "auto_continue", "阶段3→阶段10",
+                      "gates.json", "animatic_manifest.json", "check_story_lineage.py", "measured_metrics.json", "reference_translations", "budget_preflight.json", "lessons.json", "v2.3.0", "MIT License"],
     }
     for rel, words in checks.items():
         p = ROOT / rel
@@ -141,6 +145,7 @@ def main():
             ("check_dramatization", ["scripts/check_dramatization.py", T + "/dramatization_plan.example.json", "--storyboard", T + "/storyboard.example.json"]),
             ("check_anti_ppt(full)", ["scripts/check_anti_ppt.py", T + "/anti_ppt_audit.example.json", "--trace", T + "/render_trace.example.json", "--storyboard", T + "/storyboard.example.json", "--dramatization", T + "/dramatization_plan.example.json"]),
             ("check_anti_ppt(sample)", ["scripts/check_anti_ppt.py", T + "/sample_anti_ppt_audit.example.json", "--trace", T + "/sample_render_trace.example.json", "--storyboard", T + "/storyboard.example.json", "--dramatization", T + "/dramatization_plan.example.json"]),
+            ("check_animatic_manifest", ["scripts/check_animatic_manifest.py", T + "/animatic_manifest.example.json"]),
         ]
         for label, args in tests:
             r = subprocess.run([sys.executable, str(ROOT / args[0])] + args[1:], capture_output=True, text=True)
@@ -148,6 +153,16 @@ def main():
                 errors.append("validator smoke test %s failed: %s" % (label, (r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip() else "rc=%d" % r.returncode))
     except Exception as exc:
         errors.append("cannot run validator smoke tests: %s" % exc)
+
+    # 3d. v2.3.0 stale-threshold documentation lint (single source = config/thresholds.json + v2.3.0)
+    stale_literals = ["max_template_share≤35%", "max_template_share ≤ 35%", "pure_text_card_ratio_measured≤25%", "hero_motion_shot_ratio≥40%", "boundary_visual_match_ratio≥70%", "video_feel_score≥80"]
+    for rel in ("README.md", "SKILL.md", "references/workflow.md"):
+        pth = ROOT / rel
+        if pth.exists():
+            tx = pth.read_text(encoding="utf-8-sig")
+            for lit in stale_literals:
+                if lit in tx:
+                    errors.append("%s: stale pre-v2 threshold literal remains: %s" % (rel, lit))
 
     # 4. README sanity
     readme = ROOT / "README.md"

@@ -2,7 +2,7 @@
 
 > **v1.6 · 叙事驱动 / 电影感 / 多引擎 / 镜头连续性 / 故事演出 / 反伪 PPT / 340 仓参考库版**：把一段文案，做成**有故事线、强立体感、强电影视觉感、强记忆点、去 PPT 感**的知识短片，并用 A/B 样片与发布后数据持续迭代。
 
-[![version](https://img.shields.io/badge/version-v2.2.1-blue.svg)](#版本)
+[![version](https://img.shields.io/badge/version-v2.3.0-blue.svg)](#版本)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 本项目是一套可被 **DeepSeek Harness（DSH）** 直接加载的 Skill，也是可独立阅读、可验证的视频创作生产规范。它不是“模板合集”，而是把**叙事弧线、故事母题、导演镜头语言、声音设计、导演主导的参考资产判断（开源仅参考）、确定性验收**串成一条可审计的生产线。
@@ -47,6 +47,27 @@ v1.0.0 解决了“可执行、可复现、可审计”；v1.1 进一步把目�
 - **原则**：工具为叙事/强立体/电影感/记忆点/爆款服务，不为用工具而用——简单 2D/图表不强行上 3D，重 3D/光影/仿真不硬用 2D 糊弄。
 
 ---
+
+## 最新调整：v2.3.0 运行门禁闭包 / 关口账本 / 真实 animatic / 帧级实测 / 故事谱系
+
+v2.3.0 按上一轮自检建议，把重点从“再加规则”转到“现有规则真实可验证的闭包”：
+
+| 优化 | 新产物/校验 | 防什么问题 |
+|---|---|---|
+| **关口账本** | `00_brief/gates.json`（模板 `gates.example.json`）；bundle 强制 gate0–5 状态、`confirmed_by` 必须真实用户、stage4/6 要求 gate3 `artifact_hash`==实际 `storyboard.json` sha256、stage9 要求 gate4 confirmed | 跳过关口、用户没确认就往下跑、把 AI 自动确认写成用户确认 |
+| **bundle 全闭包** | 阶段3强制：run_state/gates/budget_preflight/story_actions/reference_scan_stage0/facts/visual_style/director_plan/rhythm_plan/dramatization_plan/storyboard.json+md/continuity_matrix/hook_variants/look_kit/toolchain_preflight/animatic_manifest/beatgrid；阶段4强制 toolchain_plan；阶段6强制真实 sample MP4≥2 + check*.md；阶段9强制 measured_metrics、OCR可读性、production_report、review_receipt、全片 MP4 | 只靠核心子集过关、缺导演计划/节奏/Look Kit/animatic/beatgrid 也能 PASS |
+| **真实 animatic** | `02_story/animatic/animatic_manifest.json`（≥4段：开场前5镜/首高潮/中段5–8s/收尾 + 6–10张关键 stills）；`check_animatic_manifest.py --project-root`；关口3回执必须给 MP4+关键帧路径/链接 | 用户只看文字分镜确认、实际镜头不动/不像电影 |
+| **故事谱系** | `scripts/check_story_lineage.py`：stage1 `story_actions` → stage3 `dramatization_plan` → `storyboard` 的 beat 数/顺序/beat_id/beat_function 一致，visible_action/consequence/before→after 不被偷换，shot 映射一致 | 阶段1批准的故事到阶段3被换成另一套 |
+| **参考转译** | 阶段0/4 `reference_translations[]` ≥3条：`ref_id/mechanism/applied_to_shots/translation/decision`；ref_id 必须在 reference_hits | 全量340仓检索变成列项目名打卡 |
+| **帧级实测** | `scripts/measure_render.py` → `07_qa/measured_metrics.json`（motion_energy/moving_ratio、边界 pixel_diff/hist_similarity）；audit 需 `measured_metrics_hash`；`check_anti_ppt.py --measured`；stage9 bundle 强制 | 反伪PPT指标只手填/纯自述 |
+| **预算预检** | `00_brief/budget_preflight.json`（模板 `budget_preflight.example.json`）阶段3强制 | 自动重渲/付费/安装超预算失控 |
+| **学习闭环** | `09_growth/lessons.json`（模板 `lessons.example.json`）：真实指标 + lessons + writeback；阶段0读取历史 | 复盘只写散文，不回写 |
+| **阈值单一源** | `config/thresholds.json`；`check_anti_ppt.py` 从此加载；`check_repo.py` 检查旧阈值字面残留 | 文档/脚本阈值互相矛盾 |
+
+- **v2.2.1 关口规则不变**：关口3/4/5仍必须向用户发回执并请用户确认；用户确认后立即自动继续下一阶段，不再问“要不要继续”。本版不把任何关口改成内部自检自动放行。
+- 阶段3 animatic 不是阶段6样片，不替代关口4；阶段4/6/9 的 bundle 失败自动修复最多3轮；真实阻断/用户明确指令才停。
+- 新增模板：`gates.example.json`、`animatic_manifest.example.json`、`measured_metrics.example.json`、`budget_preflight.example.json`、`lessons.example.json`；`config/thresholds.json`。
+- 示例与 smoke tests：`check_repo.py` 已接入新脚本/模板/旧阈值 lint；`check_antippt.py` 阈值为 v2.3.0 配置。
 
 ## 最新调整：阶段2 brief 确认后连续执行 + 保留人工关口（v2.2.1，纠正 v2.2.0）
 
@@ -226,7 +247,7 @@ python scripts/check_anti_ppt.py templates/anti_ppt_audit.example.json --trace t
 
 - 阶段8输出 **`07_qa/render_trace.json`**：逐镜模板/布局/引擎路线、`consumed_fields`（是否实际消费 `shot_function / state_change / shot_link / motion_plan / subject_action`）、真实深度层、主体 vs 背景运动、边界帧证据。**渲染器只读 `copy_lines/duration/start`、不消费分镜关键字段 → FAIL。**
 - 阶段9输出独立 **`07_qa/anti_ppt_audit.json`**：`self_assessed` 必须 false；`downbeat_method` 不得只写 `by construction`；必须独立切点检测/边界帧/抽帧审片。
-- 阈值：`distinct_layout_count ≥ min(6, max(3, ceil(shot_count×0.2)))`；`max_template_share ≤ 35%`；`max_same_layout_run ≤ 2`；`pure_text_card_ratio_measured ≤ 25%`；`background_only_motion_ratio ≤ 35%`；`hero_motion_shot_ratio ≥ 40%`；`boundary_visual_match_ratio ≥ 70%`；`scene_cut_checked=true`；`video_feel_score ≥ 80`。
+- 阈值（v2.3.0，统一来自 `config/thresholds.json`）：`distinct_layout_count ≥ min(8, max(4, ceil(shot_count×0.25)))`；`max_template_share ≤ 25%`；`max_same_layout_run ≤ 2`；`pure_text_card_ratio_measured ≤ 15%`；`background_only_motion_ratio ≤ 20%`；`hero_motion_shot_ratio ≥ 60%`；`boundary_visual_match_ratio ≥ 85%`；`depth_layers_measured_avg ≥ 3.0`；`dramatized_shot_ratio ≥ 75%`；`headline_card_ratio_measured ≤ 12%`；`max_visible_story_event_gap_s ≤ 10s`；`scene_cut_checked=true`；`video_feel_score ≥ 85`。
 - 口径：**CSS 光晕/渐变/粒子底噪/文字投影不算 `depth_layers`**；文字淡入/缩放/位移/弹入不算主体状态变化；背景循环/扫描线不算 hero 运动；`link_strength` 自评分不是渲染连续性证据；`pure_text_card` 按实际画面判定，不能因为加了标签/背景就记 0。
 - 强立体/强电影感目标下，hero/峰值镜头必须使用 **WebGL / Three.js / Blender 或真实 Canvas 2D 2.5D 视差/遮挡**；全片只用 HyperFrames native CSS/SVG 文字模板 + 光晕不算满足电影感目标。
 - 新校验命令：
@@ -535,8 +556,8 @@ project-<slug>/
 
 ## 版本
 
-- 当前版本：**v2.2.1**（2026-12-19）
-- 上一版本：v2.2.0（已纠正；连续执行曾被误改为内部自检，保留人工关口见 v2.2.1）；v2.1.0（音效新增「不要音效」；2026-12-19）；v2.0.0（实现一致性硬审计 + 故事演出前置；2026-12-19）；v1.9.1（storyboard.md 格式硬校验；2026-12-19）；v1.9.0（全量检索参考硬要求 + 导演最终决定；2026-12-19）；v1.8.0（导演中心制；2026-12-19）；v1.7.0（电影感画面升级 / 品牌统一改名；2026-12-19）；v1.6.0（Canvas 2.5D / 故事演出层 / 反伪 PPT 审计；2026-12-19）；v1.4.0（分镜设计强度/连续性 + 音效确认 + 落盘回执；2026-12-18）；v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
+- 当前版本：**v2.3.0**（2026-12-19）
+- 上一版本：v2.2.1（纠正关口为人工确认、连续执行不中途退出；2026-12-19）；v2.2.0（已纠正）；v2.1.0（音效新增「不要音效」；2026-12-19）；v2.0.0（实现一致性硬审计 + 故事演出前置；2026-12-19）；v1.9.1（storyboard.md 格式硬校验；2026-12-19）；v1.9.0（全量检索参考硬要求 + 导演最终决定；2026-12-19）；v1.8.0（导演中心制；2026-12-19）；v1.7.0（电影感画面升级 / 品牌统一改名；2026-12-19）；v1.6.0（Canvas 2.5D / 故事演出层 / 反伪 PPT 审计；2026-12-19）；v1.4.0（分镜设计强度/连续性 + 音效确认 + 落盘回执；2026-12-18）；v1.3.0（参考清单 v2.0 / 340 仓）；v1.2.0（多引擎工具链）；v1.1.0（叙事驱动 / 电影感）；v1.0.0（首个公开版）
 - 详细变更：[CHANGELOG.md](CHANGELOG.md)
 
 ## 贡献与许可

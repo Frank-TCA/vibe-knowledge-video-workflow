@@ -42,6 +42,17 @@ TH = {
     "visible_gap_s": 10.0,
     "video_feel": 85.0,
 }
+# v2.3.0: thresholds are centralized in config/thresholds.json (single source of truth)
+_CFG = Path(__file__).resolve().parent.parent / "config" / "thresholds.json"
+if _CFG.is_file():
+    try:
+        _th = json.loads(_CFG.read_text(encoding="utf-8-sig")).get("thresholds", {})
+        for _k, _v in _th.items():
+            if _k in TH and isinstance(_v, (int, float)):
+                TH[_k] = float(_v)
+    except Exception:
+        pass
+
 REQUIRED_AUDIT = [
     "scope", "self_assessed", "independent_method", "independent_review", "muted_review",
     "shot_count", "distinct_layout_count", "max_template_share", "max_same_layout_run",
@@ -84,7 +95,7 @@ def check_evidence_file(project_root, rel, errs, label):
 
 
 def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=None,
-             project_root=None, trace_path=None, storyboard_path=None, video_feel_path=None):
+             project_root=None, trace_path=None, storyboard_path=None, video_feel_path=None, measured_path=None):
     errs, warnings = [], []
     if not isinstance(audit, dict):
         return ["audit must be a JSON object"], warnings
@@ -203,6 +214,9 @@ def validate(audit, trace=None, storyboard=None, dramatization=None, video_feel=
             if video_feel_path is not None and isinstance(audit.get("video_feel_report_hash"), str) and audit["video_feel_report_hash"]:
                 if audit["video_feel_report_hash"] != sha256_file(video_feel_path):
                     errs.append("audit.video_feel_report_hash does not match video_feel_report.json")
+    if measured_path is not None:
+        if not isinstance(audit.get("measured_metrics_hash"), str) or audit.get("measured_metrics_hash", "") != sha256_file(measured_path):
+            errs.append("audit.measured_metrics_hash must equal actual sha256(measured_metrics.json) when --measured is supplied")
     if trace is not None:
         if not isinstance(trace, dict) or not isinstance(trace.get("shots"), list) or not trace["shots"]:
             errs.append("render_trace.shots must be a non-empty array"); shots = []
@@ -352,6 +366,7 @@ def main():
     ap.add_argument("--dramatization", help="path to dramatization_plan.json")
     ap.add_argument("--video-feel", help="optional video_feel_report.json to reconcile score/hash")
     ap.add_argument("--project-root", help="actual project root: verify referenced renderer/proof/frame/review/scene-cuts files exist")
+    ap.add_argument("--measured", help="optional measured_metrics.json; verify audit.measured_metrics_hash matches actual sha256")
     args = ap.parse_args()
     try:
         audit = json.loads(Path(args.audit).read_text(encoding="utf-8-sig"))
@@ -359,10 +374,13 @@ def main():
         sb = json.loads(Path(args.storyboard).read_text(encoding="utf-8-sig")) if args.storyboard else None
         dram = json.loads(Path(args.dramatization).read_text(encoding="utf-8-sig")) if args.dramatization else None
         vf = json.loads(Path(args.video_feel).read_text(encoding="utf-8-sig")) if args.video_feel else None
+        measured = Path(args.measured) if args.measured else None
+        if measured is not None and not measured.is_file():
+            raise FileNotFoundError("measured metrics file not found: %s" % measured)
     except Exception as exc:
         print("ERROR: cannot read JSON: %s" % exc, file=sys.stderr)
         return 2
-    errs, warnings = validate(audit, trace, sb, dram, vf, args.project_root, args.trace, args.storyboard, args.video_feel)
+    errs, warnings = validate(audit, trace, sb, dram, vf, args.project_root, args.trace, args.storyboard, args.video_feel, str(measured) if args.measured else None)
     for w in warnings:
         print("WARN: " + w)
     if errs:

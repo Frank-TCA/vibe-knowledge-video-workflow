@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.3.0",
+  "project": "example",
+  "video": "08_export/example_final.mp4",
+  "ffprobe": {"duration_s": 30.0, "fps": 60.0, "width": 1080, "height": 1920},
+  "boundary_metrics": [
+    {"from_shot": "S01", "to_shot": "S02", "cut_time": 2.0, "pixel_diff_mean": 0.42, "hist_similarity": 0.71},
+    {"from_shot": "S02", "to_shot": "S03", "cut_time": 4.0, "pixel_diff_mean": 0.31, "hist_similarity": 0.82}
+  ],
+  "shot_motion": [
+    {"shot_id": "S01", "motion_energy": 0.18, "moving_proxy": true},
+    {"shot_id": "S02", "motion_energy": 0.06, "moving_proxy": false}
+  ],
+  "summary": {
+    "shot_count": 2,
+    "boundary_pixel_diff_mean": 0.365,
+    "boundary_hist_similarity_mean": 0.765,
+    "moving_shot_ratio": 0.5
+  },
+  "notes": "示例：由 scripts/measure_render.py 对真实 MP4 抽帧计算；measured_metrics.json 是客观代理指标（帧差/直方图/运动量），不替代独立审片。示例数值不可复制到真实项目。"
+}

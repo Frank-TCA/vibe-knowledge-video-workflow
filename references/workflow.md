@@ -1,4 +1,4 @@
-# 叙幕Vibe视频创作工作流（v2.2.1 · 导演中心制 / 全量参考 / 故事演出 / 实现一致性硬审计 / 保留人工关口 / 反伪 PPT 版）
+# 叙幕Vibe视频创作工作流（v2.3.0 · 导演中心制 / 全量参考 / 故事演出 / 实现一致性硬审计 / 保留人工关口 / 反伪 PPT 版）
 
 
 
@@ -174,6 +174,70 @@
 - **允许停下等待的只有**：(a) 到达正式关口并已发回执+明确确认问题，等待用户回复；(b) 用户明确说暂停/停止/先做到X/修改X；(c) 真实阻断（需付费/购买/授权/外部下载/安装且无授权 fallback；缺用户独占源素材/录音/发布数据；事实/安全/法律/平台合规无法自行决定；用户改已确认brief关键项需新确认）。除 (a)(b)(c) 外不得中断。
 - **`gate3_mode=provisional`**：若阶段4 proof 不达标/引擎资产 fallback 导致画面表达降级 → 必须自动修/重做并**回到关口3重新请用户确认**（或按用户指示处理），不得静默改为文字卡，也不得跳过确认。
 - `run_state.json.auto_continue=true` 表示“在到达下一个正式关口/真实阻断前持续工作”；`pending_gate` 记录当前等待的关口（gate0..gate5），用户确认后清空并自动前进。
+
+## 〇之五、v2.3.0 运行门禁闭包、关口账本、真实 animatic、帧级实测与故事谱系（与前文冲突以此节为准）
+
+> v2.3.0 不增加创意桎梏，而是把已有要求变成**真实可验证的闭包**：该有的文件不能缺、该有的用户确认不能跳过、该有的 animatic/帧级证据不能只写文字、阶段1批准的故事不能到阶段3被偷换。**v2.2.1 的连续执行+保留人工关口规则仍然有效。**
+
+### 3.1 关口账本 `00_brief/gates.json`（强制）
+
+- 模板 `templates/gates.example.json`；记录 gate0..gate5 每关 `status / confirmed_by / confirmed_at / confirmed_artifact / artifact_hash`。
+- `confirmed_by` 必须是真实用户（不能写 ai/assistant/agent/auto/system/director）；**不得在用户未明确回复时标记 confirmed**。
+- `check_project_bundle.py` 强制：
+  - `--stage 3`：gate0/1/2 已 confirmed、gate3 未 confirmed（`pending_gate="gate3"`）；
+  - `--stage 4/6`：gate0/1/2/3 已 confirmed、gate4 未 confirmed；**gate3.artifact_hash 必须等于实际 `storyboard.json` 的 sha256**；
+  - `--stage 9`：gate0..gate4 已 confirmed、gate5 未 confirmed（`pending_gate="gate5"`）；
+  - `run_state.pending_gate` 必须与阶段相符；不允许 pending 关卡被标成 confirmed 或跳关。
+- 关口3/4/5 仍必须发回执+向用户提问+等用户回复；用户确认后立即自动进入下一阶段，不得再问“要不要继续”。
+
+### 3.2 `check_project_bundle.py` 阶段产物全闭包（强制）
+
+- **阶段3** 必须全部存在并校验：`00_brief/run_state.json`、`00_brief/gates.json`、`00_brief/budget_preflight.json`、`01_rewrite/story_actions.json`、`00_brief/reference_scan_stage0.json`、`02_story/facts.md`、`02_story/visual_style.md`、`02_story/director_plan.json`、`02_story/rhythm_plan.json`、`02_story/dramatization_plan.json`、`02_story/storyboard.json`、`02_story/storyboard.md`、`02_story/continuity_matrix.json`、`02_story/hook_variants.json`、`02_story/look_kit.md`、`02_story/toolchain_preflight.json`、`02_story/animatic/animatic_manifest.json`、beatgrid（`05_audio/doc/beatgrid.json` 或 `02_story/beatgrid.json`）；并运行 `check_story_actions.py`、`check_reference_scan.py`、`check_beatgrid.py`、`check_storyboard.py --beatgrid`、`check_director_plan.py --beatgrid`、`check_dramatization.py`、`check_story_lineage.py`、`check_storyboard_md.py`、`check_toolchain_preflight.py`、`check_animatic_manifest.py --project-root`。
+- **阶段4** 必须存在并校验：`04_assets/selection/scan_coverage.json`、`director_decision.md`、`02_story/toolchain_plan.json`；运行 `check_reference_scan.py`、`check_toolchain_plan.py --storyboard`；缺 `toolchain_plan.json` 不得 stage4 PASS。
+- **阶段6** 必须存在并校验：`07_qa/sample_anti_ppt_audit.json`、`07_qa/sample_render_trace.json`、真实 `sample_first5*.mp4` 至少 2 个、`check*.md` 至少 1 个、story_actions/storyboard.md/dramatization/toolchain_plan；运行 `check_story_lineage.py`、`check_anti_ppt.py`（scope=sample, --project-root）。
+- **阶段9** 必须存在并校验：`07_qa/render_trace.json`、`07_qa/anti_ppt_audit.json`、`07_qa/scene_cuts.json`、`07_qa/video_feel_report.json`、`07_qa/measured_metrics.json`、OCR 可读性文件（`07_qa/ocr_readability.json` 或 `ocr_readability.md`/`ocr_readability_fallback.md`）、`07_qa/production_report.md`、`07_qa/review_receipt.md`、至少 1 个全片 MP4；运行 `check_story_lineage.py`、`check_anti_ppt.py`（full, --video-feel, --measured, --project-root）、`check_storyboard_md.py`。
+- bundle FAIL → 自动修复重试（每节点最多3轮）；仍失败且非真实阻断 → 按 fallback 继续/如实记录；不得谎报 PASS。
+
+### 3.3 阶段3真实 animatic（关口3前必须给用户看运动）
+
+- 新增 `02_story/animatic/animatic_manifest.json`（模板 `templates/animatic_manifest.example.json`）：至少 4 段真实可播放 animatic 文件 **开场前5镜 / 首高潮 / 中段5–8s / 收尾** + 6–10 张关键 storyboard stills（`key_stills`）。
+- `check_animatic_manifest.py --project-root` 必须 PASS（文件真实存在且 >1KB）。
+- **关口3回执必须给出 animatic MP4 绝对路径+可点击链接+关键帧/contact sheet 路径**，让用户看“镜头在动、节奏成立、故事被演出来”，不能只给 `storyboard.md` 文字表格；animatic 不替代阶段6样片/关口4。
+- bundle `--stage 3` 会强制 animatic manifest 与文件存在；缺 animatic 不得进入关口3。
+
+### 3.4 故事谱系 `check_story_lineage.py`（阶段3强制）
+
+- 校验 `01_rewrite/story_actions.json` → `02_story/dramatization_plan.json` → `02_story/storyboard.json`：
+  - beat 数与顺序、`beat_id`、`beat_function` 必须保持一致；
+  - stage1 的 `visible_action / consequence / before_state / after_state` 到 stage3 不得被偷换成无关文本（token/相似度下限守卫）；
+  - storyboard 每镜 `dramatization_ref` 必须与 dramatization beat.shots 一致；
+  - 保证用户阶段1确认的故事就是阶段3实际演出的故事。
+
+### 3.5 参考转译 `reference_translations`（阶段0与阶段4强制）
+
+- `reference_scan_stage0.json` 与 `scan_coverage.json` 必须新增至少 **3 条** `reference_translations[]`：
+  `{ref_id, mechanism, applied_to_shots[], translation, decision}`；
+  - `ref_id` 必须来自 `reference_hits`；
+  - `mechanism` 写具体镜头语言/光影/动效机制（不能只写风格名）；
+  - `applied_to_shots` 必须列镜头 id（阶段0可为计划镜头）；
+  - `decision` ∈ `reference_only / borrow_mechanism / adapt / reject`；
+  - `check_reference_scan.py` 强制；防止全量扫描停留在“列项目名”。
+
+### 3.6 帧级客观测量 `scripts/measure_render.py`（阶段9强制）
+
+- 纯 ffmpeg/ffprobe + 标准库，对真实 MP4 抽帧计算：每镜 `motion_energy/moving_proxy`、相邻镜边界 `pixel_diff_mean/hist_similarity`、汇总 `moving_shot_ratio` 等，写 `07_qa/measured_metrics.json`（模板 `templates/measured_metrics.example.json`）。
+- 这是**客观代理指标**（不是语义判官、不替代独立审片）；`anti_ppt_audit` 增加 `measured_metrics_hash` = 真实 sha256；`check_anti_ppt.py --measured` 校验；bundle `--stage 9` 强制 `07_qa/measured_metrics.json` 存在并传 `--measured`。
+- 指标/审片必须引用实测值；关键指标不能只手填；独立审片仍需真实独立（或由用户关口确认，不可伪造）。
+
+### 3.7 预算预检与学习闭环
+
+- 新增 `00_brief/budget_preflight.json`（模板 `templates/budget_preflight.example.json`）：预估总时长/渲染次数/proof/重试/付费上限/磁盘/GPU-CPU/超预算策略；阶段3 bundle 强制存在；超预算不得自行付费/下载，走真实阻断或已授权 fallback。
+- 阶段11复盘新增 **`09_growth/lessons.json`**（模板 `templates/lessons.example.json`）：真实指标 + lessons（`category/observation/action_for_next/confidence`）+ writeback（look_kit/memory_symbol_library/hook_library/scoring_weights）；阶段0须读取历史 lessons，不把复盘写成无结构散文。
+
+### 3.8 阈值单一事实源 `config/thresholds.json`
+
+- v2.0.0/v2.2 阈值集中到 `config/thresholds.json`；`check_anti_ppt.py` 从这里加载（文件缺失才用内置默认）。修改阈值只改此配置，文档新旧值冲突时以 config + v2.3.0 章节为准。
+- 文档继续保留“唯一事实源/版本一致性”，禁止在多个文件手写互相矛盾的阈值；`check_repo.py` 检查旧阈值残留。
 
 ## 一、七条原则
 
@@ -1099,7 +1163,7 @@
 
 - `shot_function / state_change / shot_link / motion_plan / subject_action / dramatization_ref / light_time / detail_notes` **必须被实际渲染实现消费**；`visible_story_event` 必须写明本镜实际可见的故事事件，不是文字摘要；如果渲染器只读 `copy_lines/duration/start`，或这些字段只用于写报告，审计直接 FAIL。不得用“已按分镜执行”的口头声明代替实现。
 
-- 模板/布局审计：`template_id/layout_id` 逐镜可查；`distinct_layout_count ≥ min(6, max(3, ceil(shot_count×0.2)))`；`max_template_share ≤ 35%`；`max_same_layout_run ≤ 2`。同一模板/布局铺满全片、只换文字/数字，不算分镜设计。
+- 模板/布局审计（v2.3.0，阈值见 `config/thresholds.json`）：`template_id/layout_id` 逐镜可查；`distinct_layout_count ≥ min(8, max(4, ceil(shot_count×0.25)))`；`max_template_share ≤ 25%`；`max_same_layout_run ≤ 2`。同一模板/布局铺满全片、只换文字/数字，不算分镜设计。
 
 - `07_qa/anti_ppt_audit.json`（必需、独立审计）字段：`self_assessed`（必须 false 才能 pass）、`independent_method`、`shot_count`、`distinct_layout_count`、`max_template_share`、`max_same_layout_run`、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、`depth_layers_measured_avg`、`scene_cut_checked`、`downbeat_method`、`video_feel_score`、`verdict`、`dramatized_shot_ratio`、`headline_card_ratio_measured`、`max_visible_story_event_gap_s`、`muted_story_pass`。
 
