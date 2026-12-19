@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。当前版本：**v1.7.0**。
 
+## [v2.2.0] - 2026-12-19
+
+**阶段2 brief 确认后无人值守连续执行：阶段3→阶段10 自动连续到底，不再向用户停等确认/采用/修改/是否继续。**
+
+### 变更
+
+- 新增无人值守连续执行契约：阶段2 `brief.md` 确认后立即写 `00_brief/run_state.json`（`brief_confirmed=true, auto_continue=true, current_stage, target_stage=10, stop_only_on=["explicit_user_instruction","true_blocker"]`；模板 `templates/run_state.example.json`），持续更新。
+- 内部关口3/4/5 不再是用户关口：自动运行 `check_project_bundle.py --stage 3|4|6|9`；PASS 自动继续；FAIL 自动修复/重做/重出（每节点最多3轮）后继续；样片 A/B 自动审计选择（优先 A；B 通过且客观分更高则 B，写 `07_qa/auto_select.md`）→自动进阶段8；样片/全片 PASS 自动出交付包。
+- 进度回执（分镜/样片/审计）仅作通知，发完立即继续；不得以“回执之后才进入关口4提问”或“请确认/是否继续”收尾；不得阶段只写一半就停止。
+- 真实阻断（唯一允许停/问一次）：需付费/购买/授权/外部下载/安装且无已授权 fallback；缺用户独占源素材/录音/发布数据；事实/安全/法律/平台合规无法自行决定；用户改已确认 brief 关键项需新确认。能 fallback 就继续并说明；用户主动指令“暂停/停止/先做到X/修改X”优先。
+- `check_project_bundle.py` 现在强制校验 `00_brief/run_state.json`（brief_confirmed/auto_continue/target_stage）；否则阶段3/4/6/9 bundle FAIL。
+- 更新 canonical workflow（新增 v2.2.0 连续执行章节 + 6.5/6/7/9 自动自检改写）、SKILL、AGENTS、README、brief/run_state 模板、check_repo；版本 v2.2.0。
+
 ## [v2.1.0] - 2026-12-19
 
 **音效确认项新增候选项「不要音效」，并贯通阶段2→阶段9的 SFX 豁免规则。**

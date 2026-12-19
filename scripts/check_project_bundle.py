@@ -61,7 +61,27 @@ def check_md_matches_json(project, errs):
             errs.append("storyboard.md missing readable section keyword: %s" % sec)
 
 
+def check_run_state(project, errs):
+    p = Path(project) / "00_brief" / "run_state.json"
+    if not p.is_file():
+        errs.append("missing 00_brief/run_state.json (v2.2.0: after brief confirmation must set auto_continue=true)")
+        return
+    try:
+        d = json.loads(p.read_text(encoding="utf-8-sig"))
+    except Exception as exc:
+        errs.append("cannot read 00_brief/run_state.json: %s" % exc); return
+    if d.get("brief_confirmed") is not True:
+        errs.append("run_state.brief_confirmed must be true before stage 3+")
+    if d.get("auto_continue") is not True:
+        errs.append("run_state.auto_continue must be true (stage 2 brief confirmed -> stage 3..10 must run continuously without user confirmation)")
+    if not isinstance(d.get("target_stage"), (str, int)) or str(d.get("target_stage")) not in ("10", "11"):
+        errs.append("run_state.target_stage must be 10 (or 11 when post-publish data is available)")
+    if d.get("stop_only_on") is not None and not isinstance(d.get("stop_only_on"), list):
+        errs.append("run_state.stop_only_on must be a list")
+
+
 def stage3(project, errs):
+    check_run_state(project, errs)
     sb = Path(project) / "02_story" / "storyboard.json"
     dram = Path(project) / "02_story" / "dramatization_plan.json"
     need(project, "01_rewrite/story_actions.json", errs)
@@ -93,6 +113,7 @@ def stage3(project, errs):
 
 
 def stage4(project, errs):
+    check_run_state(project, errs)
     need(project, "04_assets/selection/scan_coverage.json", errs)
     dd = need(project, "04_assets/selection/director_decision.md", errs, nonempty=True)
     sc = Path(project) / "04_assets" / "selection" / "scan_coverage.json"
@@ -109,6 +130,7 @@ def stage4(project, errs):
 
 
 def stage6(project, errs):
+    check_run_state(project, errs)
     need(project, "02_story/storyboard.json", errs)
     need(project, "02_story/dramatization_plan.json", errs)
     need(project, "07_qa/sample_anti_ppt_audit.json", errs)
@@ -129,6 +151,7 @@ def stage6(project, errs):
 
 
 def stage9(project, errs):
+    check_run_state(project, errs)
     need(project, "02_story/storyboard.json", errs)
     need(project, "02_story/storyboard.md", errs)
     need(project, "02_story/dramatization_plan.json", errs)

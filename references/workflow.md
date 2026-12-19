@@ -10,7 +10,7 @@
 > 3. **从用户确认中拿掉导演语法选项**：剪辑节奏、动效、镜头语法、运镜、转场不再逐项问用户，由阶段 3 的**故事导演组自动决策**并写入 `02_story/director_plan.json`、`rhythm_plan.json`、`storyboard.json`（仍受全部硬门槛约束；样片/成片可提意见返修）。少问 5 个技术问题，把注意力还给故事与成片。
 > 4. **明确的目标函数**：去 PPT 感、有明确故事线、强立体感、强电影视觉感、强记忆点、能成为爆款。所有阶段、资产选型、声音设计、样片与审片都服务这 6 个结果。
 > 5. **外部方法论参考**：借鉴豆包文章《知识视频爆款制作方法》的“冲突 / 画面证据 / 情绪转折 / 记忆符号”“故事母题公式”“镜头表六问”“有口播/无口播双模式纪律”，与本工作流的可执行硬门槛合并（原文为外部资料，取其思路、非照搬；见 [豆包《知识视频爆款制作方法》](https://www.doubao.com/thread/xjZ0Qesqfy2IH8Nxh) 与 README 的参考说明）。
-> 6. **A/B 与复盘保留**：阶段 6 出 A/B 双版前 5 镜样片；阶段 10 标题/封面 A/B 双主推 + `experiments.json`；阶段 11 发布后 24–72h 复盘回写叙事/记忆符号/Look Kit。 样片每次生成后**先在会话中发《样片落盘回执》（绝对路径/可点击链接/存在性与 ffprobe），回执之后才进入关口 4 提问**。
+> 6. **A/B 与复盘保留**：阶段 6 出 A/B 双版前 5 镜样片；阶段 10 标题/封面 A/B 双主推 + `experiments.json`；阶段 11 发布后 24–72h 复盘回写叙事/记忆符号/Look Kit。 样片每次生成后**先在会话中发《样片落盘回执》（绝对路径/可点击链接/存在性与 ffprobe），但回执仅为进度通知；阶段2 brief 确认后不等待回复，按 v2.2.0 自动内部自检并继续执行**。
 > 7. **多引擎工具链按场景选择（v1.2）**：不在开工时锁死单一引擎。阶段 4 根据每镜的叙事任务、立体/电影感需求、本机工具、许可与成本，在 **HyperFrames（HTML/SVG/GSAP 时间线、动字/图表/2D/2.5D）、Remotion（React 组件复用/复杂 UI）、Three.js（实时 WebGL 3D/2.5D 空间/着色器/相机）、Blender（离线光线追踪/体积光/物理模拟 hero 镜头）** 等之间选择或**混合**（如 HyperFrames 主时间线 + Three.js 嵌入 + Blender 预渲 hero 镜头），写入 `02_story/toolchain_plan.json` 并做对应 proof；工具为叙事/立体/电影感/记忆点服务，不为用工具而用。外部安装/下载/付费/公司许可先取得同意，未就绪走记录的 fallback。
 >
 > 资料清单：本工作流配套的 340 个开源仓库归档（清单 v2.0：VK-001–VK-340，含 34 个 2026-12-18 深度补充；`references/archive/projects.json`）是**导演的参考池**；**阶段0与阶段4必须全量检索与参考（340 全部条目）**；但只作参考，**不要求逐项打分/采用/安装，不作为自动选型或推荐依据**；外部项目许可见 `references/archive/README.md`。默认纯代码 + 本机已装 + CC0/已授权，付费/外部下载/未声明许可须事先取得明确同意。
@@ -77,6 +77,36 @@
 
 ---
 
+## 〇之三、v2.2.0 无人值守连续执行契约（阶段2 `brief.md` 确认后生效；覆盖前文所有“停等确认/关口”冲突）
+
+> **用户已确认阶段2 `brief.md` 后，阶段3→阶段10 必须自动连续执行到底，整个创作过程中不得停下来等待用户确认、不得向用户提问“采用/修改/确认/要不要继续”，不得以“请回复是否继续”结束回复。** 只有用户**主动明确指令**（如“暂停/停止/先做到这里/改某处”）或出现**真实阻断**时才允许停；否则持续工作直到完整交付包生成并汇报。
+
+### 2.A 生效点与工作方式
+
+- **阶段0–2**仍是必要协作：用户选方案 → 确认改写稿 → 选 9 项需求并确认 `brief.md`。**用户一旦确认 brief（阶段2完成），立即进入自动连续模式**：阶段3分镜 → 阶段4参考资产/工具链 → 阶段5音频 → 阶段6样片 → 阶段8全片渲染 → 阶段9审片 → 阶段10交付，一路自动推进；阶段11发布后复盘在发布数据可用时执行，不阻塞交付。
+- **进度回执只通知、不等待**：仍可在会话里发《分镜自检进度》《样片落盘进度》《反伪 PPT 自检进度》，给出路径/链接/摘要；**发完立即继续执行**，不得写“请你确认后我再继续”“回复采用/修改后再进入下一阶段”。
+- **每阶段先写 `00_brief/run_state.json`**（模板 `templates/run_state.example.json`）：`brief_confirmed=true, auto_continue=true, current_stage, gate3_mode, auto_decisions[]`；确认 brief 后必须落盘该文件并随阶段更新，防止会话把“brief待确认/关口3待用户确认”留在旧状态。
+- 自动执行期间不要结束回合等待；不得把“阶段3只写了一半”当成完成。**阶段未产出完整文件并通过对应 `check_project_bundle.py`，必须继续工具调用补齐/修复**。
+
+### 2.B 内部自检节点（关口3/4/5 不再向用户提问）
+
+| 内部节点 | 自动动作 | 通过条件 | 失败处理 |
+|---|---|---|---|
+| 内部关口3（分镜） | 生成阶段3全部文件 → 跑 `check_project_bundle.py --stage 3` | PASS → 自动锁定分镜并进阶段4；**不询问用户采用/修改** | 自动修复并重跑，最多3轮；仍失败自动回阶段3重写/降级并在报告如实说明；只有真实阻断才停 |
+| 阶段4（全量参考/工具链） | 全量参考 + `director_decision.md` + proof；跑 `--stage 4` | PASS → 自动进阶段5/6 | 自动 fallback/重选，继续 |
+| 内部关口4（样片） | 生成 A/B 两版 + `sample_render_trace.json` + `sample_anti_ppt_audit.json` → 跑 `--stage 6` + `check_anti_ppt.py` | 通过的版本自动锁定（优先 A；若 B 通过且客观分更高则自动选 B，写 `07_qa/auto_select.md`）→ 自动进阶段8；**不询问采用哪版** | 自动修复/重出样片，最多3轮；仍失败则降级 fallback 并重验；不得跳过审计 |
+| 内部关口5（全片） | 全片渲染 + `--stage 9` + `check_anti_ppt.py` | PASS → 自动出交付包/阶段10；**不询问成片确认** | 自动修复/重渲受影响镜头，最多3轮；仍失败 → 记录缺陷并交付最佳可交付版本/说明，不以提问卡住 |
+
+- **v2.2.0 无需等待用户确认的自动决策**：A/B 样片自动选择、分镜修改/重出、工具链/资产 fallback、重拍/节奏/文案局部重排、阶段7修订循环、全片重渲、交付物打包；均记录在 `run_state.json.auto_decisions[]` 与报告，用户可随时主动干预。
+- **`gate3_mode=provisional`**：阶段4 proof 不达标/引擎资产 fallback 降低画面表达 → **自动回阶段3重做分镜/可行性预检并重跑内部自检**，不能静默改文字卡，也不能停下来问用户；若必须新增付费/外部安装而当前未授权 → 走真实阻断流程。
+- **真实阻断（只有这些才允许停/询问）**：
+  1. 需要付费/购买/授权/外部下载/安装/商业许可且没有已授权 fallback；
+  2. 缺少只有用户拥有的源素材/口播录音/发布数据；
+  3. 事实无法核实且无法降级定性、或安全/法律/平台合规存在不能自行决定的风险；
+  4. 用户明确改了已确认 brief 的关键项（9项/口播模式/故事方向）导致必须先确认新方向。
+  - 遇到真实阻断：尽量给出已备好的 fallback/可继续路径，再做**一次**必要提问；不得用“是否继续/要不要采用/请确认”制造假阻断。
+- **用户主动指令优先**：用户说“暂停/停止/先做 X/修改 X”立即遵从；没有这类指令时，任何情况下都不得中断、不得把工作留给用户、不得以问句收尾。
+
 ## 一、七条原则
 
 1. **故事第一（叙事弧线优先）**：爆款不是信息更多，而是**记忆更强、情绪更强、冲突更清楚**。先找故事母题，再谈视觉；没有“变化/冲突/代价/顿悟/回扣”的文案，不进入制作。
@@ -103,15 +133,15 @@
   ├─② 视频需求确认 9 项（逐题弹选）──→ brief.md
   │        ▲【关口 2：9 项全部确认】
   ├─③ 事实核查 + 故事导演设计 + 分镜 ──→ director_plan.json / rhythm_plan.json / storyboard.json / hook_variants.json / look_kit.md / 必做 animatic
-  │        ▲【关口 3：分镜落盘回执 → 提问采用/修改；确认采用后才进入阶段 4/5/6 样片生产】
+  │        ▲【内部关口 3（v2.2）：自动生成/自检/修复；PASS 自动进阶段 4/5/6，不向用户提问】
   ├─④ 导演主导的参考资产、组件与工具链路由（开源仅参考） ──→ toolchain_plan.json（按镜选 HyperFrames/Remotion/Three.js/Blender/Canvas 2D/Canvas 2.5D/WebGL/WebGPU/fframes/kinetograph/VideoFlow/混合 + fallback）+ selection/（全量检索参考 scan_coverage 必做；needs/candidates/scoring/proof 按需；director_decision）+ 04_assets
   ├─⑤ 音频轨 ──→ beatgrid.json + downbeats.md + bgm.wav + sfx.wav + vo_sample.wav/mix_sample.wav（B 版对应 _B）
   ├─⑥ 前 5 镜冷开场样片 A/B ──→ sample_first5.mp4 / sample_first5_B.mp4 + check.md / check_B.md
-  │        ▲【关口 4：A/B 钩子选择 + 样片确认；确认后直接进入阶段 8】
+  │        ▲【内部关口 4（v2.2）：A/B 自动对比+样片级反伪PPT审计；自动选优进阶段 8，不向用户提问】
   ├─⑦ （仅按需）样片修订：仅按你提出的意见修改并重出受影响样片；不再逐项复核 9 项
   ├─⑧ 全片编码与渲染（按 toolchain_plan 组装主时间线/子渲染/引擎；缓存清单 / video_feel_report / production_report）
   ├─⑨ 多轮审片
-  │        ▲【关口 5：成片预览确认后出发布版】
+  │        ▲【内部关口 5（v2.2）：全片审计自动修复/出交付包；不向用户提问】
   ├─⑩ 交付包（A/B 标题/封面、publish.md、experiments.json）
   └─⑪ 发布后复盘（24–72h 数据 → 09_growth/，回写叙事母题/记忆符号/Look Kit）
 ```
@@ -331,7 +361,7 @@
 
 ### 5.4 9 项确认完成后
 
-- 把 9 项选择结果汇总成一行 `brief.md` 摘要回给用户；用户回「确认」后进入阶段 3。
+- 把 9 项选择结果汇总成一行 `brief.md` 摘要回给用户；**用户回「确认」后立即写入 `00_brief/run_state.json`（`brief_confirmed=true, auto_continue=true`）并在同一条回复后自动连续执行阶段3→阶段10，不等用户再确认/不设停等关口（v2.2.0 契约）**。
 - 后续所有阶段以此 `brief.md`、已确认 `narrative_arc.md` / `rewrite.md` 与 `retention_curve.md` 为准。
 - **时长冲突未解决不得锁定**：时长低于改写稿承载下限且用户未授权删减/合并（或未回阶段 1 改稿确认）时，不能进入阶段 3；先把授权与改写稿变更补齐。
 - 后续若在阶段 7 改选与已确认改写稿相反的口播模式（口播音色：不要去配音↔要配音），同样必须先回阶段 1 重写并确认 `rewrite.md`，再继续。
@@ -476,25 +506,15 @@
 
 ---
 
-### 6.5 分镜落盘回执与分镜确认（新关口 3；确认采用后才进入阶段 4/5/6）
+### 6.5 分镜内部自检（v2.2.0：内部关口 3，不再向用户提问；PASS 自动进入阶段 4/5/6）
 
-**阶段 3 全部分镜产物完成（`facts.md`、`visual_style.md`、`director_plan.json`、`rhythm_plan.json`、`storyboard.json`、`continuity_matrix.json`、`hook_variants.json`、`look_kit.md`、`animatic/animatic_report.md`）后，必须按以下顺序与用户确认，未确认不得进入阶段 4 资产选型/工具链或样片生产：**
+**阶段 3 全部分镜产物完成（`facts.md`、`visual_style.md`、`director_plan.json`、`rhythm_plan.json`、`storyboard.json`、`storyboard.md`、`continuity_matrix.json`、`hook_variants.json`、`look_kit.md`、`toolchain_preflight.json`、`animatic/animatic_report.md`）后，自动执行：**
 
-1. **先发《分镜落盘回执》（不提问）**：在会话中给出以下文件的**绝对落盘路径 + 可点击 Markdown 链接**，并核对存在性、文件大小：
-   - `02_story/storyboard.json`（主分镜、唯一事实来源）
-   - **`02_story/storyboard.md`（可读版分镜；用户先读这个）**
-   - **`02_story/dramatization_plan.json`（故事演出层）**
-   - `02_story/continuity_matrix.json`（镜头缝合矩阵）
-   - `02_story/director_plan.json`、`02_story/rhythm_plan.json`
-   - `02_story/hook_variants.json`（A/B 前 5 镜覆盖）
-   - `02_story/animatic/animatic_report.md`（四段预演自查）
-   - 必要时附 `visual_style.md`、`look_kit.md`、`facts.md`
-   回执摘要至少含：镜头数/总时长、**连续性 pair_count / pair_pass_ratio=100% / avg_link_strength≥4.0 / primary_link 类型数 ≥4 / 连续相同主链最大≤2**、`dramatized_beat_ratio≥70%`、大远景/贴身特写/光时间覆盖、每镜 `depth_layers`/hero 镜头统计、`shot_function`/`visual_intensity` 曲线摘要、七拍覆盖、`memory_symbol` 出场次数、钩子 A/B 差异、animatic 是否通过。示例链接：`[storyboard.json](<D:\...\project-<slug>\02_story\storyboard.json>)`、`[storyboard.md](<...>)`、`[continuity_matrix.json](<...>)`；**用户先读 md，再确认采用/修改**。
-2. **回执发出之后，才可提出【关口 3 · 分镜确认】问题**：向用户确认——“是否采用当前分镜（adopt）？还是需要修改？”并列出可改项（镜号/时长/镜头衔接/构图/动作/运镜/动效/转场/镜头语法/记忆符号/钩子 A/B；对 9 项有影响时说明需回阶段2）。
-   - 若可分两条消息：**先发《分镜落盘回执》，再发关口 3 问题**；若同一条消息：完整回执块必须出现在问题之前并用分隔线隔开。**不得先提问再补路径；未报绝对路径视为尚未交分镜，不得提问关口 3/4。**
-3. **用户明确“采用/确认”后**：分镜基线锁定（记录 `storyboard.json` 与 `storyboard.md` 的版本/哈希与确认轮次），才可进入 **阶段 4 资产选型+工具链路由 → 阶段 5 音频轨 → 阶段 6 样片 A/B**；未获确认不得生成样片，也不得进入阶段 4/5 的生产执行（可先做只读资料调研，但不得落 `04_assets/`、不得出样片）。
-4. **用户要修改**：按反馈修改 `storyboard.json` 后重新生成 `storyboard.md`，并同步 `continuity_matrix.json`/`director_plan.json`/`rhythm_plan.json`/`hook_variants.json`/`animatic`（若涉及 9 项中的时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/音效/交付物，先回阶段 2 重新确认，必要时回阶段 1 改稿）；改完**重新发《分镜落盘回执》→ 重新提问关口 3**，直到用户确认采用。
-5. **后续阶段 7 若变更导致分镜重写**：同样先更新 `storyboard.json` → 重新生成 `storyboard.md`、同步 `continuity_matrix.json` → 发新的《分镜落盘回执》→ 问关口 3（采用/修改）→ 用户确认采用后才重出样片；不得跳过回执/确认。
+1. 运行 `python scripts/check_project_bundle.py <project_dir> --stage 3`（会检查 story_actions/reference_scan/storyboard/dramatization/storyboard.md/toolchain_preflight 等）；**必须 PASS**。
+2. PASS 后发送《分镜自检进度回执》**仅作通知**（给出绝对路径+可点击链接+存在性/大小+连续性/设计强度/七拍摘要），**不提问采用/修改，不等待回复**；分镜基线自动锁定（记录 hash/版本），立即继续阶段4资产/工具链→阶段5音频→阶段6样片。
+3. FAIL → 自动修复/重写并重跑（最多3轮）；仍失败自动回阶段3重排/降级、记录 `run_state.json.auto_decisions[]` 并如实报告；**不得停在“请确认/请修改”**。
+4. 用户如**主动**提出修改：按用户意见改 `storyboard.json`→重生成 `storyboard.md`/同步矩阵→重跑 bundle→自动继续；不向用户二次确认。
+5. 阶段7若因用户主动指令或内部审计失败需要重写分镜：同样自动更新+重生成＋重跑 bundle；通过后自动重出受影响样片/全片，不询问关口3。
 
 ---
 
@@ -552,7 +572,7 @@
 - 若目标包含强立体/强电影感：hero/峰值镜头必须使用 **WebGL / Three.js / Blender 或真实 Canvas 2D 2.5D 视差/遮挡** 等能产生真实空间运动的路线；全片只用 HyperFrames native CSS/SVG 文字模板 + 光晕不算满足电影感目标。可继续用 HyperFrames 做主时间线，但必须嵌入 WebGL/Three.js/Canvas 2D 或预渲 hero，或明确降级目标并让用户确认。
 - `toolchain_plan.json` 每条 route 的 `purpose` 写明视觉角色（hero/space/data/typography/overlay）与实际效果；`engine` 可用 `hyperframes / remotion / threejs / blender / canvas2d / canvas25d / webgl / webgpu / fframes / kinetograph / videoflow / gsap / canvas / svg / other`（旧 `canvas` 兼容，推荐明确写 `canvas2d`/`canvas25d`/`webgl`）。
 **D. 关口**
-- 校验脚本：`scripts/check_anti_ppt.py --trace ... --storyboard ...`（检查阈值/独立性与渲染消费字段）；阶段8渲染前生成 `render_trace.json` 与 `anti_ppt_audit.json` 草案；阶段9独立审计通过才可关口5（成片预览）；`video_feel_report.json`/`production_report.md` 必须引用两者；失败→回阶段3改分镜/阶段4换引擎或实现/阶段8重渲，不得只改报告数字。
+- 校验脚本：`scripts/check_anti_ppt.py --trace ... --storyboard ...`（检查阈值/独立性与渲染消费字段）；阶段8渲染前生成 `render_trace.json` 与 `anti_ppt_audit.json` 草案；阶段9独立审计通过即自动进入交付包（内部关口5，不再请求用户确认）；`video_feel_report.json`/`production_report.md` 必须引用两者；失败→回阶段3改分镜/阶段4换引擎或实现/阶段8重渲，不得只改报告数字。
 
 - **导演先列创作需求（needs，按需；不为填表而填表）**：从当前故事/文案与分镜抽出组件角色 `need_id`（例：hero visual 主视觉、持续 ambient/粒子层、记忆符号变形、数据生长/图表、kinetic typography、2.5D 视差/相机、主转场 shader、纹理/签名字体、前景遮挡/景深/体积光层等），逐条写：用于哪些 `shot_id`、要服务的**叙事拍 + 立体/电影/记忆点机制**（空间层次/镜头运动/视觉峰值/镜头衔接/符号形变）、硬约束（无眉脚/可读/安全框/落重拍/确定性逐帧渲染/时长）。**优先盘点 `02_story/look_kit.md` 的可复用组件**（Look Kit 组件占候选并可直接评为 primary），缺的再做新挖掘；落盘 `04_assets/selection/needs.md`。
 - **全量开源资产检索与参考（阶段4必做）**：必须对 340 参考池**全部条目**做全量检索与参考（按 16 能力域/关键词/逐条；不得只查常用库/星标 top），记录 `04_assets/selection/scan_coverage.json`：`scanned_total=340`、`scanned_by_category` 与归档一致、`initial_hits/deep_reviewed/shortlisted/excluded_reasons/coverage_note`（示例 `templates/selection/scan_coverage.example.json`；`scripts/check_reference_scan.py` 校验）。**开源资产仅作参考，不要求逐项评分/采用/安装**；可自研/本机/原创/经批准商业方案；全量检索与参考是强制的，采用/优化/自研由导演在完整参考基础上决定。
@@ -580,36 +600,37 @@
 - **声音驱动剪辑（视频感）**：以 beatgrid 的 `energy_peaks[]`、`sections[]` 与阶段 3 的 `rhythm_plan.json` 对齐；**若第8项启用 SFX：每个主转场必须有 whoosh/riser，每个 `visual_peak` 前有 riser 后/同期有 hit 或低频 impact，关键动作（弹出/盖章/数据跳/描边）有 foley**；**若第8项选「不要音效」→ 以上 SFX 均不要求；由 BGM 重拍、口播停顿/语气、画面运动与剪辑强调转场/峰值**；留白镜头可环境底噪/air；每拍 ≤1–2 个主 SFX，不堆砌；`sfx` 事件写入分镜/事件表（`t, type, gain, bus, sync_to`）。
 - **用户自带音乐的时长适配（硬规则）**：当配乐由用户提供曲目/链接时，先核对 `05_audio/bgm.wav` 的实际时长必须**等于** `brief.md` 确认的视频时长；不一致时按「5) 配乐 · 用户自带音乐适配」剪裁到确认时长并在剪裁处淡出（长于 → 裁剪尾部 + 剪裁处淡出；短于 → 节拍/乐句循环续接 + 交叉淡化补足、结尾淡出，不改视频时长）；剪裁后重算 `beatgrid.json` 并只使用剪裁版进入混音；`bgm_source.*` 原曲另存备查，QA 记录见「5) 配乐」。
 - **完整音轨构成**：配乐 `bgm.wav`（完整成片时长，用户自带音乐按确认时长剪裁并淡出；生成/CC0 曲按确认时长取用）→ （仅启用 SFX 时）音效事件表与合成（Tone.js / CC0 / 内置 cue，完整时长）→ 有口播时**样片前只做前 5 镜样片段真实试配 `vo_sample.wav`**（验证音色气质、语速、拍点；Frank-V1 60s 全片约 10 分钟，样片未锁定前不浪费全量合成）→ 取 `bgm.wav`、（若启用）`sfx.wav` 从片头起与样片段同长（前 5 镜总时长）的连续片段混成 `mix_sample.wav`（-14 LUFS / -1 dBTP 测试混音）；**若「不要音效」，混音仅 `bgm.wav`（有口播再加 `vo`），不生成/不引 `sfx.wav`**。
-- **样片锁定后补全**：样片经关口4确认锁定后，在阶段 8 开头把剩余配音按同一音色/已对齐时间补全成 `vo.wav`（逐句按文本哈希缓存，改哪句只重配哪句），再用完整 `bgm.wav`+（若启用 SFX）`sfx.wav`+`vo.wav` 合成 `final_mix.wav`（「不要音效」→ `bgm.wav`+`vo.wav`）；若配音很短或成本可忽略，阶段 5 也可直接全量生成。
+- **样片锁定后补全**：样片经内部自检自动锁定后，在阶段 8 开头把剩余配音按同一音色/已对齐时间补全成 `vo.wav`（逐句按文本哈希缓存，改哪句只重配哪句），再用完整 `bgm.wav`+（若启用 SFX）`sfx.wav`+`vo.wav` 合成 `final_mix.wav`（「不要音效」→ `bgm.wav`+`vo.wav`）；若配音很短或成本可忽略，阶段 5 也可直接全量生成。
 - **后续背景音乐/口播音色/音效/用户自带音乐变更**（9 项确认项）或导演组/样片意见调整音效事件 → 重做本阶段相关音频与 beatgrid（配音只重配受影响句/样片段），再重出样片。
 
 ---
 
 ## 八、阶段 6–11 · 样片、全片、审片、交付与发布后复盘
 
-### 阶段 6 · 前 5 镜冷开场样片 A/B（关口 4）
+### 阶段 6 · 前 5 镜冷开场样片 A/B（v2.2.0：内部关口4自动选择，不问用户）
 - **只做前 5 个分镜**：取成片按时间顺序的第 1–5 镜（冷开场 + 第一次镜头转换）连续渲染成样片；**样片段时长 = 前 5 镜 `duration` 之和，不固定 10 秒**（无固定下限，随分镜时长变化）。首句 0.5s 内可读完；3s 内抛出反常识钩子（样片覆盖到 3s 时验证）；8.6s 内点题（样片覆盖到 8.6s 时验证，否则在阶段 8 全片前 8.6s 自检与阶段 9 审片验证）。
 - **A/B 双版样片（钩子对照）**：A = 阶段 1 推荐钩子（主 `storyboard.json` 前 5 镜）；B = 备选钩子（`02_story/hook_variants.json` 的 B 版前 5 镜覆盖字段完整，且通过同样的重拍/镜头语法/反幻灯片校验）。两版均取成片第 1–5 镜连续渲染、样片段时长 = 该版前 5 镜 `duration` 之和（不固定 10 秒）；分别输出 `sample_first5.mp4`（A）/`sample_first5_B.mp4`（B）与 `check.md`/`check_B.md`。若 B 不需要改文案/镜头，可不单出。
 - **按所选背景音乐卡点出样片（A/B）**：两版样片共享阶段 4 同一套组件/素材与 `bgm.wav`（若启用 SFX 则含 `sfx.wav`）样片段；A 用 `mix_sample.wav`（有口播 `vo_sample.wav`）；B 前 5 镜文案不同且有口播时用同长 `vo_sample_B.wav`/`mix_sample_B.wav`，无配音共用 `mix_sample.wav`。两版均按阶段 3 的 `beatgrid.json` 排时间——样片中**每一次画面变化（切镜、转场中点、主视觉/标题/数据入场与变形起点）都落在 `downbeats[]` 重拍上，误差 ≤1 帧**，不得落在弱拍/空拍；开场钩子、数字跳动、第一次转折同步落重拍；换配乐则先重算 beatgrid（含 `downbeats[]`）、重做阶段 5 音频轨，再重出样片。
 - **连续性自检**：`continuity_matrix` 前 4 对（S01→S02→S03→S04→S05）每对 `pass=true`、`link_strength≥3`、至少 1 个视觉/动作锚点 + 声音/叙事锚点；每对能指出 `carried_anchor`；任何一对不成立先改分镜/衔接再出样片。
 - **引擎/路线自检**：A/B 样片按 `toolchain_plan.json` 实际运行（主时间线、嵌入 Three.js、Blender 预渲素材），确认关键镜头路线已做 proof；混合路线的时间码/帧率/分辨率/色彩/透明通道对齐；某路线在本机不可用或 proof 不达标时走记录的 fallback，更新 toolchain_plan 后重出样片。
 - **必过项（A/B 两版同标准）**：文字可读、视觉母题/记忆符号成立、背景音乐/口播拍点对得上、开头不无聊、**画面无页眉/页脚常驻栏**；**叙事必过项**：前 5 镜至少完成七拍弧线中的**钩子 → 常态/代入 → 冲突/打破 + 留出 open loop/问题**，观众能在 8.6s（若样片覆盖）知道“这条片要回答什么”，不是信息摘要；**反幻灯片/立体电影感必过项**：样片内至少 1 次景别或构图变化、1 个视觉峰值、1 次带声效的转场（若「不要音效」→ 1 次带 BGM 重拍/口播停顿/剪辑强调的转场）、≥2 个持续运动层；每镜 `depth_layers`≥3，至少 2 镜同时具备前景遮挡/分层视差/景深/体积光之一且 ≥1 镜有主动运镜（镜头推拉/横移/环绕/俯冲等）；前 5 镜至少出现 1 次记忆符号（首次出现或第一次变化）；不得连续 2 镜同构图纯文字卡，不得出现无明显动作的“图片字幕页”。
-- 交付：**A/B 双版样片 + 各自自查表**（钩子时间、BPM、拍号、重拍时间表、变化点-重拍对齐率 100%、覆盖率、安全框、`downbeat_hit_ratio`、叙事拍覆盖、记忆符号次数、`depth_layers`/hero 镜头统计、口播模式检查）+ 改写稿摘要 + 分镜表摘要，交用户选择 A 或 B 并确认；未确认不做全片。若用户选 B，以 B 样片为当前主样片进入阶段 7（更新主分镜前 5 镜覆盖字段后重新自检）。
-- **交样片会话顺序（硬，v1.4；确认后才进入后面的流程）**：
-  1. **先发《样片落盘回执》（不提问、不要求确认）**：给出 A/B 样片与 `check.md`/`check_B.md` 的**绝对落盘路径 + 可点击 Markdown 链接**；报存在性（文件存在/大小）、ffprobe 时长/分辨率/帧率、所在 `round-NN`、回执摘要（重拍对齐、`continuity_matrix` 前 4 对 pass、反幻灯片、所用引擎路线）。示例：`[sample_first5.mp4](<D:\...\03_preview\round-01\sample_first5.mp4>)`、`[sample_first5_B.mp4](<...>)`、`[check.md](<...>)`、`[check_B.md](<...>)`。B 与 A 无差异未生成须说明。
-  2. **回执发出之后，才进入关口 4 提问**：请用户确认**采用哪一版（A 推荐 / B 对照）**，或提出要修改的点（镜头/衔接/节奏/文案/9项影响）；未明确确认不得继续。若用户要改 → 按阶段 7 变更映射修改并重出受影响样片 → **重新发《样片落盘回执》，再重新问关口 4**。
-  3. 用户明确确认采用某版（A 推荐 / B 对照）后，**样片确认通过并锁定**已确认的 9 项、`brief.md`、`storyboard.json/md`、音效/音频方案 → **直接进入阶段 8 全片渲染**；**不再按固定顺序复核 9 项**（原关口5样片锁定并入关口4，不再另设关口5）。
-  - **未报绝对路径/未先发回执视为尚未交样片**：不得要求确认、不得提问关口 4、不得解锁全片。
+- 交付：**A/B 双版样片 + 各自自查表**（钩子时间、BPM、拍号、重拍时间表、变化点-重拍对齐率 100%、覆盖率、安全框、`downbeat_hit_ratio`、叙事拍覆盖、记忆符号次数、`depth_layers`/hero 镜头统计、口播模式检查）+ 改写稿摘要 + 分镜表摘要；**v2.2.0：不再交用户选择/确认——自动跑两版审计与 `check_project_bundle.py --stage 6`，PASS 版本自动锁定（优先 A；B 也 PASS 且客观分更高则自动选 B，记录 `07_qa/auto_select.md`），立即自动进入阶段8全片渲染**。用户如主动指定 B/修改，按用户指令处理。
+- **样片落盘与自动推进顺序（v2.2.0；发回执不等待，不问关口4）**：
+   1. **生成样片 + 先落盘回执**：给出 A/B 样片与 `check.md`/`check_B.md` 的**绝对落盘路径+可点击链接**、存在性/大小、ffprobe时长/分辨率/帧率、round-NN、回执摘要（重拍对齐、`continuity_matrix` 前4对pass、反幻灯片、引擎路线）。
+   2. **内部自检自动选择**：运行 `check_project_bundle.py --stage 6` / `check_anti_ppt.py`（scope=sample）与样片级反伪 PPT 审计；通过的版本自动锁定（优先 A；B 通过且客观分更高则选 B，写 `07_qa/auto_select.md`），**不向用户提问采用哪版/是否修改，不等回复**。
+   3. **自动锁定并进入阶段8**：按已确认 9 项/`brief.md`/分镜/音效方案自动锁定当前样片版本 → **直接进入阶段8全片渲染**（不再逐项复核9项/不再设用户确认关口）。
+   4. 若样片/审计 FAIL → 自动回阶段3/4/6修复重出（最多3轮），重发进度回执并继续；若用户主动提出修改，优先按用户修改执行后再自动推进。
+   - 回执路径/链接必须真实给出；未交回执/路径视为尚未完成该自动节点，必须补齐后继续；不得停在“等你确认”。
 
-### 阶段 7 · 样片修订（仅按需）→ 确认后直接进入阶段 8（不设新关口，不再逐项复核 9 项）
+### 阶段 7 · 样片自动修订（仅按用户主动意见或内部审计失败触发）→ 自动进入阶段8
 
-- **默认路径（无修改意见）**：用户在关口4明确回复“采用 A / 采用 B / 确认样片”后，**直接锁定并进入阶段8全片渲染**。不再按固定顺序复核9项，也不逐项弹窗；已确认的9项、`brief.md`、`storyboard.json/storyboard.md`、音效/音频方案以样片确认版本为准。
-- **仅当用户提出样片修改意见时才进入本阶段**（如节奏/镜头/衔接/动效/运镜/转场/立体电影感/记忆符号/文案/时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/音效等）：
+- **默认路径（v2.2.0，无用户指令/无审计失败时）**：样片内部自检通过即**自动锁定并进入阶段8全片渲染**，不等用户回复采用/确认；不再逐项复核9项。已确认的9项、`brief.md`、`storyboard.json/storyboard.md`、音效/音频方案以自动锁定版本为准。
+- **仅当用户主动提出样片修改意见，或内部审计/校验发现必须修复时才进入本阶段**（如节奏/镜头/衔接/动效/运镜/转场/立体电影感/记忆符号/文案/时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/音效等）：
   1. 按下方映射只重做受影响部分；**不重新逐项复核未变更的 9 项**。
   2. 若用户明确要改某一项已确认的 9 项内容（如时长/视觉风格/画幅/画质/帧率/背景音乐/口播音色/音效/交付物）：只针对该项按阶段2候选/自定义规则重新选择并更新 `brief.md`；若涉及相反口播模式/删减改写，先回阶段1重写并确认；**不得顺带把其他8项再问一遍**。
-  3. 若修改涉及分镜/视觉资产/音乐拍点 → 按映射重做分镜/资产/音频 → **重出受影响前5镜样片** → 先发新的《样片落盘回执》→ 再问【关口4】采用哪版/是否满意；**用户确认后直接进入阶段8**，不再走9项复核。
+  3. 若修改涉及分镜/视觉资产/音乐拍点 → 按映射重做分镜/资产/音频 → **重出受影响前5镜样片** → 发新的进度回执（不等待）→ 自动审计/自动选优 → 直接进入阶段8，不再询问关口4。
   4. 若用户明确选了 B 版钩子：把 `hook_variants.json` 的 B 前5镜覆盖字段合并入主 `rewrite.md` 与 `storyboard.json`，重新生成 `storyboard.md` 并重验镜头语法/连续性/重拍/立体电影感；`brief.md` 记录选用B版。
-  5. 若修改导致分镜重写：先更新 `storyboard.json` → 重新生成 `storyboard.md`、同步 `continuity_matrix.json` → 发新的《分镜落盘回执》→ 问【关口3】确认采用/修改；确认采用后才重出样片。
+  5. 若修改导致分镜重写：自动更新 `storyboard.json` → 重新生成 `storyboard.md`、同步 `continuity_matrix.json` → 重跑 bundle stage3 → 自动重出受影响样片并继续；不向用户问关口3。
 
 **变更影响映射（按变更项只重做受影响部分）**：
 
@@ -630,8 +651,8 @@
 | 交付物/文案句式微调不影响故事 | 对应句/镜改起 → 重做该镜与样片（若改文案，回阶段 1 改 rewrite 并重新确认） |
 
 - **涉及视觉资产的变更**：视觉风格/画幅变更，或导演调整使画面资产（3D/着色器/纹理/镜头运动/记忆符号装置）需要替换 → **按阶段 4 由导演重新判断参考资产与工具链**（按需检索/验证；不强制全量/逐项评分）；更新 `selection/chosen_assets.json` 与 `components`。
-- **修订/确认规则**：只有用户提出修改时才按影响范围重做并**重出受影响的前5镜样片**（钩子受影响则 A/B 两版都重出，否则重出受影响版本）→ 先发《样片落盘回执》→ 再问【关口4】；**用户确认采用/满意后直接解锁阶段8–11出全片，不再逐项复核9项**。逐轮存档 `03_preview/round-01/… round-NN/`（新目录、不覆盖旧样片）；每轮同样在交确认时给出当轮 `sample_first5.mp4`、`sample_first5_B.mp4`（若生成）与 `check.md`/`check_B.md` 的**绝对落盘路径（可点击链接）**；每轮产出 `03_preview/round-NN/changed_nodes.json`（见阶段 8 缓存规则），`brief.md` 记录轮次确认项快照、样片意见与变更点。
-- 未经【关口4】样片确认不得解锁全片渲染；“部分确认”不算通过；但**确认通过后不再设9项复核循环**，直接进入阶段8。
+- **修订/自动推进规则**：用户主动提出修改或内部审计失败时才按影响范围重做并**重出受影响的前5镜样片**（钩子受影响则 A/B 两版都重出，否则重出受影响版本）→ 发《样片落盘回执》（仅通知）→ 自动审计/自动选优 → **自动解锁并进入阶段8–10出全片/交付，不询问用户确认，不再逐项复核9项**。逐轮存档 `03_preview/round-01/… round-NN/`（新目录、不覆盖旧样片）；每轮同样在交确认时给出当轮 `sample_first5.mp4`、`sample_first5_B.mp4`（若生成）与 `check.md`/`check_B.md` 的**绝对落盘路径（可点击链接）**；每轮产出 `03_preview/round-NN/changed_nodes.json`（见阶段 8 缓存规则），`brief.md` 记录轮次确认项快照、样片意见与变更点。
+- **v2.2.0 自动锁定**：样片审计 PASS 即自动锁定并进入全片渲染，不等待用户确认；只有真实阻断或用户主动指令才停；不得以“未确认”为由停在全片前。
 
 ### 阶段 8 · 全片编码与渲染
 - **样片锁定后先补全音频**：若阶段 5 只做了前 5 镜样片段口播试配 `vo_sample.wav`（B 版差异时 `vo_sample_B.wav`），本阶段开头用同一音色与已定口播稿补全剩余 `vo.wav`（逐句按文本哈希缓存，改哪句只重配哪句；已配的样片段复用），再与完整 `bgm.wav`、（若启用）`sfx.wav` 混成 `final_mix.wav`（「不要音效」只用 bgm+vo）（-14 LUFS / -1 dBTP）；然后才进入全片渲染。
@@ -648,14 +669,14 @@
   - 许可与合规：Remotion（公司授权）、Blender（GPL 工程/脚本义务；输出自查）、Three.js（MIT）、HyperFrames（Apache-2.0）等来源/版本/许可记录在 `toolchain_plan.json` 与工程清单。
 - **每镜一个子 composition**，所有元素带 `class="clip" data-start data-duration`；动画只走 GSAP transform/opacity/color；禁止 `Date.now()`、无种子随机、定时器、无限循环，保证同一帧重渲像素一致；**画面不渲染页眉/页脚常驻栏**。
 - **使用已备好的输入**：阶段 4 的 `toolchain_plan.json` 与组件/素材清单、阶段 5 的 `bgm.wav`/（若启用）`sfx.wav` + 本阶段补全的 `vo.wav`/`final_mix.wav` 与 `beatgrid.json`、阶段 3 的 `storyboard.json`；按 `downbeats[]` 重拍表排所有离散画面变化：切镜第一帧、文字入场、数字跳动、转场中点、主视觉事件起点、SFX 起点，全部落重拍、误差 ≤1 帧；非重拍只允许延续已有运动。
-- **渲染前审查回执 `07_qa/review_receipt.md`（参考 VK-308 claude-video-kit 的 review receipt 结构）**：渲染前必须列出——已锁定的 9 项、`brief.md` 版本、`storyboard`/`continuity_matrix` 版本、前 5 镜样片锁定版本、`director_plan`/`toolchain_plan` 路线与 fallback、口播/无口播模式与音效/音乐方案、未解决项（必须为空才可渲染）；由 QA 确定性检查与本轮用户确认记录生成，改动后重新签收。
+- **渲染前审查回执 `07_qa/review_receipt.md`（参考 VK-308 claude-video-kit 的 review receipt 结构）**：渲染前必须列出——已锁定的 9 项、`brief.md` 版本、`storyboard`/`continuity_matrix` 版本、前 5 镜样片自动锁定版本、`director_plan`/`toolchain_plan` 路线与 fallback、口播/无口播模式与音效/音乐方案、未解决项（必须为空才可渲染）；由 QA 确定性检查与本轮用户确认记录生成，改动后重新签收。
 - **反伪 PPT / 实现一致性审计（v1.5，7.2）**：渲染前/后输出 `07_qa/render_trace.json`（逐镜模板/布局/引擎路线/实际消费的分镜字段/真实深度层/主体 vs 背景运动/边界帧衔接证据）；阶段9独立输出 `07_qa/anti_ppt_audit.json` 并过阈值。不得把 CSS 光晕/渐变/粒子/文字投影计作 depth_layers；不得把文字入场/背景循环计作主体状态变化；不得把 `link_strength` 自评分当渲染连续性证据；`self_assessed=true` 或 `downbeat_method=by construction` 不能 pass。
 - **真实切点检测（可选开源 QA；推荐已安装时使用）**：用 **PySceneDetect（VK-326）** 对成片抽镜检测真实切点/转场，输出 `07_qa/scene_cuts.json`（`detected_cut_times`、`mapped_shot_ids`、`beat_mismatch`），与 `storyboard.change_events`/`downbeats` 对照；可选 **TransNetV2（VK-327）/ OmniShotCut（VK-328）** 做二次复核；未安装时用 ffmpeg scene detect/抽帧替代，不得伪造或强制安装；`scene_cuts.json` 进入审片证据。
 - **渲染**：先 `check` 零错误 → Studio 预览 → 无头逐帧渲染 → ffmpeg 合成音轨并做响度归一（成片 -14 LUFS / 真峰 ≤ -1 dBTP）。
 
 - **一页式制作报告 `07_qa/production_report.md`**：由确定性 QA 脚本/模板生成，输出 BPM/拍号、全部重拍摘要、`downbeat_hit_ratio`、镜长分布/最长镜、静止段/运动覆盖率/纯文字卡占比/视觉峰值间隔、`depth_layers_avg`/`depth_cue_shot_ratio`/hero 镜头/平光连续段、**实际引擎/路线统计（hyperframes/remotion/threejs/blender/预渲/fallback 次数与原因）**、`memory_symbol` 出场次数、**连续性统计（`continuity_pair_count`、`continuity_pair_pass_ratio=100%`、`continuity_avg_link_strength≥4.0`、`continuity_primary_link_types≥4`、`same_primary_link_run_max≤2`、`continuity_carry_anchor_missing=0`）**、七拍覆盖、口播/无口播模式检查、`video_feel_score`、阶段 4 选型 Top3（含总分/许可状态/是否 primary）、留存曲线与 `memory_points` 检查；必须与 `video_feel_report.json` 一致，不靠口述。
 
-### 阶段 9 · 多轮审片（关口 5）
+### 阶段 9 · 多轮自动审片（v2.2.0：内部关口5，自动通过即出交付包）
 - 帧审 / 动效审 / **画面变化-重拍对齐率 100%** / **叙事弧线审片** / **立体感与电影视觉感审片** / **口播/无口播模式审片** / 留存曲线与记忆点检查 / 响度 / 覆盖率 / 事实出处 / 对比度 / 安全框 / **页眉页脚检查（不得出现常驻顶栏/底栏、水印、页码等）** / **反幻灯片审片**；多轮修复。
 - **反幻灯片审片清单**：① 读 `video_feel_report.json`，`video_feel_score` 必须 ≥80；② 看连续镜头：景别/构图是否连续 3 镜相同、纯文字卡是否超占比、最长静态段是否超 1.5s、视觉峰值是否 ≤14s 间隔；③ 抽 12 帧（每 5–10s 一帧）看是否像同一版式复用；④ 静音看一遍（动效/镜头是否成立）+ 1.25× 速览（节奏与峰值分布）+ 0.5× 抽帧（重拍对齐/运动连续性）；⑤ 声音/转场覆盖按硬门槛。未过 → 回阶段 3 改分镜/节奏，或回对应阶段重做，不在交付前硬凑。
 - **留存/记忆点审片**：对照 `retention_curve.md` 核对 0–3s 停住、3–8s 承诺/悬念、8.6s 点题、每 10–15s 新钩子/证据/转折或奖励、结尾回扣或 CTA；核对至少 2 类 `memory_points[]`（含反常识金句或可截图知识装置之一）是否在画面/音效/标题/封面可感知；不成立回阶段 1 或 3 改，不靠标题封面补救。
@@ -667,7 +688,7 @@
 - **OCR 可读性复核（可选开源 QA）**：已安装/获同意时用 **PaddleOCR（VK-330）**（主）或 **Tesseract（VK-329）**（轻量）识别成片字幕/图表文字，输出 `07_qa/ocr_readability.json`：漏字、文字溢出/裁切、边缘安全区、与 `copy_lines` 不一致、关键数字错误等；OCR 不替代人工看片；未安装/中文/花字识别不稳时用人工抽帧复核，不允许以 OCR 误识别当结论。
 - **样本/竞品拆解（可选）**：需要从参考片提取镜头/文本证据时，可在已安装 `dsh-video-storyboard`（VK-307）的 DSH 环境中输出带时间码的分镜图/transcript/音频包络，存 `07_qa/ref_storyboards/`；未安装用 PySceneDetect/ffmpeg 抽帧 + WhisperX + 人工分镜表替代，且不得将参考片素材未经许可直接拼入成片。
 - **反伪 PPT / 实现一致性审计（阶段9，7.2）**：逐项核对 `07_qa/render_trace.json` + `07_qa/anti_ppt_audit.json`（独立审片，非自评）：模板/布局多样性、`pure_text_card_ratio_measured`、`background_only_motion_ratio`、`hero_motion_shot_ratio`、`boundary_visual_match_ratio`、`dramatized_shot_ratio`、`headline_card_ratio_measured`、`max_visible_story_event_gap_s`、`muted_story_pass`、独立 `scene_cut_checked`、`downbeat_method`；关掉声音看片，确认能复述“谁想要什么→阻力→动作→后果”；任一项不达标或 `self_assessed=true` → 回阶段3/4/8 修实现，不得进入成片预览/交付。
-- 成片预览确认后才出发布版。
+- **v2.2.0：不再等待成片预览确认——`check_project_bundle.py --stage 9` 与 `check_anti_ppt.py` PASS 即自动生成交付包/发布版；FAIL 自动修复重渲（最多3轮）并如实记录；只有真实阻断或用户主动指令才停。**
 
 ### 阶段 10 · 交付包
 - 横屏主片 MP4 + 竖屏衍生、**封面（每版成片 2–3 张同风格候选，含 A/B 双主推各 1 张 + 至少 1 张备选；由已确认改写文案 + 视频成片生成；**封面主视觉须复用成片记忆符号/母题与叙事母题**；风格/画幅/画质与对应成片版本匹配，详见「13) 封面」）**。`08_export/publish.md` 必含：**3 个标题候选（A/B 双主推各 1 条 + 1 条备选；每条以「Vibe知识大赏」开头、附实验假设/实验 ID、话题 #vibe知识大赏 @抖音科技；标题回扣故事母题/金句**）、**A/B 各配一张主推封面与 1 张备选**、置顶评论/首评互动引导 CTA、出处清单（含事实来源字段）。另交付 QA 报告（含 `07_qa/video_feel_report.json` + `07_qa/production_report.md`）、工程源码；可选追加 15 秒高能切片、动态封面/预告 GIF、animatic 预览、`video_feel_report` 独立文件。

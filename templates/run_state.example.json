@@ -1,0 +1,13 @@
+{
+  "schema_version": "2.2.0",
+  "project": "example",
+  "brief_confirmed": true,
+  "auto_continue": true,
+  "current_stage": "3",
+  "target_stage": "10",
+  "gate3_mode": "ready",
+  "stop_only_on": ["explicit_user_instruction", "true_blocker"],
+  "auto_decisions": [],
+  "true_blocker": null,
+  "notes": "阶段2 brief.md 确认后立即写入并持续更新；auto_continue=true 时阶段3→阶段10 自动连续执行，不等待用户采用/确认/继续；只有用户主动指令或真实阻断才停。"
+}
